@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { AppError } from "../../utils/AppError";
 import { enviarExcel } from "../../utils/excel";
 import * as documentosService from "./documentos.service";
+import * as archivosService from "./archivos.service";
 
 export async function listar(req: Request, res: Response) {
   res.json(await documentosService.listarDocumentos(req.query as never));
@@ -136,4 +137,44 @@ export async function exportarPaqueteEsquema(req: Request, res: Response) {
     ],
     filas
   );
+}
+
+// ---- Archivos del documento (ver en popup / descargar según permisos) ----
+
+type ArchivosMultipart = { original?: Express.Multer.File[]; pdf?: Express.Multer.File[] };
+
+export async function subirArchivos(req: Request, res: Response) {
+  const files = (req.files ?? {}) as ArchivosMultipart;
+  const archivos = [
+    ...(files.original ?? []).map((file) => ({ tipo: "ORIGINAL" as const, file })),
+    ...(files.pdf ?? []).map((file) => ({ tipo: "PDF" as const, file })),
+  ];
+  res.status(201).json(await archivosService.guardarArchivos(req.params.id, archivos, req.auth!.sub));
+}
+
+function enviarArchivo(
+  res: Response,
+  archivo: { nombre: string; mime: string; tamano: number; contenido: Uint8Array },
+  disposition: "inline" | "attachment"
+) {
+  const nombreAscii = archivo.nombre.replace(/[^\x20-\x7e]/g, "_").replace(/"/g, "'");
+  res.setHeader("Content-Type", archivo.mime);
+  res.setHeader("Content-Length", String(archivo.tamano));
+  res.setHeader(
+    "Content-Disposition",
+    `${disposition}; filename="${nombreAscii}"; filename*=UTF-8''${encodeURIComponent(archivo.nombre)}`
+  );
+  res.setHeader("Cache-Control", "private, no-store");
+  if (disposition === "inline") res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.end(Buffer.from(archivo.contenido));
+}
+
+/** VER: vista de consulta (PDF) para mostrar en popup; nunca entrega el original editable. */
+export async function verArchivo(req: Request, res: Response) {
+  enviarArchivo(res, await archivosService.archivoParaVer(req.params.id), "inline");
+}
+
+/** EDITAR/APROBAR: descarga del archivo original. */
+export async function descargarArchivo(req: Request, res: Response) {
+  enviarArchivo(res, await archivosService.archivoParaDescargar(req.params.id), "attachment");
 }

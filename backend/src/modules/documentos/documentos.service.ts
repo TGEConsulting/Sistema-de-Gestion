@@ -8,17 +8,22 @@ import type {
   ListarDocumentosQuery,
 } from "./documentos.validators";
 import { clausulasDe, cubreClausula } from "./documentos.utils";
+import { SELECT_ARCHIVO_META } from "./archivos.service";
+
+// Nunca se incluye `contenido` (los bytes) en listados ni detalle: solo metadatos.
+const ARCHIVOS_META = { select: SELECT_ARCHIVO_META, orderBy: { tipo: "asc" as const } };
 
 const DETALLE_INCLUDE = {
   tipoDocumento: true,
   area: true,
   responsable: { select: { id: true, nombre: true, email: true } },
-  versionVigente: true,
+  versionVigente: { include: { archivos: ARCHIVOS_META } },
   versiones: {
     orderBy: { numeroVersion: "asc" as const },
     include: {
       creadoPor: { select: { id: true, nombre: true } },
       aprobadoPor: { select: { id: true, nombre: true } },
+      archivos: ARCHIVOS_META,
     },
   },
 };
@@ -68,6 +73,7 @@ export async function listarDocumentos(filtros: ListarDocumentosQuery) {
         tipoDocumento: true,
         area: true,
         responsable: { select: { id: true, nombre: true } },
+        versionVigente: { select: { id: true, numeroVersion: true, archivos: { select: { tipo: true } } } },
       },
       orderBy: { updatedAt: "desc" },
       ...paginationArgs(filtros),

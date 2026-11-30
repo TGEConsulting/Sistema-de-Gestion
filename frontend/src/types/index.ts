@@ -134,6 +134,18 @@ export interface TipoDocumento {
   descripcion: string | null;
 }
 
+export type TipoArchivoDocumento = "ORIGINAL" | "PDF";
+
+export interface ArchivoDocumentoMeta {
+  id: string;
+  tipo: TipoArchivoDocumento;
+  nombre: string;
+  mime: string;
+  tamano: number;
+  sha256: string;
+  createdAt: string;
+}
+
 export interface VersionDocumento {
   id: string;
   numeroVersion: number;
@@ -144,6 +156,8 @@ export interface VersionDocumento {
   aprobadoPor: RefNombre | null;
   fechaAprobacion: string | null;
   createdAt: string;
+  /** Metadatos de los archivos cargados (sin contenido). */
+  archivos?: ArchivoDocumentoMeta[];
 }
 
 export interface Documento {
@@ -158,7 +172,7 @@ export interface Documento {
   responsableId: string;
   responsable?: RefNombre;
   proximaRevision: string | null;
-  versionVigente?: VersionDocumento | null;
+  versionVigente?: (Partial<VersionDocumento> & { archivos?: Pick<ArchivoDocumentoMeta, "tipo">[] }) | null;
   versiones?: VersionDocumento[];
 }
 

@@ -403,9 +403,35 @@ model VersionDocumento {
 
   documentoVigentePara Documento? @relation("VersionVigente")
   evidenciasLectura    EvidenciaLectura[]
+  archivos             ArchivoDocumento[]
 
   @@unique([documentoId, numeroVersion])
   @@map("versiones_documento")
+}
+
+enum TipoArchivoDocumento {
+  ORIGINAL // archivo editable (xlsx, docx, pdf...) — solo con permiso EDITAR
+  PDF      // vista de consulta (popup) — con permiso VER
+}
+
+/// Archivo físico de una versión del documento, guardado en la base de datos
+/// (no depende de GCS ni de disco local; funciona igual en Vercel serverless).
+model ArchivoDocumento {
+  id          String               @id @default(cuid())
+  versionId   String
+  version     VersionDocumento     @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  tipo        TipoArchivoDocumento
+  nombre      String
+  mime        String
+  tamano      Int
+  sha256      String
+  contenido   Bytes
+  subidoPorId String?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  @@unique([versionId, tipo])
+  @@map("archivos_documento")
 }
 
 model EvidenciaLectura {

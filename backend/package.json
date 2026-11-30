@@ -17,7 +17,8 @@
     "db:seed:implementacion": "tsx prisma/seed-implementacion.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "typecheck:api": "tsc -p tsconfig.api.json --noEmit"
+    "typecheck:api": "tsc -p tsconfig.api.json --noEmit",
+    "docs:cargar-archivos": "tsx scripts/cargar-archivos-documentos.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

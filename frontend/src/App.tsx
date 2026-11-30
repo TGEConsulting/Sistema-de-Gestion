@@ -16,6 +16,7 @@ import { PermisosPage } from "@/pages/permisos/PermisosPage";
 import { CambiosPage } from "@/pages/cambios/CambiosPage";
 import { RequisitosPage } from "@/pages/requisitos/RequisitosPage";
 import { MatrizComunicacionPage } from "@/pages/matriz-comunicacion/MatrizComunicacionPage";
+import { ImplementacionPage } from "@/pages/implementacion/ImplementacionPage";
 import { PaqueteEsquemaPage } from "@/pages/documentos/PaqueteEsquemaPage";
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/cambios" element={<CambiosPage />} />
           <Route path="/requisitos" element={<RequisitosPage />} />
           <Route path="/matriz-comunicacion" element={<MatrizComunicacionPage />} />
+          <Route path="/implementacion" element={<ImplementacionPage />} />
           <Route path="/paquete-esquema" element={<PaqueteEsquemaPage />} />
           <Route path="/permisos" element={<PermisosPage />} />
         </Route>

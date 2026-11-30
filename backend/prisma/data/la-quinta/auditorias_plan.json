@@ -1,0 +1,38 @@
+[
+ {
+  "numero": 1,
+  "nombre": "AUDITORÍA INTERNA DE DIAGNÓSTICO GAP",
+  "semanas": "4-5",
+  "fecha": "2027-01-18",
+  "objetivo": "Medir el punto de partida frente a las diez normas y a las 239 evidencias objetivas de los cuatro sistemas. No se espera conformidad en esta etapa.",
+  "criterio": "Informe de brechas emitido y plan maestro aprobado por la Dirección. No condiciona el avance.",
+  "responsable": "Sistema de Gestión"
+ },
+ {
+  "numero": 2,
+  "nombre": "AUDITORÍA INTERNA FINAL",
+  "semanas": "34-36",
+  "fecha": "2027-08-16",
+  "objetivo": "Auditoría completa del sistema integral: documentación, los 16 PPR, HACCP, calidad, ambiente, SST y ejecución en piso.",
+  "criterio": "Cero NC Críticas. Las NC Mayores deben cerrarse antes de la preauditoría. Los 16 requisitos críticos deben estar conformes.",
+  "responsable": "Sistema de Gestión"
+ },
+ {
+  "numero": 3,
+  "nombre": "PREAUDITORÍA (organismo certificador)",
+  "semanas": "38-39",
+  "fecha": "2027-09-13",
+  "objetivo": "Evaluación externa de preparación previa a la certificación de los esquemas seleccionados.",
+  "criterio": "Sin hallazgos que impidan la certificación. Plan de cierre acordado con el certificador.",
+  "responsable": "Sistema de Gestión"
+ },
+ {
+  "numero": 4,
+  "nombre": "AUDITORÍA FINAL DE CERTIFICACIÓN",
+  "semanas": "43-44",
+  "fecha": "2027-10-18",
+  "objetivo": "Auditoría de certificación del esquema GFSI elegido y, según la estrategia acordada, de ISO 9001, ISO 14001 e ISO 45001, más los requisitos comerciales de TIENDAS 3B.",
+  "criterio": "Cero NC Críticas y cero KO / FUNDAMENTAL incumplidos. Emisión de los certificados.",
+  "responsable": "Dirección"
+ }
+]

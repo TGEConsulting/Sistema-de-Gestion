@@ -1,0 +1,66 @@
+[
+ {
+  "clausula": "5.1",
+  "requisito": "Compromiso demostrable de la alta dirección con recursos asignados y presencia activa en revisiones del sistema (KO 1 IFS Food V8)."
+ },
+ {
+  "clausula": "5.3",
+  "requisito": "Independencia funcional entre las áreas de Manufacturing (Mfg) y Quality Control (QC)/Inocuidad (TIENDAS 3B, Anexo 1, secc. 5 Personal)."
+ },
+ {
+  "clausula": "6.1.2",
+  "requisito": "Toda actividad con riesgo alto para la seguridad y salud debe contar con evaluación documentada y con controles implementados conforme a la jerarquía de controles antes de su ejecución (ISO 45001 6.1.2 y 8.1.2)."
+ },
+ {
+  "clausula": "8.2.3",
+  "requisito": "Calidad del agua potable utilizada en contacto con el alimento, verificada mediante análisis periódico (BRCGS FUNDAMENTAL 4.7)."
+ },
+ {
+  "clausula": "8.2.14",
+  "requisito": "Evaluación TACCP y evaluación de vulnerabilidad VACCP documentadas, ambas con medidas de mitigación implementadas (BRCGS FUNDAMENTAL secc. 4.2 y 5.4)."
+ },
+ {
+  "clausula": "8.2.15",
+  "requisito": "Gestión inadecuada de alérgenos con riesgo de contaminación cruzada y ausencia de declaración (FUNDAMENTAL BRCGS 5.3)."
+ },
+ {
+  "clausula": "8.2.16",
+  "requisito": "Evaluación de riesgos de cuerpos extraños por línea y producto, con justificación documentada cuando no se instale equipo de detección, y procedimiento de gestión de roturas de vidrio y plástico duro implementado (FSSC 22000 v7 2.5.11 d)."
+ },
+ {
+  "clausula": "8.3",
+  "requisito": "Ejercicio de trazabilidad (rastreo hacia adelante y hacia atrás) debe completarse en menos de 4 horas, incluyendo balance de masa (TIENDAS 3B, Anexo 1, secc. 7 Conformidad de producto)."
+ },
+ {
+  "clausula": "8.4.2",
+  "requisito": "Notificación al organismo de certificación dentro de los 3 días hábiles siguientes al inicio de un acontecimiento grave que afecte al SGIA, a la legalidad del producto o a la integridad de la certificación (FSSC 22000 v7 2.5.17)."
+ },
+ {
+  "clausula": "8.5",
+  "requisito": "Plan HACCP validado, con estudio dirigido por equipo multidisciplinario competente (KO 2 IFS Food V8 / FUNDAMENTAL BRCGS secc. 2)."
+ },
+ {
+  "clausula": "8.5.3",
+  "requisito": "Toda medida de control gestionada como PCC o PPRO debe contar con validación documentada antes de su implementación; la verificación de rutina no sustituye a la validación (ISO 22000 8.5.3)."
+ },
+ {
+  "clausula": "8.9",
+  "requisito": "Toda no conformidad clasificada como Crítica coloca automáticamente al proveedor en estatus 'No Aprobado' y exige acciones correctivas inmediatas y nueva auditoría en máximo 90 días (TIENDAS 3B, manejo de no conformidades y calificación del proveedor)."
+ },
+ {
+  "clausula": "8.9.5",
+  "requisito": "Simulacro de recall documentado con resultados satisfactorios en tiempo definido (BRCGS FUNDAMENTAL 3.11 / IFS KO)."
+ },
+ {
+  "clausula": "8.10",
+  "requisito": "Todo producto nuevo o reformulado requiere validación de vida de anaquel, evaluación de riesgo de formulación y aprobación del equipo de inocuidad antes del lanzamiento comercial."
+ },
+ {
+  "clausula": "8.11",
+  "requisito": "Verificación de detección de metales/cuerpos extraños al inicio, cambio de turno y cierre de producción, con registro de sensibilidad validada (BRCGS secc. 6)."
+ },
+ {
+  "clausula": "8.12",
+  "requisito": "Intervención documentada del proceso cuando la carta de control indique una tendencia o punto fuera de límites, antes de generar producto no conforme."
+ }
+]

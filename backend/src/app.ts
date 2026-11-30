@@ -32,6 +32,7 @@ import { cronRouter } from "./modules/cron/cron.routes";
 import { permisosRouter } from "./modules/permisos/permisos.routes";
 import { cambiosRouter } from "./modules/cambios/cambios.routes";
 import { requisitosRouter } from "./modules/requisitos/requisitos.routes";
+import { implementacionRouter } from "./modules/implementacion/implementacion.routes";
 import { matrizComunicacionRouter } from "./modules/matriz-comunicacion/matriz.routes";
 
 export function createApp() {
@@ -73,6 +74,7 @@ export function createApp() {
   app.use("/api/permisos", permisosRouter);
   app.use("/api/cambios", cambiosRouter);
   app.use("/api/requisitos", requisitosRouter);
+  app.use("/api/implementacion", implementacionRouter);
   app.use("/api/matriz-comunicacion", matrizComunicacionRouter);
 
   app.use(notFoundMiddleware);

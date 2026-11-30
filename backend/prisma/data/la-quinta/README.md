@@ -14,7 +14,11 @@ Exportado el 09/11/2026 desde el sistema documental elaborado con TGE Consultor�
 | `comunicaciones.json` | PR-IMS-04-F02 | 249 interfaces entre gerencias (módulo Matriz de comunicación) |
 | `esquemas.json` | PR-IMS-01-F03 | 467 referencias esquema ↔ cláusula de la Norma (paquete por esquema) |
 | `requisitos.json` | PR-IMS-02-F01 | 100 requisitos legales, de esquema y de cliente con vigencia confirmada (módulo Requisitos) |
+| `plan_maestro.json` | Herramienta de Implementación v4.1 · Plan Maestro Gantt | 8 fases y 50 actividades con L/P/A, entregable, cláusulas y semanas (módulo Implementación) |
+| `evidencias.json` | Herramienta v4.1 · Checklist Documental | 239 evidencias del Anexo B con sistema, L/P/A, crítico, actividad del plan y documento de la Lista Maestra |
+| `cortes.json`, `criterios_prelacion.json`, `parametros_implementacion.json` | Herramienta v4.1 · Cortes Bimestrales / Criterios y Pesos | 5 cortes, 9 criterios con pesos, parámetros, puertas, olas y jerarquía de gerencias |
+| `auditorias_plan.json`, `criticos.json` | Herramienta v4.1 · Auditorías y Certificación | Las 4 auditorías del plan 2027 y los 16 requisitos críticos por cláusula |
 
-Carga: `npm run db:seed` (roles/admin) y después `npm run db:seed:la-quinta`.
+Carga: `npm run db:seed` (roles/admin), después `npm run db:seed:la-quinta` y por último `npm run db:seed:implementacion`.
 Crea un usuario responsable por gerencia (`gerente.<sigla>@laquinta.local`, contraseña `LaQuinta2026!`,
 cambiar en producción) para poder asignar documentos, riesgos, objetivos e indicadores.

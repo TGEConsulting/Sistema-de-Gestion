@@ -17,6 +17,7 @@ const MODULOS: { valor: ModuloSistema; etiqueta: string }[] = [
   { valor: "GESTION_CAMBIOS", etiqueta: "Gestión de Cambios" },
   { valor: "REQUISITOS", etiqueta: "Requisitos legales y de cliente" },
   { valor: "MATRIZ_COMUNICACION", etiqueta: "Matriz de comunicación" },
+  { valor: "IMPLEMENTACION", etiqueta: "Implementación (plan 10 meses)" },
 ];
 
 const NIVELES: { valor: NivelPermiso; etiqueta: string }[] = [

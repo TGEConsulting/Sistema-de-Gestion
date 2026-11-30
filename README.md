@@ -33,6 +33,17 @@ Estado actual:
   alerta de vigencia), **Matriz de comunicación entre gerencias** (PR-IMS-04-F02, con revisión
   cruzada por la gerencia contraparte) y **Paquete de evidencias por esquema** (PR-IMS-08-A02:
   requisito del esquema → cláusula → documentos), más la exportación de la Lista Maestra.
+- **Fase 8** (completa): módulo **Implementación 10 meses**, que absorbe la *Herramienta de
+  Implementación SGI 10 meses* (Excel v4.1) de La Quinta: Plan Maestro Gantt (50 actividades en
+  8 fases con L/P/A), Checklist documental y Verificación en piso de las 239 evidencias del Anexo B,
+  Cortes bimestrales (auditoría bimestral y decisión de certificación por gerencia) y **Prelación
+  de certificación** (índice de 9 criterios ponderados, 6 puertas de elegibilidad, olas y alertas
+  de cronograma). El motor de cálculo (`backend/src/modules/implementacion/implementacion.calculo.ts`)
+  reproduce las fórmulas de la herramienta y está cubierto por pruebas contra sus cifras
+  (`tests/implementacion.calculo.test.ts`). Semilla: `npm run db:seed:implementacion` (después de
+  `db:seed:la-quinta`). Las 4 auditorías del plan se cargan en el módulo Auditorías (programa 2027)
+  y las no conformidades admiten clasificación (crítica/mayor/menor), gerencia, sistema y cláusula
+  para alimentar la prelación.
 
 Los 8 módulos del MVP están completos de extremo a extremo (modelo de datos, API REST con
 autenticación y roles, y pantallas funcionales).

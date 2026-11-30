@@ -14,6 +14,7 @@ const MODULOS: ModuloSistema[] = [
   "GESTION_CAMBIOS",
   "REQUISITOS",
   "MATRIZ_COMUNICACION",
+  "IMPLEMENTACION",
 ];
 
 export async function obtenerMatriz() {

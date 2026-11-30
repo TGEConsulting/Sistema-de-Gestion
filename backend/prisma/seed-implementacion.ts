@@ -40,7 +40,7 @@ async function main() {
   const areaPorNombre: Record<string, string> = {};
   for (const a of areas) {
     const m = a.nombre.match(/\(([^)]+)\)\s*$/);
-    if (m) areaPorSigla[m[1]] = a.id;
+    if (m) areaPorSigla[siglaApp(m[1])] = a.id; // "Manufacturing (Mfg)" → MFG, "(S&D)" → SD
     areaPorNombre[a.nombre] = a.id;
   }
   // La herramienta llama a QMS "Management Systems (QMS)"; la app, "Quality Management System (QMS)".

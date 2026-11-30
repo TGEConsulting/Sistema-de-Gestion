@@ -23,10 +23,12 @@ import type {
 
 const AREA_SELECT = { select: { id: true, nombre: true } };
 
-/** Sigla de una gerencia a partir de su nombre "Xxx (SIGLA)". */
+const SIGLA_NORMA: Record<string, string> = { "S&D": "SD", "R&D": "RD", Mfg: "MFG" };
+/** Sigla de una gerencia a partir de su nombre "Xxx (SIGLA)", normalizada a la Tabla 5.3-1 (SD, RD, MFG). */
 export function siglaDeNombre(nombre: string): string {
   const m = nombre.match(/\(([^)]+)\)\s*$/);
-  return m ? m[1] : nombre;
+  const s = m ? m[1] : nombre;
+  return SIGLA_NORMA[s] ?? s;
 }
 
 export async function obtenerProyecto() {

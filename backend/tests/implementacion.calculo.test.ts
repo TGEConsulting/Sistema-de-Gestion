@@ -179,3 +179,12 @@ describe("prelación (hojas Matriz de Evaluación y Prelación Certificación)",
     expect(calcularPrelacion(e).filas.find((x) => x.sigla === "QC")!.ola).toBe(3);
   });
 });
+
+describe("siglaDeNombre", () => {
+  it("normaliza Mfg, S&D y R&D a las siglas de la Norma", async () => {
+    const { siglaDeNombre } = await import("@/modules/implementacion/implementacion.service");
+    expect(siglaDeNombre("Manufacturing (Mfg)")).toBe("MFG");
+    expect(siglaDeNombre("Sales and Distribution (S&D)")).toBe("SD");
+    expect(siglaDeNombre("Quality Management System (QMS)")).toBe("QMS");
+  });
+});

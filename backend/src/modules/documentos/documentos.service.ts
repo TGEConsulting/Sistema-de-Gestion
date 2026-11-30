@@ -75,7 +75,8 @@ export async function listarDocumentos(filtros: ListarDocumentosQuery) {
         responsable: { select: { id: true, nombre: true } },
         versionVigente: { select: { id: true, numeroVersion: true, archivos: { select: { tipo: true } } } },
       },
-      orderBy: { updatedAt: "desc" },
+      // Orden estable (desempate por id): sin él, filas con el mismo updatedAt saltan entre páginas.
+      orderBy: [{ updatedAt: "desc" }, { id: "asc" }],
       ...paginationArgs(filtros),
     }),
     prisma.documento.count({ where }),

@@ -56,6 +56,17 @@ async function main() {
     throw new Error("Faltan gerencias: corre primero npm run db:seed:la-quinta");
   }
 
+  // 0. Permisos del módulo (misma matriz que prisma/seed.ts; idempotente para bases ya sembradas)
+  console.log("Permisos del módulo IMPLEMENTACION...");
+  const NIVEL: Record<string, "VER" | "EDITAR" | "APROBAR"> = { ADMIN: "APROBAR", AUDITOR: "APROBAR", RESPONSABLE_PROCESO: "EDITAR", LECTURA: "VER" };
+  for (const rol of await prisma.rol.findMany()) {
+    await prisma.permisoModulo.upsert({
+      where: { rolId_modulo: { rolId: rol.id, modulo: "IMPLEMENTACION" } },
+      update: {},
+      create: { rolId: rol.id, modulo: "IMPLEMENTACION", nivel: NIVEL[rol.nombre] ?? "VER" },
+    });
+  }
+
   const param = read<Record<string, unknown>>("parametros_implementacion.json");
   const plan = read<{ fases: Record<string, string>; actividades: ActividadJ[] }>("plan_maestro.json");
 

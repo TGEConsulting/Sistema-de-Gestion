@@ -132,8 +132,17 @@ async function main() {
   }
   console.log(`  ${na} actividades nuevas`);
 
-  // 4. Evidencias (239)
+  // 4. Evidencias (239) — el estado documental se toma de la Lista Maestra (documentos.json)
   console.log("Evidencias del Anexo B (checklist + piso)...");
+  const estadoDoc: Record<string, { estado: string; fechaEmision: string | null }> = {};
+  for (const d of read<Array<{ codigo: string; estado: string; fechaEmision: string | null }>>("documentos.json")) estadoDoc[d.codigo] = d;
+  const documental = (codigo: string | null) => {
+    const d = codigo ? estadoDoc[codigo.split(",")[0].trim()] : undefined;
+    if (!d) return { estadoDocumental: "NO_INICIADO" as const, fechaReal: null as Date | null };
+    if (d.estado === "Emitido") return { estadoDocumental: "APROBADO" as const, fechaReal: d.fechaEmision ? new Date(`${d.fechaEmision}T00:00:00.000Z`) : null };
+    if (d.estado === "En revisión") return { estadoDocumental: "EN_REVISION" as const, fechaReal: null };
+    return { estadoDocumental: "EN_ELABORACION" as const, fechaReal: null };
+  };
   let ne = 0;
   for (const e of read<EvidenciaJ[]>("evidencias.json")) {
     const existente = await prisma.evidenciaImplementacion.findUnique({ where: { proyectoId_numero: { proyectoId: proyecto.id, numero: e.numero } } });
@@ -153,8 +162,7 @@ async function main() {
         critico: e.critico,
         actividadId: e.actividad ? actividadId[e.actividad] : null,
         documentoCodigo: e.documentoCodigo,
-        // Estado documental al 30/11/2026: los 199 documentos de la Lista Maestra están "En revisión".
-        estadoDocumental: e.documentoCodigo ? "EN_REVISION" : "NO_INICIADO",
+        ...documental(e.documentoCodigo),
       },
     });
     ne++;

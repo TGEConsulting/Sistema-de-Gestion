@@ -14,9 +14,9 @@
   "critico": "No",
   "carpeta": "01_Contexto_y_Alcance",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -34,9 +34,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -54,9 +54,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -74,9 +74,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -94,9 +94,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -114,9 +114,9 @@
   "critico": "No",
   "carpeta": "01_Contexto_y_Alcance",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -134,9 +134,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -154,9 +154,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -174,9 +174,9 @@
   "critico": "No",
   "carpeta": "08_Evaluacion_y_Mejora",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -194,9 +194,9 @@
   "critico": "No",
   "carpeta": "08_Evaluacion_y_Mejora",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -214,9 +214,9 @@
   "critico": "No",
   "carpeta": "08_Evaluacion_y_Mejora",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -234,9 +234,9 @@
   "critico": "No",
   "carpeta": "02_Liderazgo_y_Politicas",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -254,9 +254,9 @@
   "critico": "No",
   "carpeta": "02_Liderazgo_y_Politicas",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -274,9 +274,9 @@
   "critico": "No",
   "carpeta": "02_Liderazgo_y_Politicas",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -294,9 +294,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -314,9 +314,9 @@
   "critico": "No",
   "carpeta": "08_Evaluacion_y_Mejora",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -334,9 +334,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -354,9 +354,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -374,9 +374,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -394,9 +394,9 @@
   "critico": "No",
   "carpeta": "06_Operacion_HACCP_y_Peligros",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -414,9 +414,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -434,9 +434,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -454,9 +454,9 @@
   "critico": "No",
   "carpeta": "06_Operacion_HACCP_y_Peligros",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -474,9 +474,9 @@
   "critico": "No",
   "carpeta": "06_Operacion_HACCP_y_Peligros",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -494,9 +494,9 @@
   "critico": "No",
   "carpeta": "06_Operacion_HACCP_y_Peligros",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -514,9 +514,9 @@
   "critico": "No",
   "carpeta": "06_Operacion_HACCP_y_Peligros",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -534,9 +534,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -554,9 +554,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -574,9 +574,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -594,9 +594,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -614,9 +614,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -634,9 +634,9 @@
   "critico": "Sí",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -654,9 +654,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -674,9 +674,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -694,9 +694,9 @@
   "critico": "Sí",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -714,9 +714,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -734,9 +734,9 @@
   "critico": "No",
   "carpeta": "08_Evaluacion_y_Mejora",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -754,9 +754,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -774,9 +774,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -794,9 +794,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -814,9 +814,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -834,9 +834,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -854,9 +854,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -874,9 +874,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -894,9 +894,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -914,9 +914,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -934,9 +934,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -954,9 +954,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -974,9 +974,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -994,9 +994,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1014,9 +1014,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1034,9 +1034,9 @@
   "critico": "No",
   "carpeta": "02_Liderazgo_y_Politicas",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1054,9 +1054,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1074,9 +1074,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1094,9 +1094,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1114,9 +1114,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1134,9 +1134,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1154,9 +1154,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1174,9 +1174,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1194,9 +1194,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1214,9 +1214,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1234,9 +1234,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1254,9 +1254,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1274,9 +1274,9 @@
   "critico": "No",
   "carpeta": "01_Contexto_y_Alcance",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1294,9 +1294,9 @@
   "critico": "Sí",
   "carpeta": "01_Contexto_y_Alcance",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora CEO; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1314,9 +1314,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1334,9 +1334,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1354,9 +1354,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1374,9 +1374,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1394,9 +1394,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1414,9 +1414,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora FS; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1434,9 +1434,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1454,9 +1454,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1474,9 +1474,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora CEO; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1494,9 +1494,9 @@
   "critico": "No",
   "carpeta": "01_Contexto_y_Alcance",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1514,9 +1514,9 @@
   "critico": "No",
   "carpeta": "01_Contexto_y_Alcance",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Líder de la evidencia distinto del área del código: elabora FS; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1534,9 +1534,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1554,9 +1554,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1574,9 +1574,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Líder de la evidencia distinto del área del código: elabora EHS; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1594,9 +1594,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1614,9 +1614,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1634,9 +1634,9 @@
   "critico": "No",
   "carpeta": "08_Evaluacion_y_Mejora",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1654,9 +1654,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1674,9 +1674,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1694,9 +1694,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1714,9 +1714,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora CEO; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1734,9 +1734,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\IMS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora CEO; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1754,9 +1754,9 @@
   "critico": "No",
   "carpeta": "08_Evaluacion_y_Mejora",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora CEO; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1774,9 +1774,9 @@
   "critico": "No",
   "carpeta": "08_Evaluacion_y_Mejora",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora CEO; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1794,9 +1794,9 @@
   "critico": "No",
   "carpeta": "08_Evaluacion_y_Mejora",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1814,9 +1814,9 @@
   "critico": "No",
   "carpeta": "08_Evaluacion_y_Mejora",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1834,9 +1834,9 @@
   "critico": "Sí",
   "carpeta": "02_Liderazgo_y_Politicas",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1854,9 +1854,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\CEO",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1874,9 +1874,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\CEO",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1894,9 +1894,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\QC",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1914,9 +1914,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\QC",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1934,9 +1934,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\QC",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1954,9 +1954,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1974,9 +1974,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -1994,9 +1994,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\QC",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2014,9 +2014,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\QC",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2034,9 +2034,9 @@
   "critico": "No",
   "carpeta": "06_Operacion_HACCP_y_Peligros",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2054,9 +2054,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\QC",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2074,9 +2074,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\QC",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2094,9 +2094,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\QC",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2114,9 +2114,9 @@
   "critico": "Sí",
   "carpeta": "06_Operacion_HACCP_y_Peligros",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2134,9 +2134,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\FS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora MFG; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2154,9 +2154,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\FS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2174,9 +2174,9 @@
   "critico": "Sí",
   "carpeta": "06_Operacion_HACCP_y_Peligros",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2194,9 +2194,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\FS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2214,9 +2214,9 @@
   "critico": "No",
   "carpeta": "06_Operacion_HACCP_y_Peligros",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2234,9 +2234,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\FS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2254,9 +2254,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\FS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2274,9 +2274,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\FS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2294,9 +2294,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\FS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2314,9 +2314,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2334,9 +2334,9 @@
   "critico": "Sí",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2354,9 +2354,9 @@
   "critico": "Sí",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora EHS; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2374,9 +2374,9 @@
   "critico": "Sí",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora QC; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2394,9 +2394,9 @@
   "critico": "Sí",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora SCM; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2414,9 +2414,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\FS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora EHS; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2434,9 +2434,9 @@
   "critico": "Sí",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2454,9 +2454,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\FS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2474,9 +2474,9 @@
   "critico": "Sí",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora QC; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2494,9 +2494,9 @@
   "critico": "Sí",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2514,9 +2514,9 @@
   "critico": "Sí",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora EHS; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2534,9 +2534,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\FS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2554,9 +2554,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora IMS; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2574,9 +2574,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2594,9 +2594,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2614,9 +2614,9 @@
   "critico": "Sí",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2634,9 +2634,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2654,9 +2654,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2674,9 +2674,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2694,9 +2694,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2714,9 +2714,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2734,9 +2734,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2754,9 +2754,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2774,9 +2774,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2794,9 +2794,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2814,9 +2814,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2834,9 +2834,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2854,9 +2854,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2874,9 +2874,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora HR; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2894,9 +2894,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2914,9 +2914,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2934,9 +2934,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2954,9 +2954,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\EHS",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora QC; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2974,9 +2974,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -2994,9 +2994,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\PFM",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3014,9 +3014,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\PFM",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3034,9 +3034,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\PFM",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3054,9 +3054,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\PFM",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3074,9 +3074,9 @@
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3094,9 +3094,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\PFM",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3114,9 +3114,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\PFM",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3134,9 +3134,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3154,9 +3154,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3174,9 +3174,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3194,9 +3194,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\HR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3214,9 +3214,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\HR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3234,9 +3234,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\HR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora EHS; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3254,9 +3254,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\HR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3274,9 +3274,9 @@
   "critico": "Sí",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3294,9 +3294,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3314,9 +3314,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\HR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3334,9 +3334,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\HR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3354,9 +3354,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\HR",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3374,9 +3374,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3394,9 +3394,9 @@
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3414,9 +3414,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\SCM",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3434,9 +3434,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\SCM",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3454,9 +3454,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\SCM",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3474,9 +3474,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\SCM",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3494,9 +3494,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\SD",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3514,9 +3514,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\SD",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3534,9 +3534,9 @@
   "critico": "No",
   "carpeta": "10_Formatos\\SD",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora QC; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3554,9 +3554,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3574,9 +3574,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3594,9 +3594,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3614,9 +3614,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora FS; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3634,9 +3634,9 @@
   "critico": "Sí",
   "carpeta": "10_Formatos\\RD",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Evidencias con A distinto: autoriza el de mayor nivel; ver Matriz RACI; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3654,9 +3654,9 @@
   "critico": "Sí",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Líder de la evidencia distinto del área del código: elabora QC; Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3674,9 +3674,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3694,9 +3694,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3714,9 +3714,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3734,9 +3734,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3754,9 +3754,9 @@
   "critico": "No",
   "carpeta": "03_Planificacion",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3774,9 +3774,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3794,9 +3794,9 @@
   "critico": "No",
   "carpeta": "09_Paquete_por_Esquema_GFSI",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": null
  },
  {
@@ -3814,9 +3814,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3834,9 +3834,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo\\Plantillas SGI",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3854,9 +3854,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo\\Plantillas SGI",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3874,9 +3874,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo\\Plantillas SGI",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3894,9 +3894,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo\\Plantillas SGI",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3914,9 +3914,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo\\Plantillas SGI",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3934,9 +3934,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo\\Plantillas SGI",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3954,9 +3954,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo\\Plantillas SGI",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -3974,9 +3974,9 @@
   "critico": "No",
   "carpeta": "04_Apoyo\\Plantillas SGI",
   "rev": "00",
-  "estado": "En revisión",
-  "fechaEmision": null,
-  "proximaRevision": null,
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
   "observacion": "Rev 00 elaborada; pendiente de revisión de interfaces y firma de quien autoriza"
  },
  {
@@ -4018,5 +4018,25 @@
   "fechaEmision": null,
   "proximaRevision": null,
   "observacion": null
+ },
+ {
+  "codigo": "PR-IMS-08-F04",
+  "titulo": "Validación de cobertura documental por esquema GFSI y norma",
+  "tipo": "Formato / matriz / herramienta",
+  "nivel": 4,
+  "padre": "PR-IMS-08",
+  "area": "IMS",
+  "lidera": "Integrated Management System (IMS)",
+  "participa": "FS, QC, EHS",
+  "autoriza": "Executive Management (CEO)",
+  "clausulas": "9.2, 7.5",
+  "evidencias": null,
+  "critico": "No",
+  "carpeta": "09_Paquete_por_Esquema_GFSI",
+  "rev": "00",
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-01",
+  "proximaRevision": "2027-12-01",
+  "observacion": "Emitido 01/12/2026. Validación al 30/11/2026: 98.9 % de cobertura; 10 ajustes aplicados; 4 decisiones de alcance en PR-IMS-05-F03."
  }
 ]

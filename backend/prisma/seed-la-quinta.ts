@@ -132,11 +132,15 @@ async function main() {
     };
     const doc = await prisma.documento.upsert({ where: { codigo: d.codigo }, update: data, create: { codigo: d.codigo, ...data } });
     docId[d.codigo] = doc.id;
-    const v = await prisma.versionDocumento.findFirst({ where: { documentoId: doc.id, numeroVersion: 1 } });
+    let v = await prisma.versionDocumento.findFirst({ where: { documentoId: doc.id, numeroVersion: 1 } });
     if (!v) {
-      await prisma.versionDocumento.create({
+      v = await prisma.versionDocumento.create({
         data: { documentoId: doc.id, numeroVersion: 1, estado, creadoPorId: userId[sigla] ?? admin.id, cambios: d.observacion ?? "Emisión inicial Rev 00" },
       });
+    }
+    // La versión aprobada es la vigente (los archivos y la consulta en popup cuelgan de ella)
+    if (estado === "APROBADO" && doc.versionVigenteId !== v.id) {
+      await prisma.documento.update({ where: { id: doc.id }, data: { versionVigenteId: v.id } });
     }
     n++;
   }

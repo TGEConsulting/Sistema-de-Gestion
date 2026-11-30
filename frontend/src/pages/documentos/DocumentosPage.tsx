@@ -283,7 +283,8 @@ function ArchivosDocumento({
 function DetalleDocumento({ documentoId, onCerrar, onCambio }: { documentoId: string; onCerrar: () => void; onCambio: () => void }) {
   const { usuario } = useAuth();
   // Misma matriz que el backend (DOCUMENTOS): ADMIN/AUDITOR aprueban, RESPONSABLE_PROCESO edita, LECTURA solo ve.
-  const puedeEditar = usuario?.rol === "ADMIN" || usuario?.rol === "AUDITOR" || usuario?.rol === "RESPONSABLE_PROCESO";
+  const puedeAprobar = usuario?.rol === "ADMIN" || usuario?.rol === "AUDITOR";
+  const puedeEditar = puedeAprobar || usuario?.rol === "RESPONSABLE_PROCESO";
   const [documento, setDocumento] = useState<Documento | null>(null);
   const [accionando, setAccionando] = useState(false);
 
@@ -319,7 +320,7 @@ function DetalleDocumento({ documentoId, onCerrar, onCambio }: { documentoId: st
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {documento.estado === "BORRADOR" && (
+        {puedeEditar && documento.estado === "BORRADOR" && (
           <button
             disabled={accionando}
             onClick={() => ejecutar(() => apiClient.post(`/documentos/${documentoId}/enviar-revision`))}
@@ -328,7 +329,7 @@ function DetalleDocumento({ documentoId, onCerrar, onCambio }: { documentoId: st
             Enviar a revisión
           </button>
         )}
-        {documento.estado === "EN_REVISION" && (
+        {puedeAprobar && documento.estado === "EN_REVISION" && (
           <button
             disabled={accionando}
             onClick={() => ejecutar(() => apiClient.post(`/documentos/${documentoId}/aprobar`))}
@@ -339,22 +340,26 @@ function DetalleDocumento({ documentoId, onCerrar, onCambio }: { documentoId: st
         )}
         {documento.estado === "APROBADO" && (
           <>
-            <button
-              disabled={accionando}
-              onClick={() =>
-                ejecutar(() => apiClient.post(`/documentos/${documentoId}/versiones`, {}))
-              }
-              className="rounded-md border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
-            >
-              Nueva versión
-            </button>
-            <button
-              disabled={accionando}
-              onClick={() => ejecutar(() => apiClient.post(`/documentos/${documentoId}/obsoleto`))}
-              className="rounded-md border border-red-200 px-3 py-1.5 text-sm text-red-600 hover:bg-red-50"
-            >
-              Marcar obsoleto
-            </button>
+            {puedeEditar && (
+              <>
+                <button
+                  disabled={accionando}
+                  onClick={() =>
+                    ejecutar(() => apiClient.post(`/documentos/${documentoId}/versiones`, {}))
+                  }
+                  className="rounded-md border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
+                >
+                  Nueva versión
+                </button>
+                <button
+                  disabled={accionando}
+                  onClick={() => ejecutar(() => apiClient.post(`/documentos/${documentoId}/obsoleto`))}
+                  className="rounded-md border border-red-200 px-3 py-1.5 text-sm text-red-600 hover:bg-red-50"
+                >
+                  Marcar obsoleto
+                </button>
+              </>
+            )}
             <button
               disabled={accionando}
               onClick={() =>
@@ -413,6 +418,8 @@ function DetalleDocumento({ documentoId, onCerrar, onCambio }: { documentoId: st
 }
 
 export function DocumentosPage() {
+  const { usuario } = useAuth();
+  const puedeEditar = usuario?.rol === "ADMIN" || usuario?.rol === "AUDITOR" || usuario?.rol === "RESPONSABLE_PROCESO";
   const { tipos, areas, usuarios } = useCatalogos();
   const [filtros, setFiltros] = useState({ tipoDocumentoId: "", areaId: "", estado: "", q: "" });
   const [mostrarForm, setMostrarForm] = useState(false);
@@ -481,12 +488,14 @@ export function DocumentosPage() {
           >
             Lista Maestra
           </button>
-          <button
-            onClick={() => setMostrarForm(true)}
-            className="rounded-md bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700"
-          >
-            + Nuevo documento
-          </button>
+          {puedeEditar && (
+            <button
+              onClick={() => setMostrarForm(true)}
+              className="rounded-md bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700"
+            >
+              + Nuevo documento
+            </button>
+          )}
         </div>
       </div>
 

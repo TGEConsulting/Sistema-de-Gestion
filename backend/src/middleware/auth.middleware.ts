@@ -22,6 +22,12 @@ declare global {
   }
 }
 
+const RUTAS_PERMITIDAS_SIN_CAMBIO = new Set([
+  "GET /api/auth/me",
+  "POST /api/auth/cambiar-password",
+  "POST /api/auth/logout-all",
+]);
+
 export const authMiddleware = asyncHandler(async (req: Request, _res: Response, next) => {
   const header = req.headers.authorization;
   if (!header?.startsWith("Bearer ")) {
@@ -41,11 +47,17 @@ export const authMiddleware = asyncHandler(async (req: Request, _res: Response, 
   // de inmediato cualquier token ya emitido, en vez de esperar su expiración.
   const usuario = await prisma.usuario.findUnique({
     where: { id: payload.sub },
-    select: { activo: true, deletedAt: true, tokenVersion: true },
+    select: { activo: true, deletedAt: true, tokenVersion: true, debeCambiarPassword: true },
   });
 
   if (!usuario || usuario.deletedAt || !usuario.activo || usuario.tokenVersion !== payload.tokenVersion) {
     throw AppError.unauthorized("Token inválido o expirado");
+  }
+
+  // Contraseña inicial (asignada por un administrador o por la semilla): hasta que el
+  // usuario la cambie solo puede ver su perfil, cambiarla o cerrar sesión.
+  if (usuario.debeCambiarPassword && !RUTAS_PERMITIDAS_SIN_CAMBIO.has(`${req.method} ${req.baseUrl}${req.path}`)) {
+    throw new AppError(403, "Debes cambiar tu contraseña inicial antes de continuar", { code: "PASSWORD_CHANGE_REQUIRED" });
   }
 
   req.auth = payload;

@@ -9,7 +9,7 @@ const googleHabilitado = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
 export function Login() {
   const { login, loginConGoogle } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("admin@gestion-sgc.local");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
@@ -112,7 +112,7 @@ export function Login() {
           )}
 
           <p className="mt-6 text-center text-xs text-slate-400">
-            Usuario de prueba: admin@gestion-sgc.local / Admin123!
+            Acceso restringido a usuarios dados de alta por el administrador del SGI.
           </p>
         </div>
       </div>

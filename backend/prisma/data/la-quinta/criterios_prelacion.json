@@ -1,0 +1,74 @@
+[
+ {
+  "codigo": "A1",
+  "nombre": "Avance documental",
+  "dimension": "Preparación real",
+  "descripcion": "Evidencias de la gerencia con documento aprobado y liberado.",
+  "calculo": "Promedio del % de avance documental: No iniciado 0 % · En elaboración 40 % · En revisión 75 % · Aprobado y liberado 100 %.",
+  "peso": 10
+ },
+ {
+  "codigo": "A2",
+  "nombre": "Ejecución en piso verificada",
+  "dimension": "Preparación real",
+  "descripcion": "Grado en que la evidencia se cumple de verdad en planta.",
+  "calculo": "Promedio del % de implementación: No implementado 0 % · En implementación 40 % · Implementado 80 % · Verificado 100 %.",
+  "peso": 15
+ },
+ {
+  "codigo": "A3",
+  "nombre": "Requisitos críticos conformes",
+  "dimension": "Preparación real",
+  "descripcion": "Evidencias críticas (KO / FUNDAMENTAL / NC Crítica) con resultado «Conforme».",
+  "calculo": "Críticas conformes ÷ críticas de la gerencia. Si la gerencia no tiene críticas, se usa su conformidad general.",
+  "peso": 10
+ },
+ {
+  "codigo": "A4",
+  "nombre": "Resultado de auditoría bimestral",
+  "dimension": "Preparación real",
+  "descripcion": "% de conformidad de la última auditoría bimestral de la gerencia.",
+  "calculo": "Último % capturado. Sin auditoría registrada = 0 %: lo no auditado no cuenta como cumplido.",
+  "peso": 10
+ },
+ {
+  "codigo": "A5",
+  "nombre": "Hallazgos abiertos",
+  "dimension": "Preparación real",
+  "descripcion": "Deficiencia por no conformidades abiertas, ponderada por severidad.",
+  "calculo": "1 − (puntos de NC abiertas ÷ puntos de tolerancia), mínimo 0 %. Cuenta todo lo no cerrado.",
+  "peso": 5
+ },
+ {
+  "codigo": "A6",
+  "nombre": "Cumplimiento de fechas",
+  "dimension": "Preparación real",
+  "descripcion": "Evidencias vencidas según el Plan Maestro que ya están liberadas.",
+  "calculo": "Aprobadas ÷ vencidas a la fecha de evaluación. Si aún no vence ninguna = 100 %.",
+  "peso": 5
+ },
+ {
+  "codigo": "B1",
+  "nombre": "Criticidad normativa",
+  "dimension": "Prioridad estratégica",
+  "descripcion": "Peso de requisitos críticos que la gerencia debe cumplir: riesgo de no certificar.",
+  "calculo": "Críticas de la gerencia ÷ máximo entre gerencias.",
+  "peso": 15
+ },
+ {
+  "codigo": "B2",
+  "nombre": "Rol habilitador",
+  "dimension": "Prioridad estratégica",
+  "descripcion": "Cuántas evidencias de otras gerencias dependen de su participación (P) o de su firma (A).",
+  "calculo": "(participaciones × peso P + firmas × peso A) ÷ máximo entre gerencias.",
+  "peso": 15
+ },
+ {
+  "codigo": "B3",
+  "nombre": "Holgura de cronograma",
+  "dimension": "Prioridad estratégica",
+  "descripcion": "Qué tan pronto cierra por plan la gerencia: cuando vence el 90 % de sus evidencias.",
+  "calculo": "(semana de cierre máxima − semana de cierre de la gerencia) ÷ (máxima − mínima).",
+  "peso": 15
+ }
+]

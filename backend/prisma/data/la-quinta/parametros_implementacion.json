@@ -1,0 +1,73 @@
+{
+ "pesoFirmaA": 2,
+ "pesoParticipacionP": 1,
+ "puntosNcCritica": 5,
+ "puntosNcMayor": 3,
+ "puntosNcMenor": 1,
+ "puntosToleranciaNc": 10,
+ "madurezEnCierre": 0.7,
+ "madurezEnImplementacion": 0.3,
+ "semaforoVerde": 0.9,
+ "semaforoAmarillo": 0.6,
+ "percentilCierre": 0.9,
+ "puertas": {
+  "G1_documental": 0.95,
+  "G2_piso": 0.9,
+  "G3_criticos": 1,
+  "G4_hallazgosGraves": 0,
+  "G5_fechas": 0.9,
+  "G6_auditoria": 0.85
+ },
+ "olas": [
+  {
+   "ola": 1,
+   "posicionHasta": 3,
+   "corteMeta": 3,
+   "descripcion": "Primeras en certificarse: se liberan y se blindan para que el resto del sistema se apoye en ellas."
+  },
+  {
+   "ola": 2,
+   "posicionHasta": 8,
+   "corteMeta": 4,
+   "descripcion": "Núcleo del sistema: certificadas antes de la preauditoría del organismo certificador."
+  },
+  {
+   "ola": 3,
+   "posicionHasta": 11,
+   "corteMeta": 5,
+   "descripcion": "Gerencias de cierre del sistema: se certifican con la auditoría final de certificación."
+  }
+ ],
+ "toleranciaAlertaDias": 0,
+ "semanaInicioLunes": "2026-12-28",
+ "fechaCertificacion": "2027-10-18",
+ "reportaA": {
+  "CEO": null,
+  "IMS": "CEO",
+  "QMS": "CEO",
+  "QC": "QMS",
+  "EHS": "QMS",
+  "FS": "QMS",
+  "PFM": "CEO",
+  "MFG": "CEO",
+  "HR": "CEO",
+  "SCM": "CEO",
+  "SD": "CEO",
+  "RD": "CEO"
+ },
+ "ordenMatriz": [
+  "CEO",
+  "IMS",
+  "QMS",
+  "QC",
+  "EHS",
+  "FS",
+  "PFM",
+  "MFG",
+  "HR",
+  "SCM",
+  "SD",
+  "RD"
+ ],
+ "fechaEvaluacion": null
+}

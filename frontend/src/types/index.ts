@@ -10,7 +10,10 @@ export type ModuloSistema =
   | "PERSONAS"
   | "PROVEEDORES"
   | "COMUNICACIONES"
-  | "GESTION_CAMBIOS";
+  | "GESTION_CAMBIOS"
+  | "REQUISITOS"
+  | "MATRIZ_COMUNICACION"
+  | "IMPLEMENTACION";
 
 export type NivelPermiso = "NINGUNO" | "VER" | "EDITAR" | "APROBAR";
 
@@ -42,6 +45,8 @@ export interface UsuarioSesion {
   nombre: string;
   email: string;
   rol: NombreRol;
+  /** Contraseña inicial pendiente de cambio: la app solo permite cambiarla hasta que lo haga. */
+  debeCambiarPassword?: boolean;
 }
 
 export interface ResultadoBusqueda {
@@ -131,6 +136,18 @@ export interface TipoDocumento {
   descripcion: string | null;
 }
 
+export type TipoArchivoDocumento = "ORIGINAL" | "PDF";
+
+export interface ArchivoDocumentoMeta {
+  id: string;
+  tipo: TipoArchivoDocumento;
+  nombre: string;
+  mime: string;
+  tamano: number;
+  sha256: string;
+  createdAt: string;
+}
+
 export interface VersionDocumento {
   id: string;
   numeroVersion: number;
@@ -141,6 +158,8 @@ export interface VersionDocumento {
   aprobadoPor: RefNombre | null;
   fechaAprobacion: string | null;
   createdAt: string;
+  /** Metadatos de los archivos cargados (sin contenido). */
+  archivos?: ArchivoDocumentoMeta[];
 }
 
 export interface Documento {
@@ -155,7 +174,7 @@ export interface Documento {
   responsableId: string;
   responsable?: RefNombre;
   proximaRevision: string | null;
-  versionVigente?: VersionDocumento | null;
+  versionVigente?: (Partial<VersionDocumento> & { archivos?: Pick<ArchivoDocumentoMeta, "tipo">[] }) | null;
   versiones?: VersionDocumento[];
 }
 
@@ -419,4 +438,240 @@ export interface GestionCambio {
   fechaComunicacion: string | null;
   fechaImplementacion: string | null;
   evidenciaImplementacion: string | null;
+}
+
+// --- Requisitos legales, de esquema y de cliente (PR-IMS-02-F01) ---
+export type TipoRequisito = "LEGAL" | "ESQUEMA" | "CLIENTE" | "OTRO";
+export type EstadoCumplimientoRequisito = "POR_EVALUAR" | "CUMPLE" | "PARCIAL" | "NO_CUMPLE" | "NO_APLICA";
+
+export interface Requisito {
+  id: string;
+  tipo: TipoRequisito;
+  sistema: string | null;
+  requisito: string;
+  fuente: string | null;
+  apartado: string | null;
+  comoSeCumple: string | null;
+  documentos: string | null;
+  areaId: string | null;
+  area?: RefNombre | null;
+  responsableId: string | null;
+  responsable?: RefNombre | null;
+  fechaVigor: string | null;
+  vigenciaConfirmada: string | null;
+  estado: EstadoCumplimientoRequisito;
+  evidencia: string | null;
+  proximaEvaluacion: string | null;
+}
+
+export interface ResumenRequisitos {
+  porEstado: Partial<Record<EstadoCumplimientoRequisito, number>>;
+  porTipo: Partial<Record<TipoRequisito, number>>;
+}
+
+// --- Matriz de comunicación entre gerencias (PR-IMS-04-F02) ---
+export type EstadoInterfaz = "PROPUESTA" | "ACEPTADA" | "CON_AJUSTE" | "RECHAZADA";
+
+export interface ComunicacionInterfaz {
+  id: string;
+  documentoCodigo: string;
+  documentoTitulo: string | null;
+  areaDuenaId: string;
+  areaDuena?: RefNombre;
+  areaContraparteId: string | null;
+  areaContraparte?: RefNombre | null;
+  contraparteTexto: string;
+  entrega: string | null;
+  recibe: string | null;
+  plazo: string | null;
+  estado: EstadoInterfaz;
+  observacion: string | null;
+}
+
+export interface ResumenInterfazArea {
+  areaId: string;
+  area: string;
+  total: number;
+  comoDuena: number;
+  comoContraparte: number;
+  aceptadas: number;
+  pendientes: number;
+  conAjuste: number;
+}
+
+// --- Paquete por esquema (PR-IMS-08-A02) ---
+export interface EsquemaDisponible {
+  esquema: string;
+  referencias: number;
+}
+
+export interface FilaPaqueteEsquema {
+  esquema: string;
+  referencia: string;
+  clausula: string;
+  documentos: { codigo: string; titulo: string; estado: string; carpeta: string | null }[];
+  registros: { codigo: string; titulo: string; estado: string; carpeta: string | null }[];
+  carpetas: string[];
+  estado: "LISTO" | "PENDIENTE" | "SIN_DOCUMENTO";
+}
+
+// --- Implementación (Herramienta de Implementación SGI 10 meses) ---
+export type SistemaGestion = "INOCUIDAD" | "CALIDAD" | "AMBIENTE" | "SST" | "CLIENTE";
+export type EstadoDocumentalEvidencia = "NO_INICIADO" | "EN_ELABORACION" | "EN_REVISION" | "APROBADO";
+export type EstadoImplementacionEvidencia = "NO_IMPLEMENTADO" | "EN_IMPLEMENTACION" | "IMPLEMENTADO" | "VERIFICADO";
+export type ResultadoVerificacion = "PENDIENTE" | "CONFORME" | "NC_MENOR" | "NC_MAYOR" | "NC_CRITICA" | "NO_APLICA";
+export type MetodoVerificacion = "OBSERVACION_EN_PISO" | "ENTREVISTA" | "REVISION_DE_REGISTROS" | "MUESTREO_Y_ANALISIS" | "SIMULACRO";
+export type DecisionCertificacion = "CERTIFICADA" | "CON_RESERVAS" | "NO_CERTIFICADA";
+
+export interface ProyectoImplementacion {
+  id: string;
+  nombre: string;
+  normaBase: string | null;
+  fechaInicio: string;
+  semanas: number;
+  pesoDocumental: number;
+  parametros: Record<string, unknown>;
+  fases: { id: string; codigo: string; nombre: string; orden: number }[];
+  criterios: { id: string; codigo: string; nombre: string; dimension: string; descripcion: string | null; calculo: string | null; peso: number }[];
+  cortes: { id: string; numero: number; fecha: string; hito: string | null }[];
+}
+
+export interface DashboardImplementacion {
+  fechaCorte: string;
+  avanceDocumental: number;
+  ejecucionPiso: number;
+  avancePlan: number;
+  avanceGlobalPonderado: number;
+  hallazgosAbiertos: number;
+  evidencias: number;
+  criticas: number;
+  semanaActual: number | "Sin iniciar" | "Concluido";
+  semanasRestantes: number | string;
+  fechaInicio: string;
+  fechaFin: string;
+  porSistema: { sistema: SistemaGestion; evidencias: number; aprobadas: number; pctDocumental: number; pctPiso: number }[];
+  porArea: { areaId: string; sigla: string; area: string; evidencias: number; aprobadas: number; pctDocumental: number; verificadas: number; pctPiso: number; avance: number; semaforo: "VERDE" | "AMARILLO" | "ROJO" }[];
+}
+
+export interface ActividadPlanMaestro {
+  id: string;
+  numero: number;
+  fase: { id: string; codigo: string; nombre: string };
+  nombre: string;
+  lidera: RefNombre;
+  participa: string | null;
+  autoriza: RefNombre | null;
+  entregable: string | null;
+  clausulas: string | null;
+  semanaInicio: number;
+  semanaFin: number;
+  avance: number;
+  observaciones: string | null;
+  fechaInicio: string;
+  fechaFin: string;
+  _count?: { evidencias: number };
+}
+
+export interface EvidenciaImplementacion {
+  id: string;
+  numero: number;
+  clausula: string;
+  capitulo: string | null;
+  tituloClausula: string | null;
+  evidencia: string;
+  sistema: SistemaGestion;
+  lidera: RefNombre;
+  participa: string | null;
+  autoriza: RefNombre | null;
+  critico: boolean;
+  actividad: { id: string; numero: number; nombre: string; semanaFin: number; fase: { codigo: string; nombre: string } } | null;
+  documentoCodigo: string | null;
+  estadoDocumental: EstadoDocumentalEvidencia;
+  fechaReal: string | null;
+  observaciones: string | null;
+  metodoVerificacion: MetodoVerificacion | null;
+  estadoImplementacion: EstadoImplementacionEvidencia;
+  resultado: ResultadoVerificacion;
+  evidenciaObservada: string | null;
+  verificador: RefNombre | null;
+  fechaVerificacion: string | null;
+  pctDocumental: number;
+  pctPiso: number;
+  semanaObjetivo: number | null;
+  fechaObjetivo: string | null;
+  desviacionDias: number | null;
+}
+
+export interface RequisitoCritico {
+  clausula: string;
+  titulo: string | null;
+  evidencias: number;
+  conformes: number;
+  noConformes: number;
+  estado: "CONFORME" | "NO CONFORME" | "PENDIENTE";
+  gerencias: string[];
+}
+
+export interface CorteBimestral {
+  id: string;
+  numero: number;
+  fecha: string;
+  hito: string | null;
+  semana: number;
+  estado: "Realizado" | "Próximo" | "Programado";
+  auditadas: number;
+  resultados: { id: string; areaId: string; area: RefNombre; conformidad: number | null; decision: DecisionCertificacion | null; observaciones: string | null }[];
+}
+
+export interface FilaPrelacion {
+  areaId: string;
+  sigla: string;
+  area: string;
+  reportaA: string | null;
+  evidencias: number;
+  criticas: number;
+  pctDocumental: number;
+  pctPiso: number;
+  criticasConformes: number;
+  ncGravesAbiertas: number;
+  vencidas: number;
+  vencidasLiberadas: number;
+  ultimaAuditoria: number;
+  semanaCierre: number;
+  fechaCierre: string | null;
+  participaEnOtros: number;
+  autorizaDeOtros: number;
+  criterios: { A1: number; A2: number; A3: number; A4: number; A5: number; A6: number; B1: number; B2: number; B3: number };
+  preparacion: number;
+  prioridad: number;
+  indice: number;
+  orden: number;
+  ordenConEvidencias: number | null;
+  puertas: { G1: boolean; G2: boolean; G3: boolean; G4: boolean; G5: boolean; G6: boolean };
+  puertasCumplidas: number;
+  elegible: boolean;
+  madurez: number;
+  estatus: string;
+  ola: number;
+  olaManual: number | null;
+  corteMeta: number;
+  fechaMeta: string | null;
+  brechaDias: number | null;
+  alerta: string;
+  decision: DecisionCertificacion | null;
+  siguientePuerta: string;
+}
+
+export interface PrelacionResultado {
+  fechaEvaluacion: string;
+  resumen: {
+    primera: { area: string; sigla: string; indice: number } | null;
+    listasParaCertificar: number;
+    totalGerencias: number;
+    primeraElegible: string | null;
+    alertasCronograma: number;
+    proximoCorte: { numero: number; fecha: string } | null;
+  };
+  filas: FilaPrelacion[];
+  pesos: Record<string, number>;
 }

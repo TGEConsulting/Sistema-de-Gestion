@@ -61,6 +61,7 @@ export async function crearUsuario(input: CrearUsuarioInput) {
       nombre: input.nombre,
       email: input.email,
       passwordHash,
+      debeCambiarPassword: true,
       rolId: rol.id,
       personaId: input.personaId,
     },
@@ -115,7 +116,8 @@ export async function cambiarPassword(id: string, password: string) {
   // Cambiar la contraseña invalida cualquier sesión abierta con la anterior.
   await prisma.usuario.update({
     where: { id },
-    data: { passwordHash, tokenVersion: { increment: 1 } },
+    // Contraseña asignada por un administrador: el usuario debe cambiarla en su siguiente ingreso.
+    data: { passwordHash, tokenVersion: { increment: 1 }, debeCambiarPassword: true },
   });
 }
 

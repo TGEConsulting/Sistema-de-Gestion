@@ -37,6 +37,8 @@ import { matrizComunicacionRouter } from "./modules/matriz-comunicacion/matriz.r
 
 export function createApp() {
   const app = express();
+  // Detrás de Vercel/proxies: la IP real llega en X-Forwarded-For (necesaria para el rate-limit por IP).
+  app.set("trust proxy", 1);
 
   app.use(requestIdMiddleware);
   app.use(helmet());

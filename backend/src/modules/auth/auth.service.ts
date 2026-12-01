@@ -1,10 +1,11 @@
+import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { OAuth2Client } from "google-auth-library";
 import { prisma } from "../../lib/prisma";
 import { env } from "../../config/env";
 import { AppError } from "../../utils/AppError";
-import type { LoginInput } from "./auth.validators";
+import type { CambiarPasswordPropiaInput, LoginInput } from "./auth.validators";
 import type { NombreRol } from "@prisma/client";
 
 const googleClient = env.googleClientId ? new OAuth2Client(env.googleClientId) : null;
@@ -14,6 +15,7 @@ type UsuarioConRol = {
   nombre: string;
   email: string;
   tokenVersion: number;
+  debeCambiarPassword: boolean;
   rol: { nombre: NombreRol };
 };
 
@@ -36,6 +38,7 @@ function emitirSesion(usuario: UsuarioConRol) {
       nombre: usuario.nombre,
       email: usuario.email,
       rol: usuario.rol.nombre,
+      debeCambiarPassword: usuario.debeCambiarPassword,
     },
   };
 }
@@ -58,6 +61,31 @@ export async function login(input: LoginInput) {
   await prisma.usuario.update({ where: { id: usuario.id }, data: { ultimoLogin: new Date() } });
 
   return emitirSesion(usuario);
+}
+
+/**
+ * Cambio de contraseña por el propio usuario (también el obligatorio del primer ingreso).
+ * Invalida las demás sesiones y devuelve una sesión nueva para no cerrar la actual.
+ */
+export async function cambiarPasswordPropia(usuarioId: string, input: CambiarPasswordPropiaInput) {
+  const usuario = await prisma.usuario.findUnique({ where: { id: usuarioId }, include: { rol: true } });
+  if (!usuario || usuario.deletedAt || !usuario.activo) throw AppError.unauthorized();
+  if (!(await bcrypt.compare(input.passwordActual, usuario.passwordHash))) {
+    throw AppError.badRequest("La contraseña actual no es correcta");
+  }
+  if (input.passwordActual === input.passwordNueva) {
+    throw AppError.badRequest("La contraseña nueva debe ser distinta a la actual");
+  }
+  const actualizado = await prisma.usuario.update({
+    where: { id: usuarioId },
+    data: {
+      passwordHash: await bcrypt.hash(input.passwordNueva, 10),
+      debeCambiarPassword: false,
+      tokenVersion: { increment: 1 },
+    },
+    include: { rol: true },
+  });
+  return emitirSesion(actualizado);
 }
 
 /**
@@ -102,9 +130,17 @@ export async function loginConGoogle(credential: string) {
     );
   }
 
-  await prisma.usuario.update({ where: { id: usuario.id }, data: { ultimoLogin: new Date() } });
+  // Google ya demostró la identidad: si tenía contraseña inicial pendiente, se anula
+  // (se sustituye por una aleatoria) para que la contraseña de semilla deje de servir.
+  const actualizado = await prisma.usuario.update({
+    where: { id: usuario.id },
+    data: usuario.debeCambiarPassword
+      ? { ultimoLogin: new Date(), debeCambiarPassword: false, passwordHash: await bcrypt.hash(crypto.randomUUID(), 10) }
+      : { ultimoLogin: new Date() },
+    include: { rol: true },
+  });
 
-  return emitirSesion(usuario);
+  return emitirSesion(actualizado);
 }
 
 export async function obtenerPerfil(usuarioId: string) {
@@ -122,6 +158,7 @@ export async function obtenerPerfil(usuarioId: string) {
     nombre: usuario.nombre,
     email: usuario.email,
     rol: usuario.rol.nombre,
+    debeCambiarPassword: usuario.debeCambiarPassword,
     persona: usuario.persona,
   };
 }

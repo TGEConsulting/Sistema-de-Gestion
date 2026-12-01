@@ -303,6 +303,8 @@ model Usuario {
   activo        Boolean   @default(true)
   ultimoLogin   DateTime?
   tokenVersion  Int       @default(0)
+  /// true cuando la contraseña la asignó un administrador o la semilla: el usuario debe cambiarla en su primer ingreso.
+  debeCambiarPassword Boolean @default(false)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   deletedAt     DateTime?

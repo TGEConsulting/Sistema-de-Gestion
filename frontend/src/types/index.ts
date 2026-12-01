@@ -45,6 +45,8 @@ export interface UsuarioSesion {
   nombre: string;
   email: string;
   rol: NombreRol;
+  /** Contraseña inicial pendiente de cambio: la app solo permite cambiarla hasta que lo haga. */
+  debeCambiarPassword?: boolean;
 }
 
 export interface ResultadoBusqueda {

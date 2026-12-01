@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { ProtectedRoute } from "@/routes/ProtectedRoute";
 import { DashboardLayout } from "@/layout/DashboardLayout";
 import { Login } from "@/pages/Login";
+import { CambiarPasswordPage } from "@/pages/CambiarPasswordPage";
 import { Dashboard } from "@/pages/Dashboard";
 import { DocumentosPage } from "@/pages/documentos/DocumentosPage";
 import { ObjetivosPage } from "@/pages/objetivos/ObjetivosPage";
@@ -25,6 +26,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
 
       <Route element={<ProtectedRoute />}>
+        <Route path="/cambiar-password" element={<CambiarPasswordPage />} />
         <Route element={<DashboardLayout />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/documentos" element={<DocumentosPage />} />

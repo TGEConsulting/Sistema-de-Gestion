@@ -86,7 +86,7 @@ async function main() {
     const u = await prisma.usuario.upsert({
       where: { email },
       update: {},
-      create: { email, passwordHash, nombre: `Gerente ${a.nombre}`, rolId: a.sigla === "IMS" ? rolAuditor.id : rolResponsable.id },
+      create: { email, passwordHash, debeCambiarPassword: true, nombre: `Gerente ${a.nombre}`, rolId: a.sigla === "IMS" ? rolAuditor.id : rolResponsable.id },
     });
     userId[a.sigla] = u.id;
     const existente = await prisma.proceso.findFirst({ where: { nombre: a.nombre, areaId: area.id } });

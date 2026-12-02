@@ -3987,17 +3987,17 @@
   "padre": "—",
   "area": "MFG",
   "lidera": "Manufacturing (Mfg)",
-  "participa": null,
+  "participa": "PFM, EHS, QC, FS",
   "autoriza": "Executive Management (CEO)",
-  "clausulas": "8.2.5",
+  "clausulas": "7.1, 8.2.5",
   "evidencias": null,
   "critico": "No",
   "carpeta": "05_Operacion_PPR",
   "rev": "00",
-  "estado": "Existente por actualizar",
-  "fechaEmision": null,
-  "proximaRevision": null,
-  "observacion": null
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-02",
+  "proximaRevision": "2027-12-02",
+  "observacion": "Emitido 02/12/2026: Rev 00 sustituye a PR-MAN-16 Rev 3; anexos A01–A11 y A15; alineado con PR-PFM-02."
  },
  {
   "codigo": "PL-SCM-03",

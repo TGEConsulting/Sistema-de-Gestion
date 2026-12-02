@@ -4007,17 +4007,17 @@
   "padre": "—",
   "area": "SCM",
   "lidera": "Supply Chain Management (SCM)",
-  "participa": null,
+  "participa": "QC, FS, SD, EHS",
   "autoriza": "Executive Management (CEO)",
-  "clausulas": "8.2.12",
+  "clausulas": "8.2.6, 8.2.12",
   "evidencias": null,
   "critico": "No",
   "carpeta": "07_Operacion_Producto_y_Cliente",
   "rev": "00",
-  "estado": "Existente por actualizar",
-  "fechaEmision": null,
-  "proximaRevision": null,
-  "observacion": null
+  "estado": "Emitido",
+  "fechaEmision": "2026-12-02",
+  "proximaRevision": "2027-12-02",
+  "observacion": "Emitido 02/12/2026: Rev 00 criterios mínimos del almacén de materiales; complementa PL-SCM-01 y PL-SD-01."
  },
  {
   "codigo": "PR-IMS-08-F04",

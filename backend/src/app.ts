@@ -31,9 +31,14 @@ import { busquedaRouter } from "./modules/busqueda/busqueda.routes";
 import { cronRouter } from "./modules/cron/cron.routes";
 import { permisosRouter } from "./modules/permisos/permisos.routes";
 import { cambiosRouter } from "./modules/cambios/cambios.routes";
+import { requisitosRouter } from "./modules/requisitos/requisitos.routes";
+import { implementacionRouter } from "./modules/implementacion/implementacion.routes";
+import { matrizComunicacionRouter } from "./modules/matriz-comunicacion/matriz.routes";
 
 export function createApp() {
   const app = express();
+  // Detrás de Vercel/proxies: la IP real llega en X-Forwarded-For (necesaria para el rate-limit por IP).
+  app.set("trust proxy", 1);
 
   app.use(requestIdMiddleware);
   app.use(helmet());
@@ -70,6 +75,9 @@ export function createApp() {
   app.use("/api/cron", cronRouter);
   app.use("/api/permisos", permisosRouter);
   app.use("/api/cambios", cambiosRouter);
+  app.use("/api/requisitos", requisitosRouter);
+  app.use("/api/implementacion", implementacionRouter);
+  app.use("/api/matriz-comunicacion", matrizComunicacionRouter);
 
   app.use(notFoundMiddleware);
   app.use(errorMiddleware);

@@ -2,9 +2,10 @@ import { Router } from "express";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { validate } from "../../middleware/validate.middleware";
 import { authMiddleware } from "../../middleware/auth.middleware";
-import { loginGoogleSchema, loginSchema } from "./auth.validators";
+import { cambiarPasswordPropiaSchema, loginGoogleSchema, loginSchema } from "./auth.validators";
 import { loginRateLimiter } from "../../middleware/rateLimit.middleware";
 import {
+  cambiarPasswordController,
   loginController,
   loginGoogleController,
   logoutAllController,
@@ -21,4 +22,10 @@ authRouter.post(
   asyncHandler(loginGoogleController)
 );
 authRouter.get("/me", authMiddleware, asyncHandler(meController));
+authRouter.post(
+  "/cambiar-password",
+  authMiddleware,
+  validate(cambiarPasswordPropiaSchema),
+  asyncHandler(cambiarPasswordController)
+);
 authRouter.post("/logout-all", authMiddleware, asyncHandler(logoutAllController));

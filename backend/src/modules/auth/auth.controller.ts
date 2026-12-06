@@ -12,6 +12,11 @@ export async function loginGoogleController(req: Request, res: Response) {
   res.json(result);
 }
 
+export async function cambiarPasswordController(req: Request, res: Response) {
+  if (!req.auth) throw AppError.unauthorized();
+  res.json(await authService.cambiarPasswordPropia(req.auth.sub, req.body));
+}
+
 export async function meController(req: Request, res: Response) {
   if (!req.auth) throw AppError.unauthorized();
   const perfil = await authService.obtenerPerfil(req.auth.sub);

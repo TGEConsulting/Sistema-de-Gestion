@@ -33,7 +33,7 @@ async function main() {
 
   console.log("Sembrando matriz de permisos por módulo...");
   const MODULOS: Array<
-    "DOCUMENTOS" | "OBJETIVOS" | "RIESGOS" | "NO_CONFORMIDADES" | "AUDITORIAS" | "INDICADORES" | "PERSONAS" | "PROVEEDORES" | "COMUNICACIONES" | "GESTION_CAMBIOS"
+    "DOCUMENTOS" | "OBJETIVOS" | "RIESGOS" | "NO_CONFORMIDADES" | "AUDITORIAS" | "INDICADORES" | "PERSONAS" | "PROVEEDORES" | "COMUNICACIONES" | "GESTION_CAMBIOS" | "REQUISITOS" | "MATRIZ_COMUNICACION" | "IMPLEMENTACION"
   > = [
     "DOCUMENTOS",
     "OBJETIVOS",
@@ -45,9 +45,12 @@ async function main() {
     "PROVEEDORES",
     "COMUNICACIONES",
     "GESTION_CAMBIOS",
+    "REQUISITOS",
+    "MATRIZ_COMUNICACION",
+    "IMPLEMENTACION",
   ];
 
-  const APROBAR_AUDITOR = new Set(["AUDITORIAS", "NO_CONFORMIDADES", "DOCUMENTOS", "GESTION_CAMBIOS"]);
+  const APROBAR_AUDITOR = new Set(["AUDITORIAS", "NO_CONFORMIDADES", "DOCUMENTOS", "GESTION_CAMBIOS", "REQUISITOS", "MATRIZ_COMUNICACION", "IMPLEMENTACION"]);
   const EDITAR_AUDITOR = new Set(["PROVEEDORES"]);
   const EDITAR_RESPONSABLE = new Set([
     "DOCUMENTOS",
@@ -57,6 +60,9 @@ async function main() {
     "INDICADORES",
     "PROVEEDORES",
     "GESTION_CAMBIOS",
+    "REQUISITOS",
+    "MATRIZ_COMUNICACION",
+    "IMPLEMENTACION",
   ]);
 
   const permisosDefault: Array<{ rolId: string; modulo: (typeof MODULOS)[number]; nivel: "VER" | "EDITAR" | "APROBAR" }> = [];

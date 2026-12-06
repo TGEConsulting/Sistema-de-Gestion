@@ -15,6 +15,9 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (error.response?.status === 403 && error.response?.data?.details?.code === "PASSWORD_CHANGE_REQUIRED") {
+      if (window.location.pathname !== "/cambiar-password") window.location.href = "/cambiar-password";
+    }
     if (error.response?.status === 401) {
       localStorage.removeItem("sgc_token");
       localStorage.removeItem("sgc_usuario");

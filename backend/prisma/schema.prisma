@@ -168,6 +168,7 @@ enum TipoNotificacion {
   RIESGO_SIN_TRATAMIENTO
   CAMBIO_COMUNICADO
   CAMBIO_TRANSICION_PROXIMA
+  REQUISITO_POR_EVALUAR
 }
 
 enum EstadoTarea {
@@ -195,6 +196,16 @@ model Area {
   documentos  Documento[]
   objetivos   Objetivo[]
   procesos    Proceso[]
+  requisitos  Requisito[]
+  interfacesDuenas       ComunicacionInterfaz[] @relation("InterfazAreaDuena")
+  interfacesContraparte  ComunicacionInterfaz[] @relation("InterfazAreaContraparte")
+  noConformidades        NoConformidad[]        @relation("NCArea")
+  actividadesLidera      ActividadPlanMaestro[] @relation("ActividadLidera")
+  actividadesAutoriza    ActividadPlanMaestro[] @relation("ActividadAutoriza")
+  evidenciasLidera       EvidenciaImplementacion[] @relation("EvidenciaLidera")
+  evidenciasAutoriza     EvidenciaImplementacion[] @relation("EvidenciaAutoriza")
+  resultadosCorte        CorteResultado[]
+  ajustesOla             AjusteOlaArea[]
 
   @@map("areas")
 }
@@ -237,6 +248,9 @@ enum ModuloSistema {
   PROVEEDORES
   COMUNICACIONES
   GESTION_CAMBIOS
+  REQUISITOS
+  MATRIZ_COMUNICACION
+  IMPLEMENTACION
 }
 
 enum NivelPermiso {
@@ -289,6 +303,8 @@ model Usuario {
   activo        Boolean   @default(true)
   ultimoLogin   DateTime?
   tokenVersion  Int       @default(0)
+  /// true cuando la contraseña la asignó un administrador o la semilla: el usuario debe cambiarla en su primer ingreso.
+  debeCambiarPassword Boolean @default(false)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   deletedAt     DateTime?
@@ -312,8 +328,10 @@ model Usuario {
   evaluacionesProveedor      EvaluacionProveedor[]    @relation("EvaluacionRealizadaPor")
   notificaciones             Notificacion[]
   tareasAsignadas            Tarea[]                  @relation("TareaAsignada")
+  requisitosResponsable      Requisito[]             @relation("RequisitoResponsable")
   cambiosSolicitados         GestionCambio[]          @relation("CambioSolicitante")
   cambiosComunicados         GestionCambio[]          @relation("CambioComunicadoPor")
+  verificacionesPiso         EvidenciaImplementacion[] @relation("EvidenciaVerificador")
 
   @@map("usuarios")
 }
@@ -345,6 +363,18 @@ model Documento {
   versionVigenteId    String?         @unique
   versionVigente      VersionDocumento? @relation("VersionVigente", fields: [versionVigenteId], references: [id])
   proximaRevision     DateTime?
+  // --- Metadatos del sistema documental (Norma Integrada / Lista Maestra PR-IMS-01-F01) ---
+  documentoPadreId    String?
+  documentoPadre      Documento?      @relation("DocumentoPadre", fields: [documentoPadreId], references: [id])
+  documentosHijos     Documento[]     @relation("DocumentoPadre")
+  nivel               Int?            // 1 manual/política, 2 procedimiento, 3 anexo/instructivo, 4 formato
+  revision            String?         // "00", "01"...
+  clausulas           String?         // cláusulas de la Norma Integrada que cubre
+  evidencias          String?         // n° de evidencias del Anexo B
+  participa           String?         // gerencias que participan (P)
+  autoriza            String?         // gerencia que autoriza (A)
+  carpeta             String?         // carpeta destino en el repositorio controlado
+  critico             Boolean         @default(false)
   createdAt           DateTime        @default(now())
   updatedAt           DateTime        @updatedAt
   deletedAt           DateTime?
@@ -354,6 +384,7 @@ model Documento {
 
   @@index([estado])
   @@index([areaId])
+  @@index([documentoPadreId])
   @@map("documentos")
 }
 
@@ -374,9 +405,35 @@ model VersionDocumento {
 
   documentoVigentePara Documento? @relation("VersionVigente")
   evidenciasLectura    EvidenciaLectura[]
+  archivos             ArchivoDocumento[]
 
   @@unique([documentoId, numeroVersion])
   @@map("versiones_documento")
+}
+
+enum TipoArchivoDocumento {
+  ORIGINAL // archivo editable (xlsx, docx, pdf...) — solo con permiso EDITAR
+  PDF      // vista de consulta (popup) — con permiso VER
+}
+
+/// Archivo físico de una versión del documento, guardado en la base de datos
+/// (no depende de GCS ni de disco local; funciona igual en Vercel serverless).
+model ArchivoDocumento {
+  id          String               @id @default(cuid())
+  versionId   String
+  version     VersionDocumento     @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  tipo        TipoArchivoDocumento
+  nombre      String
+  mime        String
+  tamano      Int
+  sha256      String
+  contenido   Bytes
+  subidoPorId String?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  @@unique([versionId, tipo])
+  @@map("archivos_documento")
 }
 
 model EvidenciaLectura {
@@ -551,6 +608,12 @@ model NoConformidad {
   fechaCompromiso   DateTime?
   estado            EstadoNC  @default(ABIERTA)
   evidenciaCierre   String?
+  // --- Clasificación de la Herramienta de Implementación (Hallazgos y CAPA) ---
+  clasificacion     ClasificacionNC?
+  areaId            String?
+  area              Area?     @relation("NCArea", fields: [areaId], references: [id])
+  sistema           SistemaGestion?
+  clausula          String?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
   deletedAt         DateTime?
@@ -560,6 +623,7 @@ model NoConformidad {
 
   @@index([estado])
   @@index([origen])
+  @@index([areaId])
   @@map("no_conformidades")
 }
 
@@ -848,4 +912,325 @@ model Tarea {
 
   @@index([asignadoAId, estado])
   @@map("tareas")
+}
+
+// ----------------------------------------------------------------------------
+// REQUISITOS LEGALES, DE ESQUEMA Y DE CLIENTE (PR-IMS-02-F01)
+// ----------------------------------------------------------------------------
+
+enum TipoRequisito {
+  LEGAL
+  ESQUEMA
+  CLIENTE
+  OTRO
+}
+
+enum EstadoCumplimientoRequisito {
+  POR_EVALUAR
+  CUMPLE
+  PARCIAL
+  NO_CUMPLE
+  NO_APLICA
+}
+
+model Requisito {
+  id                 String                      @id @default(cuid())
+  tipo               TipoRequisito
+  sistema            String?                     // Inocuidad, Calidad, Ambiental, SST, Cliente...
+  requisito          String                      // norma, ley, cláusula del esquema o requisito del cliente
+  fuente             String?                     // autoridad / organismo / cliente emisor
+  apartado           String?                     // apartado o cláusula aplicable
+  comoSeCumple       String?                     // cómo lo cumple la organización
+  documentos         String?                     // códigos de documentos del sistema que lo cubren
+  areaId             String?
+  area               Area?                       @relation(fields: [areaId], references: [id])
+  responsableId      String?
+  responsable        Usuario?                    @relation("RequisitoResponsable", fields: [responsableId], references: [id])
+  fechaVigor         DateTime?
+  vigenciaConfirmada String?                     // nota de confirmación (fecha, fuente, cambios)
+  estado             EstadoCumplimientoRequisito @default(POR_EVALUAR)
+  evidencia          String?
+  proximaEvaluacion  DateTime?
+  createdAt          DateTime                    @default(now())
+  updatedAt          DateTime                    @updatedAt
+  deletedAt          DateTime?
+
+  @@index([tipo])
+  @@index([estado])
+  @@map("requisitos")
+}
+
+// ----------------------------------------------------------------------------
+// MATRIZ DE COMUNICACIÓN ENTRE GERENCIAS (PR-IMS-04-F02)
+// ----------------------------------------------------------------------------
+
+enum EstadoInterfaz {
+  PROPUESTA
+  ACEPTADA
+  CON_AJUSTE
+  RECHAZADA
+}
+
+model ComunicacionInterfaz {
+  id                 String         @id @default(cuid())
+  documentoCodigo    String         // procedimiento que define la interfaz
+  documentoTitulo    String?
+  areaDuenaId        String
+  areaDuena          Area           @relation("InterfazAreaDuena", fields: [areaDuenaId], references: [id])
+  areaContraparteId  String?
+  areaContraparte    Area?          @relation("InterfazAreaContraparte", fields: [areaContraparteId], references: [id])
+  contraparteTexto   String         // nombre de la contraparte tal como lo cita el procedimiento (incluye externos)
+  entrega            String?        // qué entrega la contraparte al proceso
+  recibe             String?        // qué recibe la contraparte del proceso
+  plazo              String?
+  estado             EstadoInterfaz @default(PROPUESTA)
+  observacion        String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  deletedAt          DateTime?
+
+  @@index([documentoCodigo])
+  @@index([areaDuenaId])
+  @@index([areaContraparteId])
+  @@map("comunicacion_interfaces")
+}
+
+// ----------------------------------------------------------------------------
+// REFERENCIAS DE ESQUEMAS GFSI / NORMAS ↔ CLÁUSULAS DE LA NORMA INTEGRADA (paquete por esquema)
+// ----------------------------------------------------------------------------
+
+model EsquemaReferencia {
+  id         String @id @default(cuid())
+  esquema    String // FSSC 22000 v7, BRCGS FS v9, IFS Food V8, SQF Ed. 9, Tiendas 3B V2025, ISO 9001:2015...
+  referencia String // cláusula o requisito del esquema
+  clausula   String // cláusula de la Norma Integrada que lo cubre
+
+  @@unique([esquema, referencia, clausula])
+  @@index([esquema])
+  @@map("esquema_referencias")
+}
+
+// ----------------------------------------------------------------------------
+// IMPLEMENTACIÓN — Herramienta de Implementación SGI 10 meses (Plan Maestro,
+// Checklist Documental, Verificación en Piso, Cortes Bimestrales y Prelación)
+// ----------------------------------------------------------------------------
+
+enum SistemaGestion {
+  INOCUIDAD
+  CALIDAD
+  AMBIENTE
+  SST
+  CLIENTE
+}
+
+enum ClasificacionNC {
+  NC_CRITICA
+  NC_MAYOR
+  NC_MENOR
+  OBSERVACION
+  OPORTUNIDAD_MEJORA
+}
+
+enum EstadoDocumentalEvidencia {
+  NO_INICIADO      // 0 %
+  EN_ELABORACION   // 40 %
+  EN_REVISION      // 75 %
+  APROBADO         // 100 % · Aprobado y liberado
+}
+
+enum EstadoImplementacionEvidencia {
+  NO_IMPLEMENTADO      // 0 %
+  EN_IMPLEMENTACION    // 40 %
+  IMPLEMENTADO         // 80 %
+  VERIFICADO           // 100 % · Implementado y verificado
+}
+
+enum ResultadoVerificacion {
+  PENDIENTE
+  CONFORME
+  NC_MENOR
+  NC_MAYOR
+  NC_CRITICA
+  NO_APLICA
+}
+
+enum MetodoVerificacion {
+  OBSERVACION_EN_PISO
+  ENTREVISTA
+  REVISION_DE_REGISTROS
+  MUESTREO_Y_ANALISIS
+  SIMULACRO
+}
+
+enum DecisionCertificacion {
+  CERTIFICADA
+  CON_RESERVAS
+  NO_CERTIFICADA
+}
+
+/// Proyecto de implementación (uno activo). `parametros` guarda los 12 parámetros,
+/// las 6 puertas y las 3 olas de la hoja "Criterios y Pesos".
+model ProyectoImplementacion {
+  id                 String   @id @default(cuid())
+  nombre             String
+  normaBase          String?  // Norma Integrada v29 (MN-IMS-01)
+  fechaInicio        DateTime // lunes de la semana 1 del plan
+  semanas            Int      @default(44)
+  pesoDocumental     Float    @default(0.4) // avance global ponderado = doc*peso + piso*(1-peso)
+  parametros         Json
+  activo             Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  fases       FaseImplementacion[]
+  actividades ActividadPlanMaestro[]
+  evidencias  EvidenciaImplementacion[]
+  cortes      CorteBimestral[]
+  criterios   CriterioPrelacion[]
+  ajustesOla  AjusteOlaArea[]
+
+  @@map("impl_proyectos")
+}
+
+model FaseImplementacion {
+  id          String @id @default(cuid())
+  proyectoId  String
+  proyecto    ProyectoImplementacion @relation(fields: [proyectoId], references: [id])
+  codigo      String // F0..F7
+  nombre      String
+  orden       Int
+
+  actividades ActividadPlanMaestro[]
+
+  @@unique([proyectoId, codigo])
+  @@map("impl_fases")
+}
+
+/// Plan Maestro Gantt: 50 actividades con L/P/A y semanas.
+model ActividadPlanMaestro {
+  id             String @id @default(cuid())
+  proyectoId     String
+  proyecto       ProyectoImplementacion @relation(fields: [proyectoId], references: [id])
+  numero         Int
+  faseId         String
+  fase           FaseImplementacion @relation(fields: [faseId], references: [id])
+  nombre         String
+  lideraAreaId   String
+  lidera         Area   @relation("ActividadLidera", fields: [lideraAreaId], references: [id])
+  participa      String? // siglas separadas por coma
+  autorizaAreaId String?
+  autoriza       Area?  @relation("ActividadAutoriza", fields: [autorizaAreaId], references: [id])
+  entregable     String?
+  clausulas      String?
+  semanaInicio   Int
+  semanaFin      Int
+  avance         Int    @default(0) // 0-100
+  observaciones  String?
+  updatedAt      DateTime @updatedAt
+
+  evidencias     EvidenciaImplementacion[]
+
+  @@unique([proyectoId, numero])
+  @@map("impl_actividades")
+}
+
+/// Las 239 evidencias objetivas del Anexo B: checklist documental + verificación en piso.
+model EvidenciaImplementacion {
+  id                   String @id @default(cuid())
+  proyectoId           String
+  proyecto             ProyectoImplementacion @relation(fields: [proyectoId], references: [id])
+  numero               Int
+  clausula             String
+  capitulo             String?
+  tituloClausula       String?
+  evidencia            String
+  sistema              SistemaGestion
+  lideraAreaId         String
+  lidera               Area   @relation("EvidenciaLidera", fields: [lideraAreaId], references: [id])
+  participa            String?
+  autorizaAreaId       String?
+  autoriza             Area?  @relation("EvidenciaAutoriza", fields: [autorizaAreaId], references: [id])
+  critico              Boolean @default(false)
+  actividadId          String?
+  actividad            ActividadPlanMaestro? @relation(fields: [actividadId], references: [id])
+  documentoCodigo      String? // código(s) de la Lista Maestra que la cubren
+  // --- Checklist documental ---
+  estadoDocumental     EstadoDocumentalEvidencia @default(NO_INICIADO)
+  fechaReal            DateTime?
+  observaciones        String?
+  // --- Verificación en piso ---
+  metodoVerificacion   MetodoVerificacion?
+  estadoImplementacion EstadoImplementacionEvidencia @default(NO_IMPLEMENTADO)
+  resultado            ResultadoVerificacion @default(PENDIENTE)
+  evidenciaObservada   String?
+  verificadorId        String?
+  verificador          Usuario? @relation("EvidenciaVerificador", fields: [verificadorId], references: [id])
+  fechaVerificacion    DateTime?
+  updatedAt            DateTime @updatedAt
+
+  @@unique([proyectoId, numero])
+  @@index([lideraAreaId])
+  @@index([sistema])
+  @@map("impl_evidencias")
+}
+
+model CorteBimestral {
+  id          String @id @default(cuid())
+  proyectoId  String
+  proyecto    ProyectoImplementacion @relation(fields: [proyectoId], references: [id])
+  numero      Int
+  fecha       DateTime
+  hito        String?
+
+  resultados  CorteResultado[]
+
+  @@unique([proyectoId, numero])
+  @@map("impl_cortes")
+}
+
+/// Resultado de la auditoría bimestral y decisión de certificación por gerencia.
+model CorteResultado {
+  id            String @id @default(cuid())
+  corteId       String
+  corte         CorteBimestral @relation(fields: [corteId], references: [id])
+  areaId        String
+  area          Area   @relation(fields: [areaId], references: [id])
+  conformidad   Float?  // 0-1
+  decision      DecisionCertificacion?
+  observaciones String?
+  updatedAt     DateTime @updatedAt
+
+  @@unique([corteId, areaId])
+  @@map("impl_corte_resultados")
+}
+
+/// Los 9 criterios (A1-A6 preparación real, B1-B3 prioridad estratégica) y sus pesos.
+model CriterioPrelacion {
+  id          String @id @default(cuid())
+  proyectoId  String
+  proyecto    ProyectoImplementacion @relation(fields: [proyectoId], references: [id])
+  codigo      String // A1..B3
+  nombre      String
+  dimension   String
+  descripcion String?
+  calculo     String?
+  peso        Int
+
+  @@unique([proyectoId, codigo])
+  @@map("impl_criterios")
+}
+
+/// Ajuste manual de ola por decisión del comité (vacío = ola calculada).
+model AjusteOlaArea {
+  id          String @id @default(cuid())
+  proyectoId  String
+  proyecto    ProyectoImplementacion @relation(fields: [proyectoId], references: [id])
+  areaId      String
+  area        Area   @relation(fields: [areaId], references: [id])
+  ola         Int?
+  motivo      String?
+  updatedAt   DateTime @updatedAt
+
+  @@unique([proyectoId, areaId])
+  @@map("impl_ajustes_ola")
 }

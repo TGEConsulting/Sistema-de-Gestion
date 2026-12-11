@@ -73,7 +73,7 @@ export async function obtenerRiesgo(id: string) {
 }
 
 export async function crearRiesgo(input: CrearRiesgoInput) {
-  const existente = await prisma.riesgo.findUnique({ where: { codigo: input.codigo } });
+  const existente = await prisma.riesgo.findFirst({ where: { codigo: input.codigo } });
   if (existente) throw AppError.conflict("Ya existe un riesgo con ese código");
 
   const { puntaje, nivel } = calcularNivelRiesgo(input.probabilidad, input.impacto);

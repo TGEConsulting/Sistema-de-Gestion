@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { prisma } from "../../lib/prisma";
+import { prisma, prismaGlobal } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
 import { enviarCorreoBienvenida } from "../../lib/email";
 import type {
@@ -47,8 +47,15 @@ export async function obtenerUsuario(id: string) {
   return serializar(usuario);
 }
 
-export async function crearUsuario(input: CrearUsuarioInput) {
-  const existente = await prisma.usuario.findUnique({ where: { email: input.email } });
+export async function crearUsuario(input: CrearUsuarioInput, empresaId: string | null) {
+  // El usuario nuevo queda en la empresa de quien lo da de alta.
+  if (!empresaId) {
+    throw AppError.badRequest(
+      "Tu usuario no pertenece a una empresa. Los usuarios se dan de alta desde la cuenta de su empresa."
+    );
+  }
+  // El correo es único en toda la plataforma (con él se inicia sesión), no solo en la empresa.
+  const existente = await prismaGlobal.usuario.findUnique({ where: { email: input.email } });
   if (existente) throw AppError.conflict("Ya existe un usuario con ese email");
 
   const rol = await prisma.rol.findUnique({ where: { nombre: input.rol } });
@@ -63,6 +70,7 @@ export async function crearUsuario(input: CrearUsuarioInput) {
       passwordHash,
       rolId: rol.id,
       personaId: input.personaId,
+      empresaId,
     },
     include: { rol: true },
   });

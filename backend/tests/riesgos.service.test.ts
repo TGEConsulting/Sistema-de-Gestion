@@ -68,7 +68,7 @@ describe("actualizarRiesgo", () => {
 
 describe("crearRiesgo", () => {
   it("rechaza un código duplicado", async () => {
-    prismaMock.riesgo.findUnique.mockResolvedValue(riesgoBase());
+    prismaMock.riesgo.findFirst.mockResolvedValue(riesgoBase());
 
     await expect(
       crearRiesgo({
@@ -86,7 +86,7 @@ describe("crearRiesgo", () => {
   });
 
   it("calcula el nivel de riesgo al crear", async () => {
-    prismaMock.riesgo.findUnique.mockResolvedValue(null);
+    prismaMock.riesgo.findFirst.mockResolvedValue(null);
     prismaMock.riesgo.create.mockResolvedValue({});
 
     await crearRiesgo({

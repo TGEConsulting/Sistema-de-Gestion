@@ -85,7 +85,7 @@ export async function obtenerDocumento(id: string) {
 }
 
 export async function crearDocumento(input: CrearDocumentoInput, usuarioId: string) {
-  const codigoExistente = await prisma.documento.findUnique({ where: { codigo: input.codigo } });
+  const codigoExistente = await prisma.documento.findFirst({ where: { codigo: input.codigo } });
   if (codigoExistente) throw AppError.conflict("Ya existe un documento con ese código");
 
   return prisma.$transaction(async (tx) => {

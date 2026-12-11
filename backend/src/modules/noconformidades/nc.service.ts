@@ -62,7 +62,7 @@ export async function obtenerNC(id: string) {
 }
 
 export async function crearNC(input: CrearNCInput) {
-  const existente = await prisma.noConformidad.findUnique({ where: { codigo: input.codigo } });
+  const existente = await prisma.noConformidad.findFirst({ where: { codigo: input.codigo } });
   if (existente) throw AppError.conflict("Ya existe una NC con ese código");
 
   return prisma.noConformidad.create({ data: { ...input, estado: "ABIERTA" } });

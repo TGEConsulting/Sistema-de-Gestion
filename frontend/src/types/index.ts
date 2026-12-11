@@ -42,6 +42,35 @@ export interface UsuarioSesion {
   nombre: string;
   email: string;
   rol: NombreRol;
+  // Opcionales: una sesión guardada antes de la versión multiempresa no los trae
+  // hasta que se refresca con /auth/me.
+  esSuperadmin?: boolean;
+  empresa?: { id: string; nombre: string } | null;
+  secciones?: ModuloSistema[];
+}
+
+export type EstadoEmpresa = "ACTIVA" | "SUSPENDIDA";
+
+export interface Paquete {
+  id: string;
+  nombre: string;
+  descripcion: string | null;
+  nivel: number;
+  activo: boolean;
+  secciones: ModuloSistema[];
+  empresas: number;
+}
+
+export interface EmpresaPlataforma {
+  id: string;
+  nombre: string;
+  razonSocial: string | null;
+  estado: EstadoEmpresa;
+  paquete: { id: string; nombre: string };
+  seccionesPaquete: ModuloSistema[];
+  secciones: ModuloSistema[];
+  usuarios: number;
+  createdAt: string;
 }
 
 export interface ResultadoBusqueda {

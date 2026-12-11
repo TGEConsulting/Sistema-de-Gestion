@@ -4,6 +4,6 @@ import * as dashboardService from "./dashboard.service";
 
 export async function resumen(req: Request, res: Response) {
   if (!req.auth) throw AppError.unauthorized();
-  const data = await dashboardService.obtenerResumen(req.auth.sub);
+  const data = await dashboardService.obtenerResumen(req.auth.sub, req.auth.secciones);
   res.json(data);
 }

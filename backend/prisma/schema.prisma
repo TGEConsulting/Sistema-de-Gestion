@@ -181,36 +181,45 @@ enum EstadoTarea {
 // PERSONAS Y ROLES
 // ----------------------------------------------------------------------------
 
+// Las tablas de negocio llevan empresaId. El servidor lo pone siempre (ver
+// src/lib/prisma.ts); el valor por defecto solo existe para que un INSERT sin
+// empresa falle en vez de dejar un registro sin dueño.
 model Area {
-  id          String   @id @default(cuid())
-  nombre      String   @unique
+  id          String    @id @default(cuid())
+  empresaId   String    @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa     Empresa   @relation(fields: [empresaId], references: [id])
+  nombre      String
   descripcion String?
-  activo      Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  activo      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
   deletedAt   DateTime?
 
-  puestos     Puesto[]
-  personas    Persona[]
-  documentos  Documento[]
-  objetivos   Objetivo[]
-  procesos    Proceso[]
+  puestos    Puesto[]
+  personas   Persona[]
+  documentos Documento[]
+  objetivos  Objetivo[]
+  procesos   Proceso[]
 
+  @@unique([empresaId, nombre])
   @@map("areas")
 }
 
 model Puesto {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
+  empresaId String    @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa   Empresa   @relation(fields: [empresaId], references: [id])
   nombre    String
   areaId    String
-  area      Area     @relation(fields: [areaId], references: [id])
-  activo    Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  area      Area      @relation(fields: [areaId], references: [id])
+  activo    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  personas  Persona[]
+  personas Persona[]
 
+  @@index([empresaId])
   @@map("puestos")
 }
 
@@ -247,75 +256,181 @@ enum NivelPermiso {
 }
 
 model PermisoModulo {
-  id     String        @id @default(cuid())
-  rolId  String
-  rol    Rol           @relation(fields: [rolId], references: [id], onDelete: Cascade)
-  modulo ModuloSistema
-  nivel  NivelPermiso  @default(NINGUNO)
+  id        String        @id @default(cuid())
+  empresaId String        @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa   Empresa       @relation(fields: [empresaId], references: [id])
+  rolId     String
+  rol       Rol           @relation(fields: [rolId], references: [id], onDelete: Cascade)
+  modulo    ModuloSistema
+  nivel     NivelPermiso  @default(NINGUNO)
 
-  @@unique([rolId, modulo])
+  @@unique([empresaId, rolId, modulo])
   @@map("permisos_modulo")
 }
 
 model Persona {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
+  empresaId String    @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa   Empresa   @relation(fields: [empresaId], references: [id])
   nombre    String
   apellido  String
-  email     String?  @unique
+  email     String?
   telefono  String?
   puestoId  String?
-  puesto    Puesto?  @relation(fields: [puestoId], references: [id])
+  puesto    Puesto?   @relation(fields: [puestoId], references: [id])
   areaId    String?
-  area      Area?    @relation(fields: [areaId], references: [id])
-  activo    Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  area      Area?     @relation(fields: [areaId], references: [id])
+  activo    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  usuario   Usuario?
+  usuario Usuario?
 
+  @@unique([empresaId, email])
   @@map("personas")
 }
 
 model Usuario {
-  id            String    @id @default(cuid())
-  email         String    @unique
-  passwordHash  String
-  nombre        String
-  rolId         String
-  rol           Rol       @relation(fields: [rolId], references: [id])
-  personaId     String?   @unique
-  persona       Persona?  @relation(fields: [personaId], references: [id])
-  activo        Boolean   @default(true)
-  ultimoLogin   DateTime?
-  tokenVersion  Int       @default(0)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  deletedAt     DateTime?
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  nombre       String
+  rolId        String
+  rol          Rol       @relation(fields: [rolId], references: [id])
+  personaId    String?   @unique
+  persona      Persona?  @relation(fields: [personaId], references: [id])
+  activo       Boolean   @default(true)
+  ultimoLogin  DateTime?
+  tokenVersion Int       @default(0)
+  // Administra la plataforma (empresas y paquetes). No depende del rol dentro de la empresa.
+  esSuperadmin Boolean   @default(false)
+  empresaId    String?
+  empresa      Empresa?  @relation(fields: [empresaId], references: [id])
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
 
-  documentosResponsable      Documento[]            @relation("DocumentoResponsable")
-  versionesCreadas           VersionDocumento[]      @relation("VersionCreadaPor")
-  versionesAprobadas         VersionDocumento[]      @relation("VersionAprobadaPor")
-  evidenciasLectura          EvidenciaLectura[]
-  objetivosResponsable       Objetivo[]              @relation("ObjetivoResponsable")
-  planesResponsable          Plan[]                  @relation("PlanResponsable")
-  actividadesResponsable     Actividad[]             @relation("ActividadResponsable")
-  procesosResponsable        Proceso[]               @relation("ProcesoResponsable")
-  riesgosResponsable         Riesgo[]                @relation("RiesgoResponsable")
-  tratamientosResponsable    PlanTratamientoRiesgo[]  @relation("TratamientoResponsable")
-  ncResponsable              NoConformidad[]         @relation("NCResponsable")
-  accionesResponsable        AccionNC[]              @relation("AccionResponsable")
-  auditoriasLider            Auditoria[]             @relation("AuditoriaLider")
-  hallazgosResponsable       Hallazgo[]               @relation("HallazgoResponsable")
-  indicadoresResponsable     Indicador[]             @relation("IndicadorResponsable")
-  registrosCapturados        RegistroIndicador[]      @relation("RegistroCapturadoPor")
-  evaluacionesProveedor      EvaluacionProveedor[]    @relation("EvaluacionRealizadaPor")
-  notificaciones             Notificacion[]
-  tareasAsignadas            Tarea[]                  @relation("TareaAsignada")
-  cambiosSolicitados         GestionCambio[]          @relation("CambioSolicitante")
-  cambiosComunicados         GestionCambio[]          @relation("CambioComunicadoPor")
+  documentosResponsable   Documento[]             @relation("DocumentoResponsable")
+  versionesCreadas        VersionDocumento[]      @relation("VersionCreadaPor")
+  versionesAprobadas      VersionDocumento[]      @relation("VersionAprobadaPor")
+  evidenciasLectura       EvidenciaLectura[]
+  objetivosResponsable    Objetivo[]              @relation("ObjetivoResponsable")
+  planesResponsable       Plan[]                  @relation("PlanResponsable")
+  actividadesResponsable  Actividad[]             @relation("ActividadResponsable")
+  procesosResponsable     Proceso[]               @relation("ProcesoResponsable")
+  riesgosResponsable      Riesgo[]                @relation("RiesgoResponsable")
+  tratamientosResponsable PlanTratamientoRiesgo[] @relation("TratamientoResponsable")
+  ncResponsable           NoConformidad[]         @relation("NCResponsable")
+  accionesResponsable     AccionNC[]              @relation("AccionResponsable")
+  auditoriasLider         Auditoria[]             @relation("AuditoriaLider")
+  hallazgosResponsable    Hallazgo[]              @relation("HallazgoResponsable")
+  indicadoresResponsable  Indicador[]             @relation("IndicadorResponsable")
+  registrosCapturados     RegistroIndicador[]     @relation("RegistroCapturadoPor")
+  evaluacionesProveedor   EvaluacionProveedor[]   @relation("EvaluacionRealizadaPor")
+  notificaciones          Notificacion[]
+  tareasAsignadas         Tarea[]                 @relation("TareaAsignada")
+  cambiosSolicitados      GestionCambio[]         @relation("CambioSolicitante")
+  cambiosComunicados      GestionCambio[]         @relation("CambioComunicadoPor")
 
+  @@index([empresaId])
   @@map("usuarios")
+}
+
+// ----------------------------------------------------------------------------
+// PLATAFORMA: EMPRESAS, PAQUETES Y SECCIONES
+// ----------------------------------------------------------------------------
+// Un paquete habilita un conjunto de secciones (módulos del sistema). Cada empresa
+// tiene un paquete y, si hace falta, ajustes que le agregan o quitan secciones.
+
+enum EstadoEmpresa {
+  ACTIVA
+  SUSPENDIDA
+}
+
+model Paquete {
+  id          String   @id @default(cuid())
+  nombre      String   @unique
+  descripcion String?
+  // Orden del paquete: 1 es el más básico.
+  nivel       Int      @default(1)
+  // Un paquete inactivo conserva a sus empresas pero no admite nuevas.
+  activo      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  secciones PaqueteSeccion[]
+  empresas  Empresa[]
+
+  @@map("paquetes")
+}
+
+model PaqueteSeccion {
+  paqueteId String
+  paquete   Paquete       @relation(fields: [paqueteId], references: [id], onDelete: Cascade)
+  modulo    ModuloSistema
+
+  @@id([paqueteId, modulo])
+  @@map("paquete_secciones")
+}
+
+model Empresa {
+  id          String        @id @default(cuid())
+  nombre      String        @unique
+  razonSocial String?
+  estado      EstadoEmpresa @default(ACTIVA)
+  paqueteId   String
+  paquete     Paquete       @relation(fields: [paqueteId], references: [id])
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  ajustes               EmpresaSeccion[]
+  usuarios              Usuario[]
+  Area                  Area[]
+  Puesto                Puesto[]
+  PermisoModulo         PermisoModulo[]
+  Persona               Persona[]
+  TipoDocumento         TipoDocumento[]
+  Documento             Documento[]
+  VersionDocumento      VersionDocumento[]
+  EvidenciaLectura      EvidenciaLectura[]
+  Objetivo              Objetivo[]
+  Plan                  Plan[]
+  Actividad             Actividad[]
+  Proceso               Proceso[]
+  CategoriaRiesgo       CategoriaRiesgo[]
+  Riesgo                Riesgo[]
+  PlanTratamientoRiesgo PlanTratamientoRiesgo[]
+  NoConformidad         NoConformidad[]
+  AccionNC              AccionNC[]
+  GestionCambio         GestionCambio[]
+  ProgramaAuditoria     ProgramaAuditoria[]
+  Auditoria             Auditoria[]
+  Checklist             Checklist[]
+  PreguntaChecklist     PreguntaChecklist[]
+  Hallazgo              Hallazgo[]
+  InformeAuditoria      InformeAuditoria[]
+  Indicador             Indicador[]
+  RegistroIndicador     RegistroIndicador[]
+  Proveedor             Proveedor[]
+  EvaluacionProveedor   EvaluacionProveedor[]
+  DocumentoProveedor    DocumentoProveedor[]
+  Notificacion          Notificacion[]
+  Tarea                 Tarea[]
+
+  @@map("empresas")
+}
+
+// Diferencia de una empresa contra su paquete: una sección extra (habilitada = true)
+// o una sección del paquete que se le quita (habilitada = false).
+model EmpresaSeccion {
+  empresaId  String
+  empresa    Empresa       @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  modulo     ModuloSistema
+  habilitada Boolean
+
+  @@id([empresaId, modulo])
+  @@map("empresa_secciones")
 }
 
 // ----------------------------------------------------------------------------
@@ -323,73 +438,85 @@ model Usuario {
 // ----------------------------------------------------------------------------
 
 model TipoDocumento {
-  id          String   @id @default(cuid())
-  nombre      String   @unique
+  id          String      @id @default(cuid())
+  empresaId   String      @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa     Empresa     @relation(fields: [empresaId], references: [id])
+  nombre      String
   descripcion String?
   documentos  Documento[]
 
+  @@unique([empresaId, nombre])
   @@map("tipos_documento")
 }
 
 model Documento {
-  id                  String          @id @default(cuid())
-  codigo              String          @unique
-  titulo              String
-  tipoDocumentoId     String
-  tipoDocumento       TipoDocumento   @relation(fields: [tipoDocumentoId], references: [id])
-  areaId              String
-  area                Area            @relation(fields: [areaId], references: [id])
-  responsableId       String
-  responsable         Usuario         @relation("DocumentoResponsable", fields: [responsableId], references: [id])
-  estado              EstadoDocumento @default(BORRADOR)
-  versionVigenteId    String?         @unique
-  versionVigente      VersionDocumento? @relation("VersionVigente", fields: [versionVigenteId], references: [id])
-  proximaRevision     DateTime?
-  createdAt           DateTime        @default(now())
-  updatedAt           DateTime        @updatedAt
-  deletedAt           DateTime?
+  id               String            @id @default(cuid())
+  empresaId        String            @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa          Empresa           @relation(fields: [empresaId], references: [id])
+  codigo           String
+  titulo           String
+  tipoDocumentoId  String
+  tipoDocumento    TipoDocumento     @relation(fields: [tipoDocumentoId], references: [id])
+  areaId           String
+  area             Area              @relation(fields: [areaId], references: [id])
+  responsableId    String
+  responsable      Usuario           @relation("DocumentoResponsable", fields: [responsableId], references: [id])
+  estado           EstadoDocumento   @default(BORRADOR)
+  versionVigenteId String?           @unique
+  versionVigente   VersionDocumento? @relation("VersionVigente", fields: [versionVigenteId], references: [id])
+  proximaRevision  DateTime?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  deletedAt        DateTime?
 
-  versiones           VersionDocumento[] @relation("VersionesDelDocumento")
-  evidenciasLectura   EvidenciaLectura[]
+  versiones         VersionDocumento[] @relation("VersionesDelDocumento")
+  evidenciasLectura EvidenciaLectura[]
 
+  @@unique([empresaId, codigo])
   @@index([estado])
   @@index([areaId])
   @@map("documentos")
 }
 
 model VersionDocumento {
-  id                String    @id @default(cuid())
-  documentoId       String
-  documento         Documento @relation("VersionesDelDocumento", fields: [documentoId], references: [id])
-  numeroVersion     Int
-  archivoUrl        String?
-  cambios           String?
-  estado            EstadoDocumento @default(EN_REVISION)
-  creadoPorId       String
-  creadoPor         Usuario   @relation("VersionCreadaPor", fields: [creadoPorId], references: [id])
-  aprobadoPorId     String?
-  aprobadoPor       Usuario?  @relation("VersionAprobadaPor", fields: [aprobadoPorId], references: [id])
-  fechaAprobacion   DateTime?
-  createdAt         DateTime  @default(now())
+  id              String          @id @default(cuid())
+  empresaId       String          @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa         Empresa         @relation(fields: [empresaId], references: [id])
+  documentoId     String
+  documento       Documento       @relation("VersionesDelDocumento", fields: [documentoId], references: [id])
+  numeroVersion   Int
+  archivoUrl      String?
+  cambios         String?
+  estado          EstadoDocumento @default(EN_REVISION)
+  creadoPorId     String
+  creadoPor       Usuario         @relation("VersionCreadaPor", fields: [creadoPorId], references: [id])
+  aprobadoPorId   String?
+  aprobadoPor     Usuario?        @relation("VersionAprobadaPor", fields: [aprobadoPorId], references: [id])
+  fechaAprobacion DateTime?
+  createdAt       DateTime        @default(now())
 
-  documentoVigentePara Documento? @relation("VersionVigente")
+  documentoVigentePara Documento?         @relation("VersionVigente")
   evidenciasLectura    EvidenciaLectura[]
 
   @@unique([documentoId, numeroVersion])
+  @@index([empresaId])
   @@map("versiones_documento")
 }
 
 model EvidenciaLectura {
-  id                  String            @id @default(cuid())
-  documentoId         String
-  documento           Documento         @relation(fields: [documentoId], references: [id])
-  versionDocumentoId  String
-  versionDocumento    VersionDocumento  @relation(fields: [versionDocumentoId], references: [id])
-  usuarioId           String
-  usuario             Usuario           @relation(fields: [usuarioId], references: [id])
-  medio               String?           // ej: "correo", "reunión", "firma digital"
-  fechaLectura        DateTime          @default(now())
+  id                 String           @id @default(cuid())
+  empresaId          String           @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa            Empresa          @relation(fields: [empresaId], references: [id])
+  documentoId        String
+  documento          Documento        @relation(fields: [documentoId], references: [id])
+  versionDocumentoId String
+  versionDocumento   VersionDocumento @relation(fields: [versionDocumentoId], references: [id])
+  usuarioId          String
+  usuario            Usuario          @relation(fields: [usuarioId], references: [id])
+  medio              String? // ej: "correo", "reunión", "firma digital"
+  fechaLectura       DateTime         @default(now())
 
+  @@index([empresaId])
   @@map("evidencias_lectura")
 }
 
@@ -399,6 +526,8 @@ model EvidenciaLectura {
 
 model Objetivo {
   id            String         @id @default(cuid())
+  empresaId     String         @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa       Empresa        @relation(fields: [empresaId], references: [id])
   nombre        String
   descripcion   String?
   tipo          TipoObjetivo   @default(OPERATIVO)
@@ -413,49 +542,56 @@ model Objetivo {
   updatedAt     DateTime       @updatedAt
   deletedAt     DateTime?
 
-  planes        Plan[]
+  planes Plan[]
 
+  @@index([empresaId])
   @@map("objetivos")
 }
 
 model Plan {
-  id            String          @id @default(cuid())
+  id            String         @id @default(cuid())
+  empresaId     String         @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa       Empresa        @relation(fields: [empresaId], references: [id])
   objetivoId    String
-  objetivo      Objetivo        @relation(fields: [objetivoId], references: [id])
+  objetivo      Objetivo       @relation(fields: [objetivoId], references: [id])
   nombre        String
   descripcion   String?
   responsableId String
-  responsable   Usuario         @relation("PlanResponsable", fields: [responsableId], references: [id])
+  responsable   Usuario        @relation("PlanResponsable", fields: [responsableId], references: [id])
   fechaInicio   DateTime
   fechaFin      DateTime
-  estado        EstadoObjetivo  @default(PLANEADO)
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+  estado        EstadoObjetivo @default(PLANEADO)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
   deletedAt     DateTime?
 
-  actividades   Actividad[]
+  actividades Actividad[]
 
+  @@index([empresaId])
   @@map("planes")
 }
 
 model Actividad {
-  id                String          @id @default(cuid())
-  planId            String
-  plan              Plan            @relation(fields: [planId], references: [id])
-  nombre            String
-  descripcion       String?
-  responsableId     String
-  responsable       Usuario         @relation("ActividadResponsable", fields: [responsableId], references: [id])
-  fechaInicio       DateTime
-  fechaFin          DateTime
-  estado            EstadoActividad @default(PENDIENTE)
-  avancePorcentaje  Int             @default(0)
-  evidenciaUrl      String?
-  createdAt         DateTime        @default(now())
-  updatedAt         DateTime        @updatedAt
-  deletedAt         DateTime?
+  id               String          @id @default(cuid())
+  empresaId        String          @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa          Empresa         @relation(fields: [empresaId], references: [id])
+  planId           String
+  plan             Plan            @relation(fields: [planId], references: [id])
+  nombre           String
+  descripcion      String?
+  responsableId    String
+  responsable      Usuario         @relation("ActividadResponsable", fields: [responsableId], references: [id])
+  fechaInicio      DateTime
+  fechaFin         DateTime
+  estado           EstadoActividad @default(PENDIENTE)
+  avancePorcentaje Int             @default(0)
+  evidenciaUrl     String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  deletedAt        DateTime?
 
   @@index([estado])
+  @@index([empresaId])
   @@map("actividades")
 }
 
@@ -465,6 +601,8 @@ model Actividad {
 
 model Proceso {
   id            String   @id @default(cuid())
+  empresaId     String   @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa       Empresa  @relation(fields: [empresaId], references: [id])
   nombre        String
   areaId        String
   area          Area     @relation(fields: [areaId], references: [id])
@@ -472,64 +610,74 @@ model Proceso {
   responsable   Usuario? @relation("ProcesoResponsable", fields: [responsableId], references: [id])
   activo        Boolean  @default(true)
 
-  riesgos          Riesgo[]
-  noConformidades  NoConformidad[]
-  hallazgos        Hallazgo[]
-  indicadores      Indicador[]
-  cambios          GestionCambio[]
+  riesgos         Riesgo[]
+  noConformidades NoConformidad[]
+  hallazgos       Hallazgo[]
+  indicadores     Indicador[]
+  cambios         GestionCambio[]
 
+  @@index([empresaId])
   @@map("procesos")
 }
 
 model CategoriaRiesgo {
   id          String   @id @default(cuid())
-  nombre      String   @unique
+  empresaId   String   @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa     Empresa  @relation(fields: [empresaId], references: [id])
+  nombre      String
   descripcion String?
   riesgos     Riesgo[]
 
+  @@unique([empresaId, nombre])
   @@map("categorias_riesgo")
 }
 
 model Riesgo {
-  id                  String       @id @default(cuid())
-  codigo              String       @unique
+  id                  String          @id @default(cuid())
+  empresaId           String          @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa             Empresa         @relation(fields: [empresaId], references: [id])
+  codigo              String
   descripcion         String
   procesoId           String
-  proceso             Proceso      @relation(fields: [procesoId], references: [id])
+  proceso             Proceso         @relation(fields: [procesoId], references: [id])
   categoriaId         String
   categoria           CategoriaRiesgo @relation(fields: [categoriaId], references: [id])
-  probabilidad        Int          // 1-5
-  impacto             Int          // 1-5
-  puntajeRiesgo        Int          // probabilidad * impacto, calculado en servicio
-  nivelRiesgo         NivelRiesgo  // calculado en servicio a partir de puntajeRiesgo
+  probabilidad        Int // 1-5
+  impacto             Int // 1-5
+  puntajeRiesgo       Int // probabilidad * impacto, calculado en servicio
+  nivelRiesgo         NivelRiesgo // calculado en servicio a partir de puntajeRiesgo
   controlesExistentes String?
   responsableId       String
-  responsable         Usuario      @relation("RiesgoResponsable", fields: [responsableId], references: [id])
-  estado              EstadoRiesgo @default(IDENTIFICADO)
-  createdAt           DateTime     @default(now())
-  updatedAt           DateTime     @updatedAt
+  responsable         Usuario         @relation("RiesgoResponsable", fields: [responsableId], references: [id])
+  estado              EstadoRiesgo    @default(IDENTIFICADO)
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
   deletedAt           DateTime?
 
-  planesTratamiento   PlanTratamientoRiesgo[]
+  planesTratamiento PlanTratamientoRiesgo[]
 
+  @@unique([empresaId, codigo])
   @@index([nivelRiesgo])
   @@index([estado])
   @@map("riesgos")
 }
 
 model PlanTratamientoRiesgo {
-  id                String                  @id @default(cuid())
-  riesgoId          String
-  riesgo            Riesgo                  @relation(fields: [riesgoId], references: [id])
-  descripcion       String
-  responsableId     String
-  responsable       Usuario                 @relation("TratamientoResponsable", fields: [responsableId], references: [id])
-  fechaCompromiso   DateTime
-  estado            EstadoTratamientoRiesgo @default(PENDIENTE)
-  evidenciaUrl      String?
-  createdAt         DateTime                @default(now())
-  updatedAt         DateTime                @updatedAt
+  id              String                  @id @default(cuid())
+  empresaId       String                  @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa         Empresa                 @relation(fields: [empresaId], references: [id])
+  riesgoId        String
+  riesgo          Riesgo                  @relation(fields: [riesgoId], references: [id])
+  descripcion     String
+  responsableId   String
+  responsable     Usuario                 @relation("TratamientoResponsable", fields: [responsableId], references: [id])
+  fechaCompromiso DateTime
+  estado          EstadoTratamientoRiesgo @default(PENDIENTE)
+  evidenciaUrl    String?
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
 
+  @@index([empresaId])
   @@map("planes_tratamiento_riesgo")
 }
 
@@ -538,47 +686,53 @@ model PlanTratamientoRiesgo {
 // ----------------------------------------------------------------------------
 
 model NoConformidad {
-  id                String    @id @default(cuid())
-  codigo            String    @unique
-  origen            OrigenNC
-  descripcion       String
-  procesoId         String?
-  proceso           Proceso?  @relation(fields: [procesoId], references: [id])
-  causaRaiz         String?
-  responsableId     String
-  responsable       Usuario   @relation("NCResponsable", fields: [responsableId], references: [id])
-  fechaDeteccion    DateTime  @default(now())
-  fechaCompromiso   DateTime?
-  estado            EstadoNC  @default(ABIERTA)
-  evidenciaCierre   String?
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
-  deletedAt         DateTime?
+  id              String    @id @default(cuid())
+  empresaId       String    @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa         Empresa   @relation(fields: [empresaId], references: [id])
+  codigo          String
+  origen          OrigenNC
+  descripcion     String
+  procesoId       String?
+  proceso         Proceso?  @relation(fields: [procesoId], references: [id])
+  causaRaiz       String?
+  responsableId   String
+  responsable     Usuario   @relation("NCResponsable", fields: [responsableId], references: [id])
+  fechaDeteccion  DateTime  @default(now())
+  fechaCompromiso DateTime?
+  estado          EstadoNC  @default(ABIERTA)
+  evidenciaCierre String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  deletedAt       DateTime?
 
-  acciones          AccionNC[]
-  hallazgoOrigen    Hallazgo?
+  acciones       AccionNC[]
+  hallazgoOrigen Hallazgo?
 
+  @@unique([empresaId, codigo])
   @@index([estado])
   @@index([origen])
   @@map("no_conformidades")
 }
 
 model AccionNC {
-  id                String       @id @default(cuid())
-  noConformidadId   String
-  noConformidad     NoConformidad @relation(fields: [noConformidadId], references: [id])
-  descripcion       String
-  tipo              TipoAccion
-  responsableId     String
-  responsable       Usuario      @relation("AccionResponsable", fields: [responsableId], references: [id])
-  fechaCompromiso   DateTime
-  fechaCierre       DateTime?
-  estado            EstadoAccion @default(PENDIENTE)
-  evidenciaUrl      String?
-  createdAt         DateTime     @default(now())
-  updatedAt         DateTime     @updatedAt
+  id              String        @id @default(cuid())
+  empresaId       String        @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa         Empresa       @relation(fields: [empresaId], references: [id])
+  noConformidadId String
+  noConformidad   NoConformidad @relation(fields: [noConformidadId], references: [id])
+  descripcion     String
+  tipo            TipoAccion
+  responsableId   String
+  responsable     Usuario       @relation("AccionResponsable", fields: [responsableId], references: [id])
+  fechaCompromiso DateTime
+  fechaCierre     DateTime?
+  estado          EstadoAccion  @default(PENDIENTE)
+  evidenciaUrl    String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
   @@index([estado])
+  @@index([empresaId])
   @@map("acciones_nc")
 }
 
@@ -603,7 +757,9 @@ enum EstadoCambio {
 
 model GestionCambio {
   id                      String          @id @default(cuid())
-  codigo                  String          @unique
+  empresaId               String          @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa                 Empresa         @relation(fields: [empresaId], references: [id])
+  codigo                  String
   titulo                  String
   categoria               CategoriaCambio
   descripcion             String
@@ -626,6 +782,7 @@ model GestionCambio {
   updatedAt               DateTime        @updatedAt
   deletedAt               DateTime?
 
+  @@unique([empresaId, codigo])
   @@index([estado])
   @@index([categoria])
   @@map("gestion_cambios")
@@ -636,89 +793,107 @@ model GestionCambio {
 // ----------------------------------------------------------------------------
 
 model ProgramaAuditoria {
-  id          String   @id @default(cuid())
+  id          String  @id @default(cuid())
+  empresaId   String  @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa     Empresa @relation(fields: [empresaId], references: [id])
   anio        Int
   nombre      String
   descripcion String?
 
-  auditorias  Auditoria[]
+  auditorias Auditoria[]
 
+  @@index([empresaId])
   @@map("programas_auditoria")
 }
 
 model Auditoria {
-  id              String          @id @default(cuid())
-  programaId      String?
-  programa        ProgramaAuditoria? @relation(fields: [programaId], references: [id])
-  tipo            TipoAuditoria
-  alcance         String
-  fechaInicio     DateTime
-  fechaFin        DateTime
-  liderAuditorId  String
-  liderAuditor    Usuario         @relation("AuditoriaLider", fields: [liderAuditorId], references: [id])
-  equipoAuditor   String?         // nombres libres del equipo, separado por coma
-  estado          EstadoAuditoria @default(PROGRAMADA)
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
-  deletedAt       DateTime?
+  id             String             @id @default(cuid())
+  empresaId      String             @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa        Empresa            @relation(fields: [empresaId], references: [id])
+  programaId     String?
+  programa       ProgramaAuditoria? @relation(fields: [programaId], references: [id])
+  tipo           TipoAuditoria
+  alcance        String
+  fechaInicio    DateTime
+  fechaFin       DateTime
+  liderAuditorId String
+  liderAuditor   Usuario            @relation("AuditoriaLider", fields: [liderAuditorId], references: [id])
+  equipoAuditor  String? // nombres libres del equipo, separado por coma
+  estado         EstadoAuditoria    @default(PROGRAMADA)
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  deletedAt      DateTime?
 
-  checklists      Checklist[]
-  hallazgos       Hallazgo[]
-  informe         InformeAuditoria?
+  checklists Checklist[]
+  hallazgos  Hallazgo[]
+  informe    InformeAuditoria?
 
   @@index([estado])
+  @@index([empresaId])
   @@map("auditorias")
 }
 
 model Checklist {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
+  empresaId   String    @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa     Empresa   @relation(fields: [empresaId], references: [id])
   auditoriaId String
   auditoria   Auditoria @relation(fields: [auditoriaId], references: [id])
   nombre      String
 
-  preguntas   PreguntaChecklist[]
+  preguntas PreguntaChecklist[]
 
+  @@index([empresaId])
   @@map("checklists")
 }
 
 model PreguntaChecklist {
-  id            String              @id @default(cuid())
+  id            String             @id @default(cuid())
+  empresaId     String             @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa       Empresa            @relation(fields: [empresaId], references: [id])
   checklistId   String
-  checklist     Checklist           @relation(fields: [checklistId], references: [id])
+  checklist     Checklist          @relation(fields: [checklistId], references: [id])
   texto         String
-  respuesta     RespuestaChecklist  @default(PENDIENTE)
+  respuesta     RespuestaChecklist @default(PENDIENTE)
   observaciones String?
   evidenciaUrl  String?
 
+  @@index([empresaId])
   @@map("preguntas_checklist")
 }
 
 model Hallazgo {
-  id                String        @id @default(cuid())
-  auditoriaId       String
-  auditoria         Auditoria     @relation(fields: [auditoriaId], references: [id])
-  tipo              TipoHallazgo
-  descripcion       String
-  procesoId         String?
-  proceso           Proceso?      @relation(fields: [procesoId], references: [id])
-  noConformidadId   String?       @unique
-  noConformidad     NoConformidad? @relation(fields: [noConformidadId], references: [id])
-  responsableId     String?
-  responsable       Usuario?      @relation("HallazgoResponsable", fields: [responsableId], references: [id])
-  createdAt         DateTime      @default(now())
+  id              String         @id @default(cuid())
+  empresaId       String         @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa         Empresa        @relation(fields: [empresaId], references: [id])
+  auditoriaId     String
+  auditoria       Auditoria      @relation(fields: [auditoriaId], references: [id])
+  tipo            TipoHallazgo
+  descripcion     String
+  procesoId       String?
+  proceso         Proceso?       @relation(fields: [procesoId], references: [id])
+  noConformidadId String?        @unique
+  noConformidad   NoConformidad? @relation(fields: [noConformidadId], references: [id])
+  responsableId   String?
+  responsable     Usuario?       @relation("HallazgoResponsable", fields: [responsableId], references: [id])
+  createdAt       DateTime       @default(now())
 
+  @@index([empresaId])
   @@map("hallazgos")
 }
 
 model InformeAuditoria {
-  id            String    @id @default(cuid())
-  auditoriaId   String    @unique
-  auditoria     Auditoria @relation(fields: [auditoriaId], references: [id])
-  resumen       String
-  conclusiones  String?
-  archivoUrl    String?
-  fechaEmision  DateTime  @default(now())
+  id           String    @id @default(cuid())
+  empresaId    String    @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa      Empresa   @relation(fields: [empresaId], references: [id])
+  auditoriaId  String    @unique
+  auditoria    Auditoria @relation(fields: [auditoriaId], references: [id])
+  resumen      String
+  conclusiones String?
+  archivoUrl   String?
+  fechaEmision DateTime  @default(now())
 
+  @@index([empresaId])
   @@map("informes_auditoria")
 }
 
@@ -728,6 +903,8 @@ model InformeAuditoria {
 
 model Indicador {
   id            String              @id @default(cuid())
+  empresaId     String              @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa       Empresa             @relation(fields: [empresaId], references: [id])
   nombre        String
   descripcion   String?
   formula       String?
@@ -744,23 +921,27 @@ model Indicador {
   updatedAt     DateTime            @updatedAt
   deletedAt     DateTime?
 
-  registros     RegistroIndicador[]
+  registros RegistroIndicador[]
 
+  @@index([empresaId])
   @@map("indicadores")
 }
 
 model RegistroIndicador {
-  id              String    @id @default(cuid())
-  indicadorId     String
-  indicador       Indicador @relation(fields: [indicadorId], references: [id])
-  valor           Float
-  fecha           DateTime
-  observaciones   String?
-  capturadoPorId  String
-  capturadoPor    Usuario   @relation("RegistroCapturadoPor", fields: [capturadoPorId], references: [id])
-  createdAt       DateTime  @default(now())
+  id             String    @id @default(cuid())
+  empresaId      String    @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa        Empresa   @relation(fields: [empresaId], references: [id])
+  indicadorId    String
+  indicador      Indicador @relation(fields: [indicadorId], references: [id])
+  valor          Float
+  fecha          DateTime
+  observaciones  String?
+  capturadoPorId String
+  capturadoPor   Usuario   @relation("RegistroCapturadoPor", fields: [capturadoPorId], references: [id])
+  createdAt      DateTime  @default(now())
 
   @@unique([indicadorId, fecha])
+  @@index([empresaId])
   @@map("registros_indicador")
 }
 
@@ -769,47 +950,56 @@ model RegistroIndicador {
 // ----------------------------------------------------------------------------
 
 model Proveedor {
-  id          String          @id @default(cuid())
-  nombre      String
-  taxId       String?
-  tipo        TipoProveedor
-  contacto    String?
-  email       String?
-  telefono    String?
-  estado      EstadoProveedor @default(EN_EVALUACION)
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
-  deletedAt   DateTime?
+  id        String          @id @default(cuid())
+  empresaId String          @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa   Empresa         @relation(fields: [empresaId], references: [id])
+  nombre    String
+  taxId     String?
+  tipo      TipoProveedor
+  contacto  String?
+  email     String?
+  telefono  String?
+  estado    EstadoProveedor @default(EN_EVALUACION)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  deletedAt DateTime?
 
   evaluaciones EvaluacionProveedor[]
   documentos   DocumentoProveedor[]
 
+  @@index([empresaId])
   @@map("proveedores")
 }
 
 model EvaluacionProveedor {
-  id              String    @id @default(cuid())
-  proveedorId     String
-  proveedor       Proveedor @relation(fields: [proveedorId], references: [id])
-  fecha           DateTime  @default(now())
-  puntuacion      Float
-  criterios       Json?     // detalle de criterios evaluados y su puntaje
-  resultado       String?
-  evaluadoPorId   String
-  evaluadoPor     Usuario   @relation("EvaluacionRealizadaPor", fields: [evaluadoPorId], references: [id])
+  id            String    @id @default(cuid())
+  empresaId     String    @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa       Empresa   @relation(fields: [empresaId], references: [id])
+  proveedorId   String
+  proveedor     Proveedor @relation(fields: [proveedorId], references: [id])
+  fecha         DateTime  @default(now())
+  puntuacion    Float
+  criterios     Json? // detalle de criterios evaluados y su puntaje
+  resultado     String?
+  evaluadoPorId String
+  evaluadoPor   Usuario   @relation("EvaluacionRealizadaPor", fields: [evaluadoPorId], references: [id])
 
+  @@index([empresaId])
   @@map("evaluaciones_proveedor")
 }
 
 model DocumentoProveedor {
-  id                String    @id @default(cuid())
-  proveedorId       String
-  proveedor         Proveedor @relation(fields: [proveedorId], references: [id])
-  nombre            String
-  archivoUrl        String?
-  fechaVencimiento  DateTime?
-  createdAt         DateTime  @default(now())
+  id               String    @id @default(cuid())
+  empresaId        String    @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa          Empresa   @relation(fields: [empresaId], references: [id])
+  proveedorId      String
+  proveedor        Proveedor @relation(fields: [proveedorId], references: [id])
+  nombre           String
+  archivoUrl       String?
+  fechaVencimiento DateTime?
+  createdAt        DateTime  @default(now())
 
+  @@index([empresaId])
   @@map("documentos_proveedor")
 }
 
@@ -818,34 +1008,40 @@ model DocumentoProveedor {
 // ----------------------------------------------------------------------------
 
 model Notificacion {
-  id          String            @id @default(cuid())
+  id          String           @id @default(cuid())
+  empresaId   String           @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa     Empresa          @relation(fields: [empresaId], references: [id])
   usuarioId   String
-  usuario     Usuario           @relation(fields: [usuarioId], references: [id])
+  usuario     Usuario          @relation(fields: [usuarioId], references: [id])
   tipo        TipoNotificacion
   titulo      String
   mensaje     String
-  leida       Boolean           @default(false)
-  entidadTipo String?           // ej: "Documento", "NoConformidad"
+  leida       Boolean          @default(false)
+  entidadTipo String? // ej: "Documento", "NoConformidad"
   entidadId   String?
-  createdAt   DateTime          @default(now())
+  createdAt   DateTime         @default(now())
 
   @@index([usuarioId, leida])
+  @@index([empresaId])
   @@map("notificaciones")
 }
 
 model Tarea {
-  id                String      @id @default(cuid())
-  titulo            String
-  descripcion       String?
-  asignadoAId       String
-  asignadoA         Usuario     @relation("TareaAsignada", fields: [asignadoAId], references: [id])
-  origenTipo        String?     // ej: "Documento", "Riesgo", "NoConformidad", "Auditoria", "Indicador"
-  origenId          String?
-  fechaVencimiento  DateTime?
-  estado            EstadoTarea @default(PENDIENTE)
-  createdAt         DateTime    @default(now())
-  updatedAt         DateTime    @updatedAt
+  id               String      @id @default(cuid())
+  empresaId        String      @default(dbgenerated("current_setting('app.empresa_id'::text)"))
+  empresa          Empresa     @relation(fields: [empresaId], references: [id])
+  titulo           String
+  descripcion      String?
+  asignadoAId      String
+  asignadoA        Usuario     @relation("TareaAsignada", fields: [asignadoAId], references: [id])
+  origenTipo       String? // ej: "Documento", "Riesgo", "NoConformidad", "Auditoria", "Indicador"
+  origenId         String?
+  fechaVencimiento DateTime?
+  estado           EstadoTarea @default(PENDIENTE)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
 
   @@index([asignadoAId, estado])
+  @@index([empresaId])
   @@map("tareas")
 }

@@ -1,7 +1,7 @@
-import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
-
-const prisma = new PrismaClient();
+import { prisma } from "../src/lib/prisma";
+import { conEmpresa } from "../src/lib/empresa-contexto";
+import { sembrarDatosBase } from "../src/lib/empresa-inicial";
 
 async function main() {
   console.log("Sembrando roles...");
@@ -31,66 +31,31 @@ async function main() {
     }),
   ]);
 
-  console.log("Sembrando matriz de permisos por módulo...");
-  const MODULOS: Array<
-    "DOCUMENTOS" | "OBJETIVOS" | "RIESGOS" | "NO_CONFORMIDADES" | "AUDITORIAS" | "INDICADORES" | "PERSONAS" | "PROVEEDORES" | "COMUNICACIONES" | "GESTION_CAMBIOS"
-  > = [
-    "DOCUMENTOS",
-    "OBJETIVOS",
-    "RIESGOS",
-    "NO_CONFORMIDADES",
-    "AUDITORIAS",
-    "INDICADORES",
-    "PERSONAS",
-    "PROVEEDORES",
-    "COMUNICACIONES",
-    "GESTION_CAMBIOS",
-  ];
+  // Los paquetes los crea la migración; aquí solo la empresa de demostración.
+  console.log("Sembrando empresa de demostración...");
+  const empresaDemo = await prisma.empresa.upsert({
+    where: { nombre: "Empresa demo" },
+    update: {},
+    create: { nombre: "Empresa demo", paqueteId: "paq_integral" },
+  });
 
-  const APROBAR_AUDITOR = new Set(["AUDITORIAS", "NO_CONFORMIDADES", "DOCUMENTOS", "GESTION_CAMBIOS"]);
-  const EDITAR_AUDITOR = new Set(["PROVEEDORES"]);
-  const EDITAR_RESPONSABLE = new Set([
-    "DOCUMENTOS",
-    "OBJETIVOS",
-    "RIESGOS",
-    "NO_CONFORMIDADES",
-    "INDICADORES",
-    "PROVEEDORES",
-    "GESTION_CAMBIOS",
-  ]);
+  // Todo lo demás pertenece a la empresa demo: el cliente lo sella con su empresaId.
+  await conEmpresa(empresaDemo.id, () => sembrarEmpresaDemo(rolAdmin.id, empresaDemo.id));
+  console.log("Seed completado. Usuario admin: admin@gestion-sgc.local / Admin123!");
+}
 
-  const permisosDefault: Array<{ rolId: string; modulo: (typeof MODULOS)[number]; nivel: "VER" | "EDITAR" | "APROBAR" }> = [];
-  for (const modulo of MODULOS) {
-    permisosDefault.push({ rolId: rolAdmin.id, modulo, nivel: "APROBAR" });
-    permisosDefault.push({
-      rolId: rolAuditor.id,
-      modulo,
-      nivel: APROBAR_AUDITOR.has(modulo) ? "APROBAR" : EDITAR_AUDITOR.has(modulo) ? "EDITAR" : "VER",
-    });
-    permisosDefault.push({
-      rolId: rolResponsable.id,
-      modulo,
-      nivel: EDITAR_RESPONSABLE.has(modulo) ? "EDITAR" : "VER",
-    });
-    permisosDefault.push({ rolId: rolLectura.id, modulo, nivel: "VER" });
-  }
-
-  for (const permiso of permisosDefault) {
-    await prisma.permisoModulo.upsert({
-      where: { rolId_modulo: { rolId: permiso.rolId, modulo: permiso.modulo } },
-      update: {},
-      create: permiso,
-    });
-  }
+async function sembrarEmpresaDemo(rolAdminId: string, empresaId: string) {
+  console.log("Sembrando matriz de permisos y catálogos base...");
+  await sembrarDatosBase();
 
   console.log("Sembrando áreas y puestos...");
   const areaCalidad = await prisma.area.upsert({
-    where: { nombre: "Calidad" },
+    where: { empresaId_nombre: { empresaId, nombre: "Calidad" } },
     update: {},
     create: { nombre: "Calidad", descripcion: "Aseguramiento de calidad y sistemas de gestión" },
   });
   const areaProduccion = await prisma.area.upsert({
-    where: { nombre: "Producción" },
+    where: { empresaId_nombre: { empresaId, nombre: "Producción" } },
     update: {},
     create: { nombre: "Producción", descripcion: "Planta y operaciones" },
   });
@@ -118,28 +83,17 @@ async function main() {
       nombre: "Administrador",
       email: "admin@gestion-sgc.local",
       passwordHash,
-      rolId: rolAdmin.id,
+      rolId: rolAdminId,
       personaId: personaAdmin.id,
+      empresaId,
+      // En desarrollo el administrador de la semilla también administra la plataforma.
+      esSuperadmin: true,
     },
   });
 
-  console.log("Sembrando catálogos base...");
-  const tipoPolitica = await prisma.tipoDocumento.upsert({
-    where: { nombre: "Política" },
-    update: {},
-    create: { nombre: "Política" },
-  });
-  const tipoProcedimiento = await prisma.tipoDocumento.upsert({
-    where: { nombre: "Procedimiento" },
-    update: {},
-    create: { nombre: "Procedimiento" },
-  });
-
-  const categoriaOperativo = await prisma.categoriaRiesgo.upsert({
-    where: { nombre: "Operativo" },
-    update: {},
-    create: { nombre: "Operativo" },
-  });
+  const tipoPolitica = await prisma.tipoDocumento.findFirstOrThrow({ where: { nombre: "Política" } });
+  const tipoProcedimiento = await prisma.tipoDocumento.findFirstOrThrow({ where: { nombre: "Procedimiento" } });
+  const categoriaOperativo = await prisma.categoriaRiesgo.findFirstOrThrow({ where: { nombre: "Operativo" } });
 
   const procesoProduccion = await prisma.proceso.create({
     data: { nombre: "Producción de línea 1", areaId: areaProduccion.id, responsableId: usuarioAdmin.id },
@@ -235,7 +189,6 @@ async function main() {
     },
   });
 
-  console.log("Seed completado. Usuario admin: admin@gestion-sgc.local / Admin123!");
 }
 
 main()

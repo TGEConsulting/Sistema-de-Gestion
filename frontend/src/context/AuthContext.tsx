@@ -19,10 +19,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const token = localStorage.getItem("sgc_token");
     const usuarioGuardado = localStorage.getItem("sgc_usuario");
-    if (token && usuarioGuardado) {
-      setUsuario(JSON.parse(usuarioGuardado));
+    if (!token || !usuarioGuardado) {
+      setCargando(false);
+      return;
     }
-    setCargando(false);
+    setUsuario(JSON.parse(usuarioGuardado));
+    // Se refresca desde el servidor: el paquete o las secciones de la empresa pudieron
+    // cambiar desde el último inicio de sesión.
+    apiClient
+      .get<UsuarioSesion>("/auth/me")
+      .then(({ data }) => {
+        const fresco: UsuarioSesion = {
+          id: data.id,
+          nombre: data.nombre,
+          email: data.email,
+          rol: data.rol,
+          esSuperadmin: data.esSuperadmin,
+          empresa: data.empresa,
+          secciones: data.secciones,
+        };
+        localStorage.setItem("sgc_usuario", JSON.stringify(fresco));
+        setUsuario(fresco);
+      })
+      .catch(() => {
+        // Un 401 ya lo maneja el interceptor (cierra la sesión); otros errores
+        // dejan la sesión guardada.
+      })
+      .finally(() => setCargando(false));
   }, []);
 
   function guardarSesion(data: { token: string; usuario: UsuarioSesion }) {

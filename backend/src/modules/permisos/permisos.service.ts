@@ -1,22 +1,20 @@
 import type { ModuloSistema, NivelPermiso } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
+import { MODULOS_SISTEMA as MODULOS } from "../../lib/secciones";
+import { empresaActual } from "../../lib/empresa-contexto";
+import { AppError } from "../../utils/AppError";
 
-const MODULOS: ModuloSistema[] = [
-  "DOCUMENTOS",
-  "OBJETIVOS",
-  "RIESGOS",
-  "NO_CONFORMIDADES",
-  "AUDITORIAS",
-  "INDICADORES",
-  "PERSONAS",
-  "PROVEEDORES",
-  "COMUNICACIONES",
-  "GESTION_CAMBIOS",
-];
+function empresaDelRequest(): string {
+  const empresaId = empresaActual();
+  if (!empresaId) throw AppError.unauthorized();
+  return empresaId;
+}
 
 export async function obtenerMatriz() {
   const roles = await prisma.rol.findMany({
-    include: { permisosModulo: true },
+    // Rol es global; su matriz es por empresa, así que se filtra la relación aquí
+    // (el filtro automático no alcanza a las relaciones incluidas).
+    include: { permisosModulo: { where: { empresaId: empresaDelRequest() } } },
     orderBy: { nombre: "asc" },
   });
 
@@ -36,7 +34,9 @@ export async function actualizarMatriz(
   await prisma.$transaction(
     permisos.map((permiso) =>
       prisma.permisoModulo.upsert({
-        where: { rolId_modulo: { rolId: permiso.rolId, modulo: permiso.modulo } },
+        where: {
+          empresaId_rolId_modulo: { empresaId: empresaDelRequest(), rolId: permiso.rolId, modulo: permiso.modulo },
+        },
         update: { nivel: permiso.nivel },
         create: permiso,
       })

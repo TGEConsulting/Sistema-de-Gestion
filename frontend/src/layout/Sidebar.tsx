@@ -1,32 +1,55 @@
 import { NavLink } from "react-router-dom";
-import logoLaQuinta from "@/assets/logo-la-quinta.png";
+import { IconoSGC } from "@/components/common/LogoSGC";
 import { useAuth } from "@/context/AuthContext";
+import type { ModuloSistema } from "@/types";
 
-const MODULOS = [
+interface ItemMenu {
+  path: string;
+  label: string;
+  icon: string;
+  end?: boolean;
+  // Sección del paquete que debe estar habilitada para mostrar el enlace.
+  seccion?: ModuloSistema;
+}
+
+const MODULOS: ItemMenu[] = [
   { path: "/", label: "Dashboard", icon: "📊", end: true },
-  { path: "/documentos", label: "Documentos", icon: "📄" },
-  { path: "/objetivos", label: "Objetivos y Planes", icon: "🎯" },
-  { path: "/riesgos", label: "Riesgos", icon: "⚠️" },
-  { path: "/no-conformidades", label: "No Conformidades", icon: "🛠️" },
-  { path: "/auditorias", label: "Auditorías", icon: "🔍" },
-  { path: "/indicadores", label: "Indicadores", icon: "📈" },
-  { path: "/personas", label: "Personas y Roles", icon: "👥" },
-  { path: "/proveedores", label: "Proveedores", icon: "🚚" },
-  { path: "/comunicaciones", label: "Tareas y Alertas", icon: "🔔" },
-  { path: "/cambios", label: "Gestión de Cambios", icon: "🔄" },
+  { path: "/documentos", label: "Documentos", icon: "📄", seccion: "DOCUMENTOS" },
+  { path: "/objetivos", label: "Objetivos y Planes", icon: "🎯", seccion: "OBJETIVOS" },
+  { path: "/riesgos", label: "Riesgos", icon: "⚠️", seccion: "RIESGOS" },
+  { path: "/no-conformidades", label: "No Conformidades", icon: "🛠️", seccion: "NO_CONFORMIDADES" },
+  { path: "/auditorias", label: "Auditorías", icon: "🔍", seccion: "AUDITORIAS" },
+  { path: "/indicadores", label: "Indicadores", icon: "📈", seccion: "INDICADORES" },
+  { path: "/personas", label: "Personas y Roles", icon: "👥", seccion: "PERSONAS" },
+  { path: "/proveedores", label: "Proveedores", icon: "🚚", seccion: "PROVEEDORES" },
+  { path: "/comunicaciones", label: "Tareas y Alertas", icon: "🔔", seccion: "COMUNICACIONES" },
+  { path: "/cambios", label: "Gestión de Cambios", icon: "🔄", seccion: "GESTION_CAMBIOS" },
 ];
 
-const MODULO_PERMISOS = { path: "/permisos", label: "Permisos", icon: "🔐", end: false };
+const MODULO_PERMISOS: ItemMenu = { path: "/permisos", label: "Permisos", icon: "🔐" };
+const MODULO_PLATAFORMA: ItemMenu = { path: "/plataforma", label: "Plataforma", icon: "🏢" };
 
 function Contenido({ onNavegar }: { onNavegar?: () => void }) {
   const { usuario } = useAuth();
-  const modulos = usuario?.rol === "ADMIN" ? [...MODULOS, MODULO_PERMISOS] : MODULOS;
+  // Sin la lista (sesión anterior a la versión multiempresa) se muestran todas mientras
+  // se refresca; el servidor bloquea de todas formas las secciones no habilitadas.
+  const secciones = usuario?.secciones;
+  const modulos = MODULOS.filter((m) => !m.seccion || !secciones || secciones.includes(m.seccion));
+  if (usuario?.rol === "ADMIN") modulos.push(MODULO_PERMISOS);
+  if (usuario?.esSuperadmin) modulos.push(MODULO_PLATAFORMA);
 
   return (
     <>
       <div className="flex h-16 items-center gap-2 border-b border-slate-200 px-5 dark:border-slate-700">
-        <img src={logoLaQuinta} alt="La Quinta" className="h-9 w-9" />
-        <span className="text-lg font-bold leading-tight text-brand-800 dark:text-brand-400">Gestión SGC</span>
+        <IconoSGC className="h-9 w-9" />
+        <div className="min-w-0">
+          <p className="text-lg font-bold leading-tight text-brand-800 dark:text-brand-400">Gestión SGC</p>
+          {usuario?.empresa && (
+            <p className="truncate text-xs text-slate-500 dark:text-slate-400" title={usuario.empresa.nombre}>
+              {usuario.empresa.nombre}
+            </p>
+          )}
+        </div>
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto p-3">
         {modulos.map((modulo) => (

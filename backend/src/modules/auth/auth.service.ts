@@ -1,11 +1,21 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { OAuth2Client } from "google-auth-library";
-import { prisma } from "../../lib/prisma";
+// Sin filtro de empresa: el inicio de sesión busca por correo en toda la plataforma.
+import { prismaGlobal as prisma } from "../../lib/prisma";
 import { env } from "../../config/env";
 import { AppError } from "../../utils/AppError";
 import type { LoginInput } from "./auth.validators";
 import type { NombreRol } from "@prisma/client";
+import {
+  ACCESO_SELECT,
+  empresaSuspendida,
+  seccionesDeAcceso,
+  type AccesoUsuario,
+} from "../../lib/secciones";
+
+const INCLUIR_SESION = { rol: true, empresa: ACCESO_SELECT.empresa } as const;
+const MENSAJE_SUSPENDIDA = "La cuenta de tu empresa está suspendida. Contacta a TGE Consulting.";
 
 const googleClient = env.googleClientId ? new OAuth2Client(env.googleClientId) : null;
 
@@ -15,7 +25,16 @@ type UsuarioConRol = {
   email: string;
   tokenVersion: number;
   rol: { nombre: NombreRol };
-};
+} & AccesoUsuario;
+
+// Lo que el frontend necesita para armar el menú: empresa y secciones habilitadas.
+function datosDeAcceso(usuario: AccesoUsuario) {
+  return {
+    esSuperadmin: usuario.esSuperadmin,
+    empresa: usuario.empresa ? { id: usuario.empresa.id, nombre: usuario.empresa.nombre } : null,
+    secciones: seccionesDeAcceso(usuario),
+  };
+}
 
 function emitirSesion(usuario: UsuarioConRol) {
   const token = jwt.sign(
@@ -36,6 +55,7 @@ function emitirSesion(usuario: UsuarioConRol) {
       nombre: usuario.nombre,
       email: usuario.email,
       rol: usuario.rol.nombre,
+      ...datosDeAcceso(usuario),
     },
   };
 }
@@ -43,7 +63,7 @@ function emitirSesion(usuario: UsuarioConRol) {
 export async function login(input: LoginInput) {
   const usuario = await prisma.usuario.findUnique({
     where: { email: input.email },
-    include: { rol: true },
+    include: INCLUIR_SESION,
   });
 
   if (!usuario || usuario.deletedAt || !usuario.activo) {
@@ -53,6 +73,9 @@ export async function login(input: LoginInput) {
   const passwordValida = await bcrypt.compare(input.password, usuario.passwordHash);
   if (!passwordValida) {
     throw AppError.unauthorized("Credenciales inválidas");
+  }
+  if (empresaSuspendida(usuario)) {
+    throw AppError.forbidden(MENSAJE_SUSPENDIDA);
   }
 
   await prisma.usuario.update({ where: { id: usuario.id }, data: { ultimoLogin: new Date() } });
@@ -93,13 +116,16 @@ export async function loginConGoogle(credential: string) {
 
   const usuario = await prisma.usuario.findFirst({
     where: { email: { equals: email, mode: "insensitive" }, deletedAt: null },
-    include: { rol: true },
+    include: INCLUIR_SESION,
   });
 
   if (!usuario || !usuario.activo) {
     throw AppError.unauthorized(
       "No existe una cuenta activa con este correo. Pide a un administrador que te dé de alta primero."
     );
+  }
+  if (empresaSuspendida(usuario)) {
+    throw AppError.forbidden(MENSAJE_SUSPENDIDA);
   }
 
   await prisma.usuario.update({ where: { id: usuario.id }, data: { ultimoLogin: new Date() } });
@@ -110,7 +136,7 @@ export async function loginConGoogle(credential: string) {
 export async function obtenerPerfil(usuarioId: string) {
   const usuario = await prisma.usuario.findUnique({
     where: { id: usuarioId },
-    include: { rol: true, persona: { include: { area: true, puesto: true } } },
+    include: { ...INCLUIR_SESION, persona: { include: { area: true, puesto: true } } },
   });
 
   if (!usuario || usuario.deletedAt) {
@@ -123,6 +149,7 @@ export async function obtenerPerfil(usuarioId: string) {
     email: usuario.email,
     rol: usuario.rol.nombre,
     persona: usuario.persona,
+    ...datosDeAcceso(usuario),
   };
 }
 

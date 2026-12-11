@@ -1,4 +1,5 @@
-import { prisma } from "../../lib/prisma";
+import { prisma, prismaGlobal } from "../../lib/prisma";
+import { conEmpresa } from "../../lib/empresa-contexto";
 import {
   esAccionVencida,
   esAuditoriaProxima,
@@ -194,8 +195,19 @@ async function generarAlertasCambiosPorVencer(hoy: Date) {
   }
 }
 
-/** Punto de entrada único, pensado para invocarse desde un cron diario. */
+/**
+ * Punto de entrada único, pensado para invocarse desde un cron diario. Recorre las
+ * empresas activas y genera las alertas de cada una dentro de su propio contexto,
+ * para que las consultas y lo que se crea queden en esa empresa.
+ */
 export async function generarAlertas(hoy: Date = new Date()) {
+  const empresas = await prismaGlobal.empresa.findMany({ where: { estado: "ACTIVA" }, select: { id: true } });
+  for (const empresa of empresas) {
+    await conEmpresa(empresa.id, () => generarAlertasDeEmpresa(hoy));
+  }
+}
+
+async function generarAlertasDeEmpresa(hoy: Date) {
   await Promise.all([
     generarAlertasDocumentos(hoy),
     generarAlertasNoConformidades(hoy),

@@ -1,7 +1,11 @@
+import type { ModuloSistema } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import { calcularSemaforo } from "../indicadores/indicador.utils";
 
-export async function obtenerResumen(usuarioId: string) {
+// `secciones` son las que la empresa del usuario tiene habilitadas: de las demás no se
+// consulta ni se devuelve nada.
+export async function obtenerResumen(usuarioId: string, secciones: ModuloSistema[]) {
+  const tiene = (modulo: ModuloSistema) => secciones.includes(modulo);
   const [
     tareasPendientes,
     notificacionesNoLeidas,
@@ -21,30 +25,40 @@ export async function obtenerResumen(usuarioId: string) {
       orderBy: { createdAt: "desc" },
       take: 20,
     }),
-    prisma.documento.groupBy({
-      by: ["estado"],
-      where: { deletedAt: null },
-      _count: { _all: true },
-    }),
-    prisma.noConformidad.groupBy({
-      by: ["estado"],
-      where: { deletedAt: null },
-      _count: { _all: true },
-    }),
-    prisma.riesgo.groupBy({
-      by: ["nivelRiesgo"],
-      where: { deletedAt: null, estado: { not: "CERRADO" } },
-      _count: { _all: true },
-    }),
-    prisma.auditoria.findMany({
-      where: { deletedAt: null, estado: "PROGRAMADA" },
-      orderBy: { fechaInicio: "asc" },
-      take: 5,
-    }),
-    prisma.indicador.findMany({
-      where: { deletedAt: null, activo: true },
-      include: { registros: { orderBy: { fecha: "desc" }, take: 1 } },
-    }),
+    tiene("DOCUMENTOS")
+      ? prisma.documento.groupBy({
+          by: ["estado"],
+          where: { deletedAt: null },
+          _count: { _all: true },
+        })
+      : [],
+    tiene("NO_CONFORMIDADES")
+      ? prisma.noConformidad.groupBy({
+          by: ["estado"],
+          where: { deletedAt: null },
+          _count: { _all: true },
+        })
+      : [],
+    tiene("RIESGOS")
+      ? prisma.riesgo.groupBy({
+          by: ["nivelRiesgo"],
+          where: { deletedAt: null, estado: { not: "CERRADO" } },
+          _count: { _all: true },
+        })
+      : [],
+    tiene("AUDITORIAS")
+      ? prisma.auditoria.findMany({
+          where: { deletedAt: null, estado: "PROGRAMADA" },
+          orderBy: { fechaInicio: "asc" },
+          take: 5,
+        })
+      : [],
+    tiene("INDICADORES")
+      ? prisma.indicador.findMany({
+          where: { deletedAt: null, activo: true },
+          include: { registros: { orderBy: { fecha: "desc" }, take: 1 } },
+        })
+      : [],
   ]);
 
   const semaforoIndicadores = { VERDE: 0, AMARILLO: 0, ROJO: 0, SIN_DATOS: 0 };

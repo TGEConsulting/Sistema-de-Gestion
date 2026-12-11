@@ -1,0 +1,235 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import logoLaQuinta from "@/assets/logo-la-quinta.png";
+
+// Fotografías de Unsplash (licencia libre), guardadas en public/landing.
+// Son imágenes de referencia de la industria láctea, no de la planta.
+const FONDOS = [
+  { src: "/landing/tanques.webp", pie: "Tanques de proceso" },
+  { src: "/landing/queseria.webp", pie: "Elaboración de queso" },
+  { src: "/landing/tuberia.webp", pie: "Tubería y bombas de proceso" },
+  { src: "/landing/quesos.webp", pie: "Quesos frescos" },
+];
+
+const SEGUNDOS_POR_FOTO = 7;
+
+const MODULOS = [
+  { nombre: "Documentos", detalle: "Versiones, flujo de borrador a aprobado y evidencia de lectura." },
+  { nombre: "Objetivos y planes", detalle: "Objetivos con sus actividades y el avance de cada una." },
+  { nombre: "Riesgos", detalle: "Matriz con nivel calculado al momento y planes de tratamiento." },
+  { nombre: "No conformidades", detalle: "Causa raíz, acciones correctivas y cierre controlado." },
+  { nombre: "Auditorías", detalle: "Programa, lista de verificación, hallazgos e informe final." },
+  { nombre: "Indicadores", detalle: "Captura periódica con gráfica y semáforo de cumplimiento." },
+  { nombre: "Personas y roles", detalle: "Áreas, puestos y el rol de cada persona en el sistema." },
+  { nombre: "Proveedores", detalle: "Evaluaciones que actualizan el estado de cada proveedor." },
+  { nombre: "Tareas y alertas", detalle: "Pendientes, vencimientos y avisos por correo." },
+  { nombre: "Gestión de cambios", detalle: "Solicitud, evaluación y seguimiento de cada cambio." },
+];
+
+const PASOS = [
+  { titulo: "El auditor registra el hallazgo", detalle: "Lo captura en la auditoría, con la evidencia que encontró." },
+  { titulo: "Se abre la no conformidad", detalle: "El sistema la crea a partir del hallazgo, sin volver a capturar." },
+  { titulo: "El responsable define las acciones", detalle: "Analiza la causa raíz y asigna acciones con fecha." },
+  { titulo: "Se verifica y se cierra", detalle: "Las alertas avisan lo que está por vencer hasta el cierre." },
+];
+
+const FUENTE = { fontFamily: "'Archivo', ui-sans-serif, system-ui, sans-serif" };
+
+function useFondoRotativo(total: number) {
+  const [activo, setActivo] = useState(0);
+  const [pausado, setPausado] = useState(false);
+
+  useEffect(() => {
+    const sinMovimiento = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (sinMovimiento || pausado) return;
+    const id = window.setInterval(() => setActivo((i) => (i + 1) % total), SEGUNDOS_POR_FOTO * 1000);
+    return () => window.clearInterval(id);
+  }, [total, pausado, activo]);
+
+  return { activo, setActivo, setPausado };
+}
+
+export function Landing() {
+  const { usuario } = useAuth();
+  const { activo, setActivo, setPausado } = useFondoRotativo(FONDOS.length);
+  const destino = usuario ? "/" : "/login";
+  const textoEntrar = usuario ? "Ir al tablero" : "Iniciar sesión";
+
+  return (
+    <div style={FUENTE} className="bg-[#f3f8fc] text-brand-900">
+      {/* ---------- Portada con fondo dinámico ---------- */}
+      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-900 text-white">
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          {FONDOS.map((fondo, i) => (
+            <div
+              key={fondo.src}
+              className={`absolute inset-0 transition-opacity duration-[1800ms] ease-in-out ${
+                i === activo ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <img
+                src={fondo.src}
+                alt=""
+                loading={i === 0 ? "eager" : "lazy"}
+                className="landing-zoom h-full w-full object-cover"
+              />
+            </div>
+          ))}
+          {/* Velo azul marino: mantiene legible el texto sobre cualquier foto */}
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-900/80 to-brand-900/45" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-brand-900/90 to-transparent" />
+        </div>
+
+        <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 md:px-8">
+          <div className="flex items-center gap-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
+              <img src={logoLaQuinta} alt="La Quinta" className="h-10 w-10 object-contain" />
+            </span>
+            <span className="text-lg font-bold [font-stretch:110%]">Gestión SGC</span>
+          </div>
+          <Link
+            to={destino}
+            className="rounded-full border border-white/60 px-5 py-2 text-sm font-semibold hover:bg-white hover:text-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {textoEntrar}
+          </Link>
+        </header>
+
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-10 pt-6 md:px-8">
+          <p className="text-base font-medium text-brand-200 [font-stretch:88%]">
+            Productos Lácteos La Quinta
+          </p>
+          <h1 className="mt-3 max-w-3xl text-[2.6rem] font-extrabold leading-[1.02] [font-stretch:118%] sm:text-6xl lg:text-7xl">
+            Calidad e inocuidad de la planta, en un solo sistema.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-50">
+            Documentos, riesgos, no conformidades, auditorías e indicadores, con responsable, fecha y
+            evidencia a la vista. Sustituye las hojas de Excel y las carpetas compartidas.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link
+              to={destino}
+              className="rounded-full bg-white px-7 py-3 text-base font-bold text-brand-900 hover:bg-brand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              {textoEntrar}
+            </Link>
+            <a
+              href="#modulos"
+              className="rounded-full border border-white/60 px-7 py-3 text-base font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Ver qué incluye
+            </a>
+          </div>
+        </div>
+
+        {/* Selector de foto: el pie dice qué se ve y permite cambiarla */}
+        <div
+          className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 pb-6 md:px-8"
+          onMouseEnter={() => setPausado(true)}
+          onMouseLeave={() => setPausado(false)}
+        >
+          <p className="text-sm text-brand-100 [font-stretch:88%]" aria-live="polite">
+            {FONDOS[activo].pie}
+          </p>
+          <div className="flex gap-2">
+            {FONDOS.map((fondo, i) => (
+              <button
+                key={fondo.src}
+                type="button"
+                onClick={() => setActivo(i)}
+                aria-label={`Mostrar foto: ${fondo.pie}`}
+                aria-pressed={i === activo}
+                className="flex h-8 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span
+                  className={`block h-1 rounded-full transition-all duration-500 ${
+                    i === activo ? "w-10 bg-white" : "w-5 bg-white/40 hover:bg-white/70"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Módulos ---------- */}
+      <section id="modulos" className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16">
+          <div>
+            <h2 className="text-3xl font-extrabold leading-tight [font-stretch:115%] sm:text-4xl">
+              Qué incluye
+            </h2>
+            <p className="mt-4 max-w-sm text-base leading-relaxed text-brand-800">
+              Diez módulos conectados entre sí. Lo que registras en uno aparece donde hace falta en los
+              demás.
+            </p>
+          </div>
+          <dl className="border-t-2 border-brand-900">
+            {MODULOS.map((modulo) => (
+              <div
+                key={modulo.nombre}
+                className="grid gap-1 border-b border-brand-200 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6"
+              >
+                <dt className="text-lg font-bold [font-stretch:108%]">{modulo.nombre}</dt>
+                <dd className="text-base leading-relaxed text-brand-800">{modulo.detalle}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ---------- Recorrido de un hallazgo ---------- */}
+      <section className="bg-brand-900 text-white">
+        <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
+          <h2 className="max-w-2xl text-3xl font-extrabold leading-tight [font-stretch:115%] sm:text-4xl">
+            De un hallazgo de auditoría a su cierre
+          </h2>
+          <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {PASOS.map((paso, i) => (
+              <li key={paso.titulo} className="border-t border-brand-400 pt-5">
+                <span className="text-5xl font-extrabold text-brand-400 [font-stretch:125%]">{i + 1}</span>
+                <h3 className="mt-3 text-lg font-bold">{paso.titulo}</h3>
+                <p className="mt-2 text-base leading-relaxed text-brand-100">{paso.detalle}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------- Cierre ---------- */}
+      <section className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <h2 className="max-w-xl text-3xl font-extrabold leading-tight [font-stretch:115%] sm:text-4xl">
+              Entra con tu cuenta de La Quinta
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-800">
+              Cada persona ve los módulos que su rol permite. También puedes exportar a Excel y PDF,
+              buscar en todo el sistema y revisar el calendario de vencimientos.
+            </p>
+          </div>
+          <Link
+            to={destino}
+            className="rounded-full bg-brand-800 px-8 py-3.5 text-base font-bold text-white hover:bg-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800"
+          >
+            {textoEntrar}
+          </Link>
+        </div>
+      </section>
+
+      <footer className="border-t border-brand-200">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-brand-800 md:flex-row md:items-center md:justify-between md:px-8">
+          <p>Productos Lácteos La Quinta S.A. de C.V.</p>
+          <p>
+            Desarrollado por TGE Consulting. Fotografías de{" "}
+            <a href="https://unsplash.com" className="underline underline-offset-2 hover:text-brand-900">
+              Unsplash
+            </a>
+            .
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

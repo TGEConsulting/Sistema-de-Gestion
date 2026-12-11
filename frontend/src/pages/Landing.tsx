@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
-import logoLaQuinta from "@/assets/logo-la-quinta.png";
 
 // Fotografías de Unsplash (licencia libre), guardadas en public/landing.
-// Son imágenes de referencia de la industria láctea, no de la planta.
+// Son imágenes de referencia de distintos sectores, no de un cliente.
 const FONDOS = [
-  { src: "/landing/tanques.webp", pie: "Tanques de proceso" },
-  { src: "/landing/queseria.webp", pie: "Elaboración de queso" },
-  { src: "/landing/tuberia.webp", pie: "Tubería y bombas de proceso" },
-  { src: "/landing/quesos.webp", pie: "Quesos frescos" },
+  { src: "/landing/tanques.webp", pie: "Planta de proceso" },
+  { src: "/landing/registro.webp", pie: "Registro en área controlada" },
+  { src: "/landing/almacen.webp", pie: "Almacén y distribución" },
+  { src: "/landing/tuberia.webp", pie: "Líneas y equipos de proceso" },
 ];
 
 const SEGUNDOS_POR_FOTO = 7;
@@ -28,10 +27,16 @@ const MODULOS = [
 ];
 
 const PASOS = [
-  { titulo: "El auditor registra el hallazgo", detalle: "Lo captura en la auditoría, con la evidencia que encontró." },
-  { titulo: "Se abre la no conformidad", detalle: "El sistema la crea a partir del hallazgo, sin volver a capturar." },
-  { titulo: "El responsable define las acciones", detalle: "Analiza la causa raíz y asigna acciones con fecha." },
-  { titulo: "Se verifica y se cierra", detalle: "Las alertas avisan lo que está por vencer hasta el cierre." },
+  { titulo: "Tu empresa se suscribe", detalle: "Eliges el paquete que cubre lo que tu sistema de gestión necesita hoy." },
+  { titulo: "Se habilitan tus secciones", detalle: "Tu espacio queda listo con los módulos del paquete, separado del de otras empresas." },
+  { titulo: "Invitas a tu equipo por correo", detalle: "Cada persona recibe su invitación y crea su propio acceso." },
+  { titulo: "Cada quien entra con su rol", detalle: "El rol define qué módulos ve y qué puede hacer en cada uno." },
+];
+
+const ACCESOS = [
+  { nombre: "Un espacio por empresa", detalle: "Los documentos, registros y usuarios de tu empresa solo los ve tu empresa." },
+  { nombre: "Roles y permisos por módulo", detalle: "Decides quién consulta, quién captura y quién aprueba en cada sección." },
+  { nombre: "Paquetes por secciones", detalle: "Empiezas con los módulos que usas y agregas secciones cuando las necesites." },
 ];
 
 const FUENTE = { fontFamily: "'Archivo', ui-sans-serif, system-ui, sans-serif" };
@@ -55,6 +60,14 @@ export function Landing() {
   const { activo, setActivo, setPausado } = useFondoRotativo(FONDOS.length);
   const destino = usuario ? "/" : "/login";
   const textoEntrar = usuario ? "Ir al tablero" : "Iniciar sesión";
+
+  useEffect(() => {
+    const anterior = document.title;
+    document.title = "Gestión SGC · Sistema de gestión para tu empresa";
+    return () => {
+      document.title = anterior;
+    };
+  }, []);
 
   return (
     <div style={FUENTE} className="bg-[#f3f8fc] text-brand-900">
@@ -82,11 +95,9 @@ export function Landing() {
         </div>
 
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 md:px-8">
-          <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
-              <img src={logoLaQuinta} alt="La Quinta" className="h-10 w-10 object-contain" />
-            </span>
-            <span className="text-lg font-bold [font-stretch:110%]">Gestión SGC</span>
+          <div className="flex items-baseline gap-3">
+            <span className="text-2xl font-extrabold [font-stretch:122%]">Gestión SGC</span>
+            <span className="hidden text-sm text-brand-200 [font-stretch:88%] sm:inline">de TGE Consulting</span>
           </div>
           <Link
             to={destino}
@@ -98,14 +109,15 @@ export function Landing() {
 
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-10 pt-6 md:px-8">
           <p className="text-base font-medium text-brand-200 [font-stretch:88%]">
-            Productos Lácteos La Quinta
+            Para empresas con sistemas de gestión de calidad, inocuidad, ambiente y seguridad
           </p>
           <h1 className="mt-3 max-w-3xl text-[2.6rem] font-extrabold leading-[1.02] [font-stretch:118%] sm:text-6xl lg:text-7xl">
-            Calidad e inocuidad de la planta, en un solo sistema.
+            El sistema de gestión de tu empresa, en un solo lugar.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-50">
             Documentos, riesgos, no conformidades, auditorías e indicadores, con responsable, fecha y
-            evidencia a la vista. Sustituye las hojas de Excel y las carpetas compartidas.
+            evidencia a la vista. Cada empresa trabaja en su propio espacio, con sus usuarios y sus
+            permisos.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
@@ -161,8 +173,7 @@ export function Landing() {
               Qué incluye
             </h2>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-brand-800">
-              Diez módulos conectados entre sí. Lo que registras en uno aparece donde hace falta en los
-              demás.
+              Diez módulos conectados entre sí. Tu paquete define cuáles se habilitan para tu empresa.
             </p>
           </div>
           <dl className="border-t-2 border-brand-900">
@@ -183,7 +194,7 @@ export function Landing() {
       <section className="bg-brand-900 text-white">
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
           <h2 className="max-w-2xl text-3xl font-extrabold leading-tight [font-stretch:115%] sm:text-4xl">
-            De un hallazgo de auditoría a su cierre
+            Cómo empieza tu empresa
           </h2>
           <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {PASOS.map((paso, i) => (
@@ -197,16 +208,31 @@ export function Landing() {
         </div>
       </section>
 
+      {/* ---------- Empresas, roles y paquetes ---------- */}
+      <section className="mx-auto max-w-6xl px-5 pt-20 md:px-8 md:pt-28">
+        <h2 className="max-w-2xl text-3xl font-extrabold leading-tight [font-stretch:115%] sm:text-4xl">
+          Cada empresa, con su acceso y sus reglas
+        </h2>
+        <dl className="mt-10 grid gap-x-10 gap-y-8 border-t-2 border-brand-900 pt-8 md:grid-cols-3">
+          {ACCESOS.map((acceso) => (
+            <div key={acceso.nombre}>
+              <dt className="text-xl font-bold [font-stretch:108%]">{acceso.nombre}</dt>
+              <dd className="mt-2 text-base leading-relaxed text-brand-800">{acceso.detalle}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* ---------- Cierre ---------- */}
       <section className="mx-auto max-w-6xl px-5 py-20 md:px-8">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
             <h2 className="max-w-xl text-3xl font-extrabold leading-tight [font-stretch:115%] sm:text-4xl">
-              Entra con tu cuenta de La Quinta
+              Entra con la cuenta de tu empresa
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-800">
-              Cada persona ve los módulos que su rol permite. También puedes exportar a Excel y PDF,
-              buscar en todo el sistema y revisar el calendario de vencimientos.
+              Si ya tienes una invitación, inicia sesión con tu correo. Dentro puedes exportar a Excel
+              y PDF, buscar en todo el sistema y revisar el calendario de vencimientos.
             </p>
           </div>
           <Link
@@ -220,9 +246,9 @@ export function Landing() {
 
       <footer className="border-t border-brand-200">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-brand-800 md:flex-row md:items-center md:justify-between md:px-8">
-          <p>Productos Lácteos La Quinta S.A. de C.V.</p>
+          <p>Gestión SGC es un producto de TGE Consulting.</p>
           <p>
-            Desarrollado por TGE Consulting. Fotografías de{" "}
+            Fotografías de{" "}
             <a href="https://unsplash.com" className="underline underline-offset-2 hover:text-brand-900">
               Unsplash
             </a>

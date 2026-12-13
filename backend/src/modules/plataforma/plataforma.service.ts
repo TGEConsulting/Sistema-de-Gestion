@@ -1,4 +1,4 @@
-import type { EstadoEmpresa, ModuloSistema, Prisma } from "@prisma/client";
+import type { EstadoEmpresa, ModuloSistema, PeriodoCobro, Prisma } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import { conEmpresa } from "../../lib/empresa-contexto";
 import { sembrarDatosBase } from "../../lib/empresa-inicial";
@@ -172,6 +172,10 @@ function serializarEmpresa(empresa: {
   razonSocial: string | null;
   estado: EstadoEmpresa;
   createdAt: Date;
+  suscripcionEstado: string | null;
+  suscripcionPeriodo: PeriodoCobro | null;
+  suscripcionVenceEl: Date | null;
+  suscripcionCancelaAlFinal: boolean;
   paquete: { id: string; nombre: string; secciones: { modulo: ModuloSistema }[] };
   ajustes: AjusteSeccion[];
   _count: { usuarios: number };
@@ -187,6 +191,13 @@ function serializarEmpresa(empresa: {
     secciones: resolverSecciones(seccionesPaquete, empresa.ajustes),
     usuarios: empresa._count.usuarios,
     createdAt: empresa.createdAt,
+    // Cobro con Stripe: solo lectura aquí, lo mantiene el webhook.
+    suscripcion: {
+      estado: empresa.suscripcionEstado,
+      periodo: empresa.suscripcionPeriodo,
+      venceEl: empresa.suscripcionVenceEl,
+      cancelaAlFinal: empresa.suscripcionCancelaAlFinal,
+    },
   };
 }
 

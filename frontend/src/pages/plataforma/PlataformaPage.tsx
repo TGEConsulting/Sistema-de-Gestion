@@ -4,7 +4,7 @@ import { apiClient } from "@/api/client";
 import { useAuth } from "@/context/AuthContext";
 import { Modal } from "@/components/common/Modal";
 import { SECCIONES, etiquetaSeccion, mensajeApi } from "@/lib/secciones";
-import { formatoPrecio, leerPrecio, precioATexto } from "@/lib/precios";
+import { etiquetaEstadoSuscripcion, formatoPrecio, leerPrecio, precioATexto } from "@/lib/precios";
 import type { EmpresaPlataforma, EstadoEmpresa, ModuloSistema, Paquete } from "@/types";
 
 type Pestana = "empresas" | "paquetes";
@@ -162,6 +162,7 @@ function TablaEmpresas({
                 <th className="px-4 py-2 font-medium">Secciones</th>
                 <th className="px-4 py-2 font-medium">Usuarios</th>
                 <th className="px-4 py-2 font-medium">Estado</th>
+                <th className="px-4 py-2 font-medium">Pago</th>
                 <th className="px-4 py-2" />
               </tr>
             </thead>
@@ -188,6 +189,14 @@ function TablaEmpresas({
                     <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{empresa.usuarios}</td>
                     <td className="px-4 py-3">
                       <EstadoEtiqueta estado={empresa.estado} />
+                    </td>
+                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                      {etiquetaEstadoSuscripcion(empresa.suscripcion?.estado)}
+                      {empresa.suscripcion?.periodo && (
+                        <span className="ml-1 text-xs text-slate-500 dark:text-slate-400">
+                          {empresa.suscripcion.periodo === "MENSUAL" ? "mensual" : "anual"}
+                        </span>
+                      )}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <button onClick={() => onEditar(empresa)} className={BOTON_SECUNDARIO}>

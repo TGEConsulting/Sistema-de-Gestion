@@ -390,3 +390,41 @@ precio vacío se muestra como **"Por definir"**.
 También se cerraron tres huecos de permisos: la búsqueda global y el resumen del tablero solo
 consultan las secciones en las que el rol tiene al menos permiso de **Ver**, y subir archivos
 pide permiso de **Editar** en alguna sección habilitada.
+
+## 12. Cobro de suscripciones con Stripe
+
+El ADMIN de cada empresa paga su paquete desde **Suscripción** (menú lateral). El monto sale
+siempre del precio vigente del paquete (`precioMensual` o `precioAnual`): no hay precios
+duplicados en Stripe que mantener al día. Mientras un precio esté vacío ("Por definir"), no
+aparece el botón de pago y el servidor rechaza el cobro.
+
+- **Pago:** `POST /api/suscripcion/pago` crea una sesión de Stripe Checkout en modo
+  suscripción. La primera vez crea en Stripe el cliente de la empresa y el producto del
+  paquete, y guarda sus ids (`empresas.stripeCustomerId`, `paquetes.stripeProductId`).
+- **Administrar pago:** `POST /api/suscripcion/portal` abre el portal de cliente de Stripe
+  (tarjeta, facturas, cancelación).
+- **Webhook:** `POST /api/stripe/webhook` verifica la firma y actualiza el estado de la
+  suscripción en la empresa. Ante cada aviso relee la suscripción en Stripe, así que el
+  orden de llegada no importa. El estado se ve en *Plataforma → Empresas → Pago*.
+- **Solo modo de prueba:** una llave `sk_live_`/`rk_live_` se rechaza y los avisos con
+  `livemode: true` se ignoran mientras `STRIPE_PERMITIR_MODO_REAL` no sea `"true"`.
+- **El acceso no depende del pago todavía:** un pago vencido o cancelado no suspende a la
+  empresa; eso lo sigue decidiendo el superadmin.
+
+Configuración (ver `.env.example`): `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
+`STRIPE_IVA_TAX_RATE_ID` (opcional) y `APP_URL` (a dónde regresa Stripe después del pago).
+En el Dashboard de Stripe, en modo de prueba:
+
+1. Crea el endpoint `https://<backend>/api/stripe/webhook` con los eventos
+   `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+   `checkout.session.async_payment_failed`, `customer.subscription.created`,
+   `customer.subscription.updated`, `customer.subscription.deleted`,
+   `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.paid` e
+   `invoice.payment_failed`, y copia su *Signing secret* a `STRIPE_WEBHOOK_SECRET`.
+2. Activa el portal de cliente (Settings → Billing → Customer portal).
+3. Para probar en local: `stripe listen --forward-to localhost:4000/api/stripe/webhook`.
+
+Antes de cobrar en modo real faltan: decidir cómo se cobra el IVA (tasa fija o Stripe Tax),
+atender disputas, reembolsos y alertas de fraude (`charge.dispute.created`,
+`charge.refunded`, `radar.early_fraud_warning.created`), y revisar el
+[checklist de salida a producción de Stripe](https://docs.stripe.com/get-started/checklist/go-live).

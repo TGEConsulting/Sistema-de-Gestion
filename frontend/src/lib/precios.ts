@@ -25,3 +25,24 @@ export function leerPrecio(texto: string): number | null {
 export function precioATexto(valor: number | null | undefined): string {
   return valor === null || valor === undefined ? "" : String(valor);
 }
+
+// Estados de suscripción de Stripe, en palabras.
+const ESTADOS: Record<string, string> = {
+  active: "Activa",
+  trialing: "En periodo de prueba",
+  past_due: "Pago vencido",
+  incomplete: "Pago pendiente",
+  incomplete_expired: "Pago no completado",
+  unpaid: "Sin pagar",
+  canceled: "Cancelada",
+  paused: "En pausa",
+};
+
+export function etiquetaEstadoSuscripcion(estado: string | null | undefined): string {
+  if (!estado) return "Sin suscripción";
+  return ESTADOS[estado] ?? estado;
+}
+
+export function suscripcionVigente(estado: string | null | undefined): boolean {
+  return estado === "active" || estado === "trialing" || estado === "past_due" || estado === "incomplete";
+}

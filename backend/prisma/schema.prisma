@@ -356,6 +356,12 @@ model Paquete {
   nivel       Int      @default(1)
   // Un paquete inactivo conserva a sus empresas pero no admite nuevas.
   activo      Boolean  @default(true)
+  // Precios por escrito, en pesos mexicanos sin IVA. Los edita el superadmin desde
+  // Plataforma. Vacío (null) significa "precio por definir".
+  precioMensual Decimal? @db.Decimal(12, 2)
+  precioAnual   Decimal? @db.Decimal(12, 2)
+  // Texto corto que acompaña al precio, p. ej. "Incluye hasta 25 usuarios".
+  notaPrecio    String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 

@@ -32,6 +32,7 @@ import { cronRouter } from "./modules/cron/cron.routes";
 import { permisosRouter } from "./modules/permisos/permisos.routes";
 import { cambiosRouter } from "./modules/cambios/cambios.routes";
 import { plataformaRouter } from "./modules/plataforma/plataforma.routes";
+import { paquetesPublicosRouter } from "./modules/plataforma/paquetes-publicos.routes";
 
 export function createApp() {
   const app = express();
@@ -72,6 +73,7 @@ export function createApp() {
   app.use("/api/permisos", permisosRouter);
   app.use("/api/cambios", cambiosRouter);
   app.use("/api/plataforma", plataformaRouter);
+  app.use("/api/paquetes", paquetesPublicosRouter);
 
   app.use(notFoundMiddleware);
   app.use(errorMiddleware);

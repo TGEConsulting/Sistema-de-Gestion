@@ -372,3 +372,21 @@ redeployarse de forma independiente.
   alta a la persona primero (con su email real) desde el módulo de Personas.
 - No se probó todavía end-to-end con credenciales reales de Google Cloud (Client ID ni bucket de
   GCS) — el código está listo pero pendiente de las credenciales del proyecto real.
+
+## 11. Paquetes con precio
+
+Cada paquete guarda su precio por escrito en pesos mexicanos sin IVA: `precioMensual`,
+`precioAnual` y una `notaPrecio` opcional (migración `20261213120000_precios_paquetes`). Un
+precio vacío se muestra como **"Por definir"**.
+
+- **Quién los edita:** solo el superadmin, en *Plataforma → Paquetes → Editar*. El servidor
+  lo exige con `requireSuperadmin` en `PUT /api/plataforma/paquetes/:id`.
+- **Dónde se ven:** en *Plataforma* (con las empresas de cada paquete) y en la página pública
+  `/inicio`, sección *Paquetes y precios*, que lee `GET /api/paquetes`. Esa ruta no pide
+  sesión, es solo de lectura y devuelve únicamente los paquetes activos, sin datos de empresas.
+- **Antes de desplegar:** aplica la migración (`npm run prisma:deploy`) antes de publicar el
+  backend nuevo, porque el código ya lee las columnas de precio.
+
+También se cerraron tres huecos de permisos: la búsqueda global y el resumen del tablero solo
+consultan las secciones en las que el rol tiene al menos permiso de **Ver**, y subir archivos
+pide permiso de **Editar** en alguna sección habilitada.

@@ -4,6 +4,7 @@ import { apiClient } from "@/api/client";
 import { useAuth } from "@/context/AuthContext";
 import { Modal } from "@/components/common/Modal";
 import { SECCIONES, etiquetaSeccion, mensajeApi } from "@/lib/secciones";
+import { formatoPrecio, leerPrecio, precioATexto } from "@/lib/precios";
 import type { EmpresaPlataforma, EstadoEmpresa, ModuloSistema, Paquete } from "@/types";
 
 type Pestana = "empresas" | "paquetes";
@@ -54,7 +55,7 @@ export function PlataformaPage() {
       <div>
         <h1 className="text-xl font-semibold text-slate-800 dark:text-slate-100">Plataforma</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Empresas suscritas y los paquetes que definen qué secciones tiene cada una.
+          Empresas suscritas y los paquetes que definen qué secciones tiene cada una y cuánto cuestan.
         </p>
       </div>
 
@@ -399,6 +400,17 @@ function ListaPaquetes({
                     ? "Sin secciones"
                     : paquete.secciones.map(etiquetaSeccion).join(", ")}
                 </p>
+                <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
+                  <span className="font-medium">Mensual:</span> {formatoPrecio(paquete.precioMensual)}
+                  <span className="mx-2 text-slate-300 dark:text-slate-600">·</span>
+                  <span className="font-medium">Anual:</span> {formatoPrecio(paquete.precioAnual)}
+                  {(paquete.precioMensual !== null || paquete.precioAnual !== null) && (
+                    <span className="ml-1 text-xs text-slate-500 dark:text-slate-400">MXN sin IVA</span>
+                  )}
+                </p>
+                {paquete.notaPrecio && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{paquete.notaPrecio}</p>
+                )}
               </div>
               <div className="flex shrink-0 items-center gap-3">
                 <span className="text-sm text-slate-500 dark:text-slate-400">
@@ -430,6 +442,9 @@ function FormularioPaquete({
   const [nivel, setNivel] = useState(paquete?.nivel ?? 1);
   const [activo, setActivo] = useState(paquete?.activo ?? true);
   const [secciones, setSecciones] = useState<ModuloSistema[]>(paquete?.secciones ?? []);
+  const [precioMensual, setPrecioMensual] = useState(precioATexto(paquete?.precioMensual));
+  const [precioAnual, setPrecioAnual] = useState(precioATexto(paquete?.precioAnual));
+  const [notaPrecio, setNotaPrecio] = useState(paquete?.notaPrecio ?? "");
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -439,9 +454,23 @@ function FormularioPaquete({
 
   async function guardar(e: FormEvent) {
     e.preventDefault();
+    const mensual = leerPrecio(precioMensual);
+    const anual = leerPrecio(precioAnual);
+    if (Number.isNaN(mensual) || Number.isNaN(anual) || (mensual ?? 0) < 0 || (anual ?? 0) < 0) {
+      setError("Escribe los precios como número, por ejemplo 29800, o déjalos vacíos.");
+      return;
+    }
     setGuardando(true);
     setError(null);
-    const datos = { nombre, descripcion: descripcion || (paquete ? null : undefined), nivel, secciones };
+    const datos = {
+      nombre,
+      descripcion: descripcion || (paquete ? null : undefined),
+      nivel,
+      secciones,
+      precioMensual: mensual,
+      precioAnual: anual,
+      notaPrecio: notaPrecio.trim() || null,
+    };
     try {
       if (paquete) {
         await apiClient.put(`/plataforma/paquetes/${paquete.id}`, { ...datos, activo });
@@ -492,6 +521,45 @@ function FormularioPaquete({
           <span className="mb-1 block font-medium text-slate-700">Descripción (opcional)</span>
           <input value={descripcion} onChange={(e) => setDescripcion(e.target.value)} className={CAMPO} />
         </label>
+
+        <fieldset>
+          <legend className="mb-1 text-sm font-medium text-slate-700">Precio (pesos mexicanos, sin IVA)</legend>
+          <p className="mb-2 text-xs text-slate-500">
+            Déjalo vacío para que aparezca como &quot;Por definir&quot;.
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="block text-sm">
+              <span className="mb-1 block text-slate-700">Mensual</span>
+              <input
+                inputMode="decimal"
+                placeholder="Por definir"
+                value={precioMensual}
+                onChange={(e) => setPrecioMensual(e.target.value)}
+                className={CAMPO}
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="mb-1 block text-slate-700">Anual</span>
+              <input
+                inputMode="decimal"
+                placeholder="Por definir"
+                value={precioAnual}
+                onChange={(e) => setPrecioAnual(e.target.value)}
+                className={CAMPO}
+              />
+            </label>
+          </div>
+          <label className="mt-3 block text-sm">
+            <span className="mb-1 block text-slate-700">Nota del precio (opcional)</span>
+            <input
+              maxLength={160}
+              placeholder="Por ejemplo: incluye hasta 25 usuarios"
+              value={notaPrecio}
+              onChange={(e) => setNotaPrecio(e.target.value)}
+              className={CAMPO}
+            />
+          </label>
+        </fieldset>
 
         <fieldset>
           <legend className="mb-2 text-sm font-medium text-slate-700">Secciones que incluye</legend>

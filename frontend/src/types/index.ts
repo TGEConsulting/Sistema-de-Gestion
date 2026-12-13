@@ -59,7 +59,14 @@ export interface Paquete {
   activo: boolean;
   secciones: ModuloSistema[];
   empresas: number;
+  // Pesos mexicanos sin IVA; null es "por definir".
+  precioMensual: number | null;
+  precioAnual: number | null;
+  notaPrecio: string | null;
 }
+
+// Lo que la página pública muestra de cada paquete disponible.
+export type PaquetePublico = Omit<Paquete, "activo" | "empresas">;
 
 export interface EmpresaPlataforma {
   id: string;

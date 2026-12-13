@@ -414,7 +414,7 @@ function ListaPaquetes({
                   <span className="mx-2 text-slate-300 dark:text-slate-600">·</span>
                   <span className="font-medium">Anual:</span> {formatoPrecio(paquete.precioAnual)}
                   {(paquete.precioMensual !== null || paquete.precioAnual !== null) && (
-                    <span className="ml-1 text-xs text-slate-500 dark:text-slate-400">MXN sin IVA</span>
+                    <span className="ml-1 text-xs text-slate-500 dark:text-slate-400">MXN más IVA</span>
                   )}
                 </p>
                 {paquete.notaPrecio && (
@@ -532,7 +532,7 @@ function FormularioPaquete({
         </label>
 
         <fieldset>
-          <legend className="mb-1 text-sm font-medium text-slate-700">Precio (pesos mexicanos, sin IVA)</legend>
+          <legend className="mb-1 text-sm font-medium text-slate-700">Precio (pesos mexicanos, más IVA)</legend>
           <p className="mb-2 text-xs text-slate-500">
             Déjalo vacío para que aparezca como &quot;Por definir&quot;.
           </p>

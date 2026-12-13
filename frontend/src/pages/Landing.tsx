@@ -278,7 +278,7 @@ export function Landing() {
             Paquetes y precios
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-800 dark:text-slate-300">
-            Precios en pesos mexicanos, sin IVA.
+            Precios en pesos mexicanos, más IVA.
           </p>
           <ul className="mt-10 grid gap-6 border-t-2 border-brand-900 pt-8 dark:border-slate-300 md:grid-cols-3">
             {paquetes.map((paquete) => {
@@ -299,7 +299,7 @@ export function Landing() {
                         {paquete.precioMensual !== null && (
                           <p className="flex items-baseline gap-2">
                             <span className="text-2xl font-extrabold">{formatoPrecio(paquete.precioMensual)}</span>
-                            <span className="text-sm text-brand-800 dark:text-slate-300">al mes</span>
+                            <span className="text-sm text-brand-800 dark:text-slate-300">al mes + IVA</span>
                           </p>
                         )}
                         {paquete.precioAnual !== null && (
@@ -311,7 +311,7 @@ export function Landing() {
                             >
                               {formatoPrecio(paquete.precioAnual)}
                             </span>
-                            <span className="text-sm text-brand-800 dark:text-slate-300">al año</span>
+                            <span className="text-sm text-brand-800 dark:text-slate-300">al año + IVA</span>
                           </p>
                         )}
                       </>

@@ -60,7 +60,7 @@ export function SuscripcionPage() {
       <div>
         <h1 className="text-xl font-semibold text-slate-800 dark:text-slate-100">Suscripción</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          El paquete de tu empresa y su pago. Los precios son en pesos mexicanos, sin IVA.
+          El paquete de tu empresa y su pago. Los precios son en pesos mexicanos, más IVA.
         </p>
       </div>
 
@@ -108,7 +108,7 @@ export function SuscripcionPage() {
                     {formatoPrecio(opcion.precio)}
                   </p>
                   {opcion.precio !== null && (
-                    <p className="text-sm text-slate-500 dark:text-slate-400">{opcion.etiqueta}</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">{opcion.etiqueta}, más IVA</p>
                   )}
                   {/* Sin precio no hay botón de pago: el monto sigue por definir. */}
                   {opcion.precio !== null && opcion.precio > 0 && datos.cobroDisponible && (

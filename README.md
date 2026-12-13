@@ -377,7 +377,9 @@ redeployarse de forma independiente.
 
 Cada paquete guarda su precio por escrito en pesos mexicanos sin IVA: `precioMensual`,
 `precioAnual` y una `notaPrecio` opcional (migración `20261213120000_precios_paquetes`). Un
-precio vacío se muestra como **"Por definir"**.
+precio vacío se muestra como **"Por definir"**. La migración `20261213150000_precios_iniciales`
+carga los precios aprobados (más IVA) en los tres paquetes de partida, solo donde siguen vacíos:
+Básico $1,990 al mes / $19,900 al año, Profesional $3,490 / $34,900 e Integral $5,490 / $54,900.
 
 - **Quién los edita:** solo el superadmin, en *Plataforma → Paquetes → Editar*. El servidor
   lo exige con `requireSuperadmin` en `PUT /api/plataforma/paquetes/:id`.

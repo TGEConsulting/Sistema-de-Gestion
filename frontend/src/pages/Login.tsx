@@ -72,8 +72,10 @@ export function Login() {
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-600 dark:text-slate-300">Email</label>
+              <label htmlFor="login-email" className="block text-sm font-medium text-slate-600 dark:text-slate-300">Email</label>
               <input
+                id="login-email"
+                autoComplete="email"
                 type="email"
                 required
                 value={email}
@@ -82,8 +84,10 @@ export function Login() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-600 dark:text-slate-300">Contraseña</label>
+              <label htmlFor="login-password" className="block text-sm font-medium text-slate-600 dark:text-slate-300">Contraseña</label>
               <input
+                id="login-password"
+                autoComplete="current-password"
                 type="password"
                 required
                 value={password}
@@ -92,7 +96,11 @@ export function Login() {
               />
             </div>
 
-            {error && <p className="text-sm text-red-600">{error}</p>}
+            {error && (
+              <p role="alert" className="text-sm text-red-600">
+                {error}
+              </p>
+            )}
 
             <button
               type="submit"

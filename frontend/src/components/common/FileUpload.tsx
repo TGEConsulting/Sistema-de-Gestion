@@ -4,9 +4,12 @@ import { apiClient } from "@/api/client";
 const API_ORIGIN = (import.meta.env.VITE_API_URL ?? "").replace(/\/api\/?$/, "");
 
 export function FileUpload({
+  id,
   value,
   onChange,
 }: {
+  /** Lo pasa FormField para enlazar su etiqueta con el selector de archivo. */
+  id?: string;
   value?: string;
   onChange: (url: string | undefined) => void;
 }) {
@@ -38,6 +41,7 @@ export function FileUpload({
   return (
     <div className="space-y-1">
       <input
+        id={id}
         type="file"
         onChange={handleFile}
         disabled={subiendo}

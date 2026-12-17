@@ -93,7 +93,7 @@ export function Modal({
             data-modal-cerrar=""
             aria-label="Cerrar ventana"
             title="Cerrar (Esc)"
-            className="rounded p-1 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            className="rounded p-1 text-slate-500 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           >
             <span aria-hidden="true">✕</span>
           </button>

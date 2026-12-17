@@ -27,7 +27,7 @@ export function Topbar({ onAbrirMenu }: { onAbrirMenu: () => void }) {
         <NotificationBell />
         <div className="hidden text-right sm:block">
           <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{usuario?.nombre}</p>
-          <p className="text-xs text-slate-400">{usuario?.rol}</p>
+          <p className="text-xs text-slate-500">{usuario?.rol}</p>
         </div>
         <button
           onClick={cerrarTodas}

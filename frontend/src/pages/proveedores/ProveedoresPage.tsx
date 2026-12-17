@@ -104,7 +104,7 @@ function NuevaEvaluacionForm({ proveedorId, onCreado }: { proveedorId: string; o
       <FormField label="Resultado / comentarios">
         <textarea className={inputClass} value={form.resultado} onChange={(e) => setForm({ ...form, resultado: e.target.value })} />
       </FormField>
-      <p className="text-xs text-slate-400">≥70 pasa a ACTIVO · 50-69 queda EN_EVALUACION · &lt;50 pasa a SUSPENDIDO.</p>
+      <p className="text-xs text-slate-500">≥70 pasa a ACTIVO · 50-69 queda EN_EVALUACION · &lt;50 pasa a SUSPENDIDO.</p>
       <div className="flex justify-end gap-2">
         <button type="button" onClick={() => setMostrar(false)} className="text-sm text-slate-500">Cancelar</button>
         <button type="submit" className="rounded-md bg-brand-600 px-3 py-1 text-sm font-medium text-white">Guardar</button>
@@ -165,14 +165,14 @@ function DetalleProveedor({ proveedorId, onCerrar }: { proveedorId: string; onCe
 
   useEffect(recargar, [proveedorId]);
 
-  if (!proveedor) return <p className="text-sm text-slate-400">Cargando...</p>;
+  if (!proveedor) return <p className="text-sm text-slate-500">Cargando...</p>;
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
           <h4 className="text-base font-semibold text-slate-800">{proveedor.nombre}</h4>
-          <p className="text-xs text-slate-400">{proveedor.tipo} · {proveedor.email ?? "sin email"}</p>
+          <p className="text-xs text-slate-500">{proveedor.tipo} · {proveedor.email ?? "sin email"}</p>
         </div>
         <Badge color={ESTADO_COLOR[proveedor.estado]}>{proveedor.estado}</Badge>
       </div>
@@ -183,11 +183,11 @@ function DetalleProveedor({ proveedorId, onCerrar }: { proveedorId: string; onCe
           {(proveedor.evaluaciones ?? []).map((ev) => (
             <li key={ev.id} className="rounded-md border border-slate-200 p-2 text-sm">
               <span className="font-medium text-slate-700">{ev.puntuacion} pts</span>
-              <span className="ml-2 text-xs text-slate-400">{new Date(ev.fecha).toLocaleDateString("es-MX")}</span>
+              <span className="ml-2 text-xs text-slate-500">{new Date(ev.fecha).toLocaleDateString("es-MX")}</span>
               {ev.resultado && <p className="text-xs text-slate-500">{ev.resultado}</p>}
             </li>
           ))}
-          {(proveedor.evaluaciones ?? []).length === 0 && <p className="text-sm text-slate-400">Sin evaluaciones aún.</p>}
+          {(proveedor.evaluaciones ?? []).length === 0 && <p className="text-sm text-slate-500">Sin evaluaciones aún.</p>}
         </ul>
         <div className="mt-2">
           <NuevaEvaluacionForm proveedorId={proveedorId} onCreado={recargar} />
@@ -200,10 +200,10 @@ function DetalleProveedor({ proveedorId, onCerrar }: { proveedorId: string; onCe
           {(proveedor.documentos ?? []).map((d) => (
             <li key={d.id} className="flex items-center justify-between rounded-md border border-slate-200 p-2 text-sm">
               <span className="text-slate-700">{d.nombre}</span>
-              {d.fechaVencimiento && <span className="text-xs text-slate-400">vence {new Date(d.fechaVencimiento).toLocaleDateString("es-MX")}</span>}
+              {d.fechaVencimiento && <span className="text-xs text-slate-500">vence {new Date(d.fechaVencimiento).toLocaleDateString("es-MX")}</span>}
             </li>
           ))}
-          {(proveedor.documentos ?? []).length === 0 && <p className="text-sm text-slate-400">Sin documentos aún.</p>}
+          {(proveedor.documentos ?? []).length === 0 && <p className="text-sm text-slate-500">Sin documentos aún.</p>}
         </ul>
         <div className="mt-2">
           <NuevoDocumentoForm proveedorId={proveedorId} onCreado={recargar} />
@@ -273,7 +273,7 @@ export function ProveedoresPage() {
       </div>
 
       {cargando ? (
-        <p className="text-sm text-slate-400">Cargando proveedores...</p>
+        <p className="text-sm text-slate-500">Cargando proveedores...</p>
       ) : (
         <>
           <DataTable columnas={columnas} filas={proveedores} vacio="No hay proveedores registrados." />

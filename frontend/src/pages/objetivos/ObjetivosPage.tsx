@@ -206,7 +206,7 @@ function ActividadRow({ actividad, onCambio }: { actividad: Actividad; onCambio:
           onChange={(e) => actualizarAvance(Number(e.target.value))}
           className="w-24"
         />
-        <span className="w-10 text-xs text-slate-400">{actividad.avancePorcentaje}%</span>
+        <span className="w-10 text-xs text-slate-500">{actividad.avancePorcentaje}%</span>
       </div>
     </li>
   );
@@ -221,7 +221,7 @@ function DetalleObjetivo({ objetivoId, usuarios, onCerrar }: { objetivoId: strin
 
   useEffect(recargar, [objetivoId]);
 
-  if (!objetivo) return <p className="text-sm text-slate-400">Cargando...</p>;
+  if (!objetivo) return <p className="text-sm text-slate-500">Cargando...</p>;
 
   return (
     <div className="space-y-4">
@@ -304,7 +304,7 @@ export function ObjetivosPage() {
       </div>
 
       {cargando ? (
-        <p className="text-sm text-slate-400">Cargando objetivos...</p>
+        <p className="text-sm text-slate-500">Cargando objetivos...</p>
       ) : (
         <DataTable columnas={columnas} filas={objetivos} vacio="No hay objetivos registrados." />
       )}

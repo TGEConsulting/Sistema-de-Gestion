@@ -4,8 +4,8 @@
   "description": "Sistema de gestión para tu empresa",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#073561",
-  "theme_color": "#0b4c8c",
+  "background_color": "#001A33",
+  "theme_color": "#003A71",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },

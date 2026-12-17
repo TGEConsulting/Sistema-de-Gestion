@@ -47,7 +47,7 @@ export function FileUpload({
         disabled={subiendo}
         className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100"
       />
-      {subiendo && <p className="text-xs text-slate-400">Subiendo...</p>}
+      {subiendo && <p className="text-xs text-slate-500">Subiendo...</p>}
       {error && <p className="text-xs text-red-600">{error}</p>}
       {value && !subiendo && (
         <p className="text-xs text-slate-500">

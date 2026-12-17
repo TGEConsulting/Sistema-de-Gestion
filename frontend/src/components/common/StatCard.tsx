@@ -20,7 +20,7 @@ export function StatCard({
     <div className={`rounded-lg border border-l-4 bg-white p-4 shadow-sm ${barras[color]}`}>
       <p className="text-sm font-medium text-slate-500">{titulo}</p>
       <p className="mt-1 text-2xl font-semibold text-slate-900">{valor}</p>
-      {subtitulo && <p className="mt-1 text-xs text-slate-400">{subtitulo}</p>}
+      {subtitulo && <p className="mt-1 text-xs text-slate-500">{subtitulo}</p>}
     </div>
   );
 }

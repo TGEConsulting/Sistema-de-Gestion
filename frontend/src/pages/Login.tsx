@@ -66,7 +66,7 @@ export function Login() {
           <h1 className="mt-3 text-center text-2xl font-bold text-brand-800 dark:text-brand-400 md:mt-0">
             Gestión SGC
           </h1>
-          <p className="mt-1 text-center text-sm text-slate-400">
+          <p className="mt-1 text-center text-sm text-slate-500 dark:text-slate-400">
             Sistema de gestión, cumplimiento y riesgos
           </p>
 
@@ -115,7 +115,7 @@ export function Login() {
             <>
               <div className="my-4 flex items-center gap-3">
                 <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
-                <span className="text-xs text-slate-400">o</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">o</span>
                 <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
               </div>
               <div className="flex justify-center">
@@ -128,7 +128,7 @@ export function Login() {
             </>
           )}
 
-          <p className="mt-6 text-center text-xs text-slate-400">
+          <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
             Usuario de prueba: admin@gestion-sgc.local / Admin123!
           </p>
         </div>

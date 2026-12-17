@@ -66,7 +66,7 @@ export function MonthCalendar({ eventos }: { eventos: EventoCalendario[] }) {
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 text-center text-xs text-slate-400">
+      <div className="grid grid-cols-7 gap-1 text-center text-xs text-slate-500">
         {DIAS_SEMANA.map((d) => (
           <div key={d} className="py-1">
             {d}
@@ -111,7 +111,7 @@ export function MonthCalendar({ eventos }: { eventos: EventoCalendario[] }) {
             })}
           </p>
           {(eventosPorDia.get(diaSeleccionado) ?? []).length === 0 ? (
-            <p className="text-sm text-slate-400">Sin vencimientos este día.</p>
+            <p className="text-sm text-slate-500">Sin vencimientos este día.</p>
           ) : (
             <ul className="space-y-1">
               {(eventosPorDia.get(diaSeleccionado) ?? []).map((ev, i) => (

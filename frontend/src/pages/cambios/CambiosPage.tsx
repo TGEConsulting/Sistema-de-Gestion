@@ -197,13 +197,13 @@ function DetalleCambio({ cambioId, onCerrar, onCambio }: { cambioId: string; onC
     }
   }
 
-  if (!cambio) return <p className="text-sm text-slate-400">Cargando...</p>;
+  if (!cambio) return <p className="text-sm text-slate-500">Cargando...</p>;
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs text-slate-400">{cambio.codigo} · {CATEGORIA_LABEL[cambio.categoria]}</p>
+          <p className="text-xs text-slate-500">{cambio.codigo} · {CATEGORIA_LABEL[cambio.categoria]}</p>
           <h4 className="text-base font-semibold text-slate-800">{cambio.titulo}</h4>
         </div>
         <Badge color={ESTADO_COLOR[cambio.estado]}>{ESTADO_LABEL[cambio.estado]}</Badge>
@@ -221,24 +221,24 @@ function DetalleCambio({ cambioId, onCerrar, onCambio }: { cambioId: string; onC
 
       <dl className="grid grid-cols-2 gap-2 text-sm">
         <div>
-          <dt className="text-slate-400">Solicitante</dt>
+          <dt className="text-slate-500">Solicitante</dt>
           <dd className="text-slate-700">{cambio.solicitante?.nombre ?? "—"}</dd>
         </div>
         <div>
-          <dt className="text-slate-400">Proceso</dt>
+          <dt className="text-slate-500">Proceso</dt>
           <dd className="text-slate-700">{cambio.proceso?.nombre ?? "—"}</dd>
         </div>
         <div>
-          <dt className="text-slate-400">Fecha efectiva</dt>
+          <dt className="text-slate-500">Fecha efectiva</dt>
           <dd className="text-slate-700">{cambio.fechaEfectiva ? new Date(cambio.fechaEfectiva).toLocaleDateString("es-MX") : "—"}</dd>
         </div>
         <div>
-          <dt className="text-slate-400">Plazo de transición</dt>
+          <dt className="text-slate-500">Plazo de transición</dt>
           <dd className="text-slate-700">{cambio.plazoTransicion ? new Date(cambio.plazoTransicion).toLocaleDateString("es-MX") : "—"}</dd>
         </div>
         {cambio.comunicadoPor && (
           <div>
-            <dt className="text-slate-400">Comunicado por</dt>
+            <dt className="text-slate-500">Comunicado por</dt>
             <dd className="text-slate-700">
               {cambio.comunicadoPor.nombre} · {cambio.fechaComunicacion && new Date(cambio.fechaComunicacion).toLocaleDateString("es-MX")}
             </dd>
@@ -246,7 +246,7 @@ function DetalleCambio({ cambioId, onCerrar, onCambio }: { cambioId: string; onC
         )}
         {cambio.fechaImplementacion && (
           <div>
-            <dt className="text-slate-400">Implementado</dt>
+            <dt className="text-slate-500">Implementado</dt>
             <dd className="text-slate-700">{new Date(cambio.fechaImplementacion).toLocaleDateString("es-MX")}</dd>
           </div>
         )}
@@ -329,7 +329,7 @@ export function CambiosPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold text-slate-800">Gestión de Cambios</h1>
-          <p className="text-sm text-slate-400">Comunicación de cambios relevantes según FSSC 22000.</p>
+          <p className="text-sm text-slate-500">Comunicación de cambios relevantes según FSSC 22000.</p>
         </div>
         <div className="flex gap-2">
           <button
@@ -360,7 +360,7 @@ export function CambiosPage() {
       </div>
 
       {cargando ? (
-        <p className="text-sm text-slate-400">Cargando cambios...</p>
+        <p className="text-sm text-slate-500">Cargando cambios...</p>
       ) : (
         <>
           <DataTable columnas={columnas} filas={cambios} vacio="No hay cambios registrados." />

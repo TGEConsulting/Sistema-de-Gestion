@@ -124,7 +124,7 @@ function NuevoRiesgoForm({
       <div className="flex items-center gap-2 rounded-md bg-slate-50 px-3 py-2 text-sm">
         <span className="text-slate-500">Nivel resultante:</span>
         <Badge color={NIVEL_COLOR[preview.nivel]}>{preview.nivel}</Badge>
-        <span className="text-slate-400">(puntaje {preview.puntaje})</span>
+        <span className="text-slate-500">(puntaje {preview.puntaje})</span>
       </div>
 
       <FormField label="Controles existentes (opcional)">
@@ -205,13 +205,13 @@ function DetalleRiesgo({ riesgoId, usuarios, onCerrar }: { riesgoId: string; usu
     recargar();
   }
 
-  if (!riesgo) return <p className="text-sm text-slate-400">Cargando...</p>;
+  if (!riesgo) return <p className="text-sm text-slate-500">Cargando...</p>;
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs text-slate-400">{riesgo.codigo}</p>
+          <p className="text-xs text-slate-500">{riesgo.codigo}</p>
           <h4 className="text-base font-semibold text-slate-800">{riesgo.descripcion}</h4>
         </div>
         <Badge color={NIVEL_COLOR[riesgo.nivelRiesgo]}>{riesgo.nivelRiesgo} ({riesgo.puntajeRiesgo})</Badge>
@@ -224,7 +224,7 @@ function DetalleRiesgo({ riesgoId, usuarios, onCerrar }: { riesgoId: string; usu
             <li key={t.id} className="flex items-center justify-between rounded-md border border-slate-200 p-2 text-sm">
               <div>
                 <p className="text-slate-700">{t.descripcion}</p>
-                <p className="text-xs text-slate-400">{t.responsable?.nombre} · vence {new Date(t.fechaCompromiso).toLocaleDateString("es-MX")}</p>
+                <p className="text-xs text-slate-500">{t.responsable?.nombre} · vence {new Date(t.fechaCompromiso).toLocaleDateString("es-MX")}</p>
               </div>
               <select
                 className="rounded-md border border-slate-300 px-2 py-1 text-xs"
@@ -239,7 +239,7 @@ function DetalleRiesgo({ riesgoId, usuarios, onCerrar }: { riesgoId: string; usu
             </li>
           ))}
           {(riesgo.planesTratamiento ?? []).length === 0 && (
-            <p className="text-sm text-slate-400">Sin planes de tratamiento aún.</p>
+            <p className="text-sm text-slate-500">Sin planes de tratamiento aún.</p>
           )}
         </ul>
         <div className="mt-2">
@@ -320,7 +320,7 @@ export function RiesgosPage() {
       </div>
 
       {cargando ? (
-        <p className="text-sm text-slate-400">Cargando riesgos...</p>
+        <p className="text-sm text-slate-500">Cargando riesgos...</p>
       ) : (
         <>
           <DataTable columnas={columnas} filas={riesgos} vacio="No hay riesgos registrados." />

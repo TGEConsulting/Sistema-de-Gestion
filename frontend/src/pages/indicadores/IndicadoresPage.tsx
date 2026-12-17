@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ReferenceLine } from "recharts";
 import { apiClient } from "@/api/client";
+import { COLORES_TGE } from "@/lib/coloresTGE";
 import { DataTable, type Columna } from "@/components/common/DataTable";
 import { Badge } from "@/components/common/Badge";
 import { Modal } from "@/components/common/Modal";
@@ -160,7 +161,7 @@ function DetalleIndicador({ indicadorId, onCerrar }: { indicadorId: string; onCe
 
   useEffect(recargar, [indicadorId]);
 
-  if (!indicador) return <p className="text-sm text-slate-400">Cargando...</p>;
+  if (!indicador) return <p className="text-sm text-slate-500">Cargando...</p>;
 
   const datos = (indicador.registros ?? []).map((r) => ({
     fecha: new Date(r.fecha).toLocaleDateString("es-MX"),
@@ -172,7 +173,7 @@ function DetalleIndicador({ indicadorId, onCerrar }: { indicadorId: string; onCe
       <div className="flex items-center justify-between">
         <div>
           <h4 className="text-base font-semibold text-slate-800">{indicador.nombre}</h4>
-          <p className="text-xs text-slate-400">Meta: {indicador.meta} {indicador.unidad} · {indicador.direccion === "MAYOR_ES_MEJOR" ? "mayor es mejor" : "menor es mejor"}</p>
+          <p className="text-xs text-slate-500">Meta: {indicador.meta} {indicador.unidad} · {indicador.direccion === "MAYOR_ES_MEJOR" ? "mayor es mejor" : "menor es mejor"}</p>
         </div>
         {indicador.semaforo && <Badge color={SEMAFORO_COLOR[indicador.semaforo]}>{indicador.semaforo}</Badge>}
       </div>
@@ -184,12 +185,12 @@ function DetalleIndicador({ indicadorId, onCerrar }: { indicadorId: string; onCe
             <XAxis dataKey="fecha" fontSize={12} />
             <YAxis fontSize={12} />
             <Tooltip />
-            <ReferenceLine y={indicador.meta} stroke="#94a3b8" strokeDasharray="4 4" label="Meta" />
-            <Line type="monotone" dataKey="valor" stroke="#3b6fed" strokeWidth={2} />
+            <ReferenceLine y={indicador.meta} stroke={COLORES_TGE.textoSutil} strokeDasharray="4 4" label="Meta" />
+            <Line type="monotone" dataKey="valor" stroke={COLORES_TGE.primario} strokeWidth={2} />
           </LineChart>
         </ResponsiveContainer>
       ) : (
-        <p className="text-sm text-slate-400">Sin capturas aún.</p>
+        <p className="text-sm text-slate-500">Sin capturas aún.</p>
       )}
 
       <CapturarValorForm indicadorId={indicadorId} onCreado={recargar} />
@@ -259,7 +260,7 @@ export function IndicadoresPage() {
       </div>
 
       {cargando ? (
-        <p className="text-sm text-slate-400">Cargando indicadores...</p>
+        <p className="text-sm text-slate-500">Cargando indicadores...</p>
       ) : (
         <>
           <DataTable columnas={columnas} filas={indicadores} vacio="No hay indicadores registrados." />

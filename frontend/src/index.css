@@ -1,3 +1,6 @@
+/* Variables de TGE UI: deben ir antes de las directivas de Tailwind. */
+@import "./styles/tge-ui/tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

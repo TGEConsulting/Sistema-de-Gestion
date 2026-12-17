@@ -66,14 +66,16 @@ export function Login() {
           <h1 className="mt-3 text-center text-2xl font-bold text-brand-800 dark:text-brand-400 md:mt-0">
             Gestión SGC
           </h1>
-          <p className="mt-1 text-center text-sm text-slate-400">
+          <p className="mt-1 text-center text-sm text-slate-500 dark:text-slate-400">
             Sistema de gestión, cumplimiento y riesgos
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-600 dark:text-slate-300">Email</label>
+              <label htmlFor="login-email" className="block text-sm font-medium text-slate-600 dark:text-slate-300">Email</label>
               <input
+                id="login-email"
+                autoComplete="email"
                 type="email"
                 required
                 value={email}
@@ -82,8 +84,10 @@ export function Login() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-600 dark:text-slate-300">Contraseña</label>
+              <label htmlFor="login-password" className="block text-sm font-medium text-slate-600 dark:text-slate-300">Contraseña</label>
               <input
+                id="login-password"
+                autoComplete="current-password"
                 type="password"
                 required
                 value={password}
@@ -92,7 +96,11 @@ export function Login() {
               />
             </div>
 
-            {error && <p className="text-sm text-red-600">{error}</p>}
+            {error && (
+              <p role="alert" className="text-sm text-red-600">
+                {error}
+              </p>
+            )}
 
             <button
               type="submit"
@@ -107,7 +115,7 @@ export function Login() {
             <>
               <div className="my-4 flex items-center gap-3">
                 <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
-                <span className="text-xs text-slate-400">o</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">o</span>
                 <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
               </div>
               <div className="flex justify-center">
@@ -120,7 +128,7 @@ export function Login() {
             </>
           )}
 
-          <p className="mt-6 text-center text-xs text-slate-400">
+          <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
             Usuario de prueba: admin@gestion-sgc.local / Admin123!
           </p>
         </div>

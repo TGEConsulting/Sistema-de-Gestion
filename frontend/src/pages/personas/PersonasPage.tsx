@@ -139,7 +139,7 @@ function PersonaForm({
         {usuarioExistente ? (
           <>
             <p className="text-sm font-medium text-slate-700">Ya tiene acceso al sistema</p>
-            <p className="mb-2 text-xs text-slate-400">Podés cambiar su rol de permisos.</p>
+            <p className="mb-2 text-xs text-slate-500">Podés cambiar su rol de permisos.</p>
             <FormField label="Rol">
               <select className={inputClass} value={rol} onChange={(e) => setRol(e.target.value as NombreRol)}>
                 {ROLES.map((r) => (
@@ -270,7 +270,7 @@ function AreasManager({ onClose, onCambio }: { onClose: () => void; onCambio: ()
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="font-medium text-slate-700">{a.nombre}</span>
-                    {a.descripcion && <span className="ml-2 text-xs text-slate-400">{a.descripcion}</span>}
+                    {a.descripcion && <span className="ml-2 text-xs text-slate-500">{a.descripcion}</span>}
                     {!a.activo && <Badge color="gris">Inactiva</Badge>}
                   </div>
                   <div className="flex gap-3">
@@ -281,7 +281,7 @@ function AreasManager({ onClose, onCambio }: { onClose: () => void; onCambio: ()
               )}
             </li>
           ))}
-          {areas.length === 0 && <p className="text-sm text-slate-400">No hay áreas registradas.</p>}
+          {areas.length === 0 && <p className="text-sm text-slate-500">No hay áreas registradas.</p>}
         </ul>
       </div>
     </Modal>
@@ -373,7 +373,7 @@ function PuestosManager({ areas, onClose, onCambio }: { areas: Area[]; onClose: 
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="font-medium text-slate-700">{p.nombre}</span>
-                    <span className="ml-2 text-xs text-slate-400">{p.area?.nombre ?? areas.find((a) => a.id === p.areaId)?.nombre}</span>
+                    <span className="ml-2 text-xs text-slate-500">{p.area?.nombre ?? areas.find((a) => a.id === p.areaId)?.nombre}</span>
                     {!p.activo && <Badge color="gris">Inactivo</Badge>}
                   </div>
                   <div className="flex gap-3">
@@ -384,7 +384,7 @@ function PuestosManager({ areas, onClose, onCambio }: { areas: Area[]; onClose: 
               )}
             </li>
           ))}
-          {puestos.length === 0 && <p className="text-sm text-slate-400">No hay puestos registrados.</p>}
+          {puestos.length === 0 && <p className="text-sm text-slate-500">No hay puestos registrados.</p>}
         </ul>
       </div>
     </Modal>
@@ -488,7 +488,7 @@ export function PersonasPage() {
       </div>
 
       {cargando ? (
-        <p className="text-sm text-slate-400">Cargando personas...</p>
+        <p className="text-sm text-slate-500">Cargando personas...</p>
       ) : (
         <>
           <DataTable columnas={columnas} filas={personas} vacio="No hay personas registradas." />

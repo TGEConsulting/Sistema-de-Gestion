@@ -3,6 +3,10 @@ import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { useDarkMode } from "@/hooks/useDarkMode";
 import { LogoSGC } from "@/components/common/LogoSGC";
+import { apiClient } from "@/api/client";
+import { etiquetaSeccion } from "@/lib/secciones";
+import { formatoPrecio } from "@/lib/precios";
+import type { PaquetePublico } from "@/types";
 
 // Fotografías de Unsplash (licencia libre), guardadas en public/landing.
 // Son imágenes de referencia de distintos sectores, no de un cliente.
@@ -43,6 +47,25 @@ const ACCESOS = [
 
 const FUENTE = { fontFamily: "'Archivo', ui-sans-serif, system-ui, sans-serif" };
 
+// Paquetes disponibles con sus precios por escrito. Si la API no responde, la sección
+// de precios simplemente no se muestra.
+function usePaquetesPublicos() {
+  const [paquetes, setPaquetes] = useState<PaquetePublico[]>([]);
+  useEffect(() => {
+    let vigente = true;
+    apiClient
+      .get<PaquetePublico[]>("/paquetes")
+      .then(({ data }) => {
+        if (vigente) setPaquetes(data);
+      })
+      .catch(() => undefined);
+    return () => {
+      vigente = false;
+    };
+  }, []);
+  return paquetes;
+}
+
 function useFondoRotativo(total: number) {
   const [activo, setActivo] = useState(0);
   const [pausado, setPausado] = useState(false);
@@ -63,6 +86,7 @@ export function Landing() {
   const { oscuro, toggle } = useDarkMode();
   const destino = usuario ? "/" : "/login";
   const textoEntrar = usuario ? "Ir al tablero" : "Iniciar sesión";
+  const paquetes = usePaquetesPublicos();
 
   useEffect(() => {
     const anterior = document.title;
@@ -246,6 +270,66 @@ export function Landing() {
           ))}
         </dl>
       </section>
+
+      {/* ---------- Paquetes y precios ---------- */}
+      {paquetes.length > 0 && (
+        <section id="precios" className="mx-auto max-w-6xl px-5 pt-20 md:px-8 md:pt-28">
+          <h2 className="max-w-2xl text-3xl font-extrabold leading-tight [font-stretch:115%] sm:text-4xl">
+            Paquetes y precios
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-800 dark:text-slate-300">
+            Precios en pesos mexicanos, más IVA.
+          </p>
+          <ul className="mt-10 grid gap-6 border-t-2 border-brand-900 pt-8 dark:border-slate-300 md:grid-cols-3">
+            {paquetes.map((paquete) => {
+              const sinPrecio = paquete.precioMensual === null && paquete.precioAnual === null;
+              return (
+                <li key={paquete.id} className="flex flex-col">
+                  <h3 className="text-xl font-bold [font-stretch:108%]">{paquete.nombre}</h3>
+                  {paquete.descripcion && (
+                    <p className="mt-2 text-base leading-relaxed text-brand-800 dark:text-slate-300">
+                      {paquete.descripcion}
+                    </p>
+                  )}
+                  <div className="mt-4 space-y-1 text-base">
+                    {sinPrecio ? (
+                      <p className="text-2xl font-extrabold">{formatoPrecio(null)}</p>
+                    ) : (
+                      <>
+                        {paquete.precioMensual !== null && (
+                          <p className="flex items-baseline gap-2">
+                            <span className="text-2xl font-extrabold">{formatoPrecio(paquete.precioMensual)}</span>
+                            <span className="text-sm text-brand-800 dark:text-slate-300">al mes + IVA</span>
+                          </p>
+                        )}
+                        {paquete.precioAnual !== null && (
+                          <p className="flex items-baseline gap-2">
+                            <span
+                              className={
+                                paquete.precioMensual === null ? "text-2xl font-extrabold" : "text-lg font-bold"
+                              }
+                            >
+                              {formatoPrecio(paquete.precioAnual)}
+                            </span>
+                            <span className="text-sm text-brand-800 dark:text-slate-300">al año + IVA</span>
+                          </p>
+                        )}
+                      </>
+                    )}
+                  </div>
+                  {paquete.notaPrecio && (
+                    <p className="mt-1 text-sm text-brand-800 dark:text-slate-300">{paquete.notaPrecio}</p>
+                  )}
+                  <p className="mt-4 text-sm leading-relaxed text-brand-800 dark:text-slate-300">
+                    <span className="font-semibold">Incluye:</span>{" "}
+                    {paquete.secciones.map(etiquetaSeccion).join(", ")}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {/* ---------- Cierre ---------- */}
       <section className="mx-auto max-w-6xl px-5 py-20 md:px-8">

@@ -2,8 +2,8 @@ import type { ModuloSistema } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import { calcularSemaforo } from "../indicadores/indicador.utils";
 
-// `secciones` son las que la empresa del usuario tiene habilitadas: de las demás no se
-// consulta ni se devuelve nada.
+// `secciones` son las que la empresa del usuario tiene habilitadas y su rol puede ver:
+// de las demás no se consulta ni se devuelve nada.
 export async function obtenerResumen(usuarioId: string, secciones: ModuloSistema[]) {
   const tiene = (modulo: ModuloSistema) => secciones.includes(modulo);
   const [

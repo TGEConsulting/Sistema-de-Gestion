@@ -1,4 +1,4 @@
-import type { EstadoEmpresa, ModuloSistema } from "@prisma/client";
+import type { EstadoEmpresa, ModuloSistema, PeriodoCobro, Prisma } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import { conEmpresa } from "../../lib/empresa-contexto";
 import { sembrarDatosBase } from "../../lib/empresa-inicial";
@@ -29,24 +29,54 @@ const INCLUIR_PAQUETE = {
   _count: { select: { empresas: true } },
 } as const;
 
-function serializarPaquete(paquete: {
+/** Prisma devuelve los DECIMAL como objeto; la API los entrega como número o null. */
+export function precioANumero(valor: Prisma.Decimal | null): number | null {
+  return valor === null ? null : Number(valor);
+}
+
+type PaqueteConPrecio = {
   id: string;
   nombre: string;
   descripcion: string | null;
   nivel: number;
   activo: boolean;
+  precioMensual: Prisma.Decimal | null;
+  precioAnual: Prisma.Decimal | null;
+  notaPrecio: string | null;
   secciones: { modulo: ModuloSistema }[];
-  _count: { empresas: number };
-}) {
+};
+
+function serializarPaquete(paquete: PaqueteConPrecio & { _count: { empresas: number } }) {
+  return {
+    ...serializarPaquetePublico(paquete),
+    activo: paquete.activo,
+    empresas: paquete._count.empresas,
+  };
+}
+
+// Lo que cualquiera puede ver de un paquete en la página pública: nombre, secciones
+// y precios. No incluye cuántas empresas lo tienen.
+function serializarPaquetePublico(paquete: PaqueteConPrecio) {
   return {
     id: paquete.id,
     nombre: paquete.nombre,
     descripcion: paquete.descripcion,
     nivel: paquete.nivel,
-    activo: paquete.activo,
     secciones: enOrden(paquete.secciones.map((s) => s.modulo)),
-    empresas: paquete._count.empresas,
+    precioMensual: precioANumero(paquete.precioMensual),
+    precioAnual: precioANumero(paquete.precioAnual),
+    notaPrecio: paquete.notaPrecio,
   };
+}
+
+/** Paquetes disponibles para empresas nuevas, con sus precios, para la página pública. */
+export async function listarPaquetesPublicos() {
+  const paquetes = await prisma.paquete.findMany({
+    where: { activo: true },
+    include: { secciones: { select: { modulo: true } } },
+    orderBy: [{ nivel: "asc" }, { nombre: "asc" }],
+  });
+  return paquetes.map(serializarPaquetePublico);
 }
 
 export async function listarPaquetes() {
@@ -71,6 +101,9 @@ export async function crearPaquete(input: CrearPaqueteInput) {
       nombre: input.nombre,
       descripcion: input.descripcion || null,
       nivel: input.nivel,
+      precioMensual: input.precioMensual ?? null,
+      precioAnual: input.precioAnual ?? null,
+      notaPrecio: input.notaPrecio ?? null,
       secciones: { create: input.secciones.map((modulo) => ({ modulo })) },
     },
     include: INCLUIR_PAQUETE,
@@ -98,6 +131,10 @@ export async function actualizarPaquete(id: string, input: ActualizarPaqueteInpu
         descripcion: input.descripcion === undefined ? undefined : input.descripcion || null,
         nivel: input.nivel,
         activo: input.activo,
+        // undefined deja el precio como está; null lo regresa a "por definir".
+        precioMensual: input.precioMensual,
+        precioAnual: input.precioAnual,
+        notaPrecio: input.notaPrecio,
       },
       include: INCLUIR_PAQUETE,
     });
@@ -135,6 +172,10 @@ function serializarEmpresa(empresa: {
   razonSocial: string | null;
   estado: EstadoEmpresa;
   createdAt: Date;
+  suscripcionEstado: string | null;
+  suscripcionPeriodo: PeriodoCobro | null;
+  suscripcionVenceEl: Date | null;
+  suscripcionCancelaAlFinal: boolean;
   paquete: { id: string; nombre: string; secciones: { modulo: ModuloSistema }[] };
   ajustes: AjusteSeccion[];
   _count: { usuarios: number };
@@ -150,6 +191,13 @@ function serializarEmpresa(empresa: {
     secciones: resolverSecciones(seccionesPaquete, empresa.ajustes),
     usuarios: empresa._count.usuarios,
     createdAt: empresa.createdAt,
+    // Cobro con Stripe: solo lectura aquí, lo mantiene el webhook.
+    suscripcion: {
+      estado: empresa.suscripcionEstado,
+      periodo: empresa.suscripcionPeriodo,
+      venceEl: empresa.suscripcionVenceEl,
+      cancelaAlFinal: empresa.suscripcionCancelaAlFinal,
+    },
   };
 }
 

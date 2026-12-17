@@ -5,11 +5,31 @@ const seccionesSchema = z
   .array(z.nativeEnum(ModuloSistema))
   .transform((secciones) => [...new Set(secciones)]);
 
+// Precio en pesos sin IVA. null deja el precio "por definir". Se redondea a centavos
+// para que un valor como 29800.004 no termine guardado con más decimales.
+export const precioSchema = z
+  .number()
+  .finite()
+  .nonnegative("El precio no puede ser negativo")
+  .max(9_999_999_999.99, "El precio es demasiado alto")
+  .transform((valor) => Math.round(valor * 100) / 100)
+  .nullable();
+
+const notaPrecioSchema = z
+  .string()
+  .trim()
+  .max(160)
+  .nullable()
+  .transform((nota) => nota || null);
+
 export const crearPaqueteSchema = z.object({
   nombre: z.string().trim().min(2).max(60),
   descripcion: z.string().trim().max(200).optional(),
   nivel: z.number().int().min(1).max(99),
   secciones: seccionesSchema,
+  precioMensual: precioSchema.optional(),
+  precioAnual: precioSchema.optional(),
+  notaPrecio: notaPrecioSchema.optional(),
 });
 
 export const actualizarPaqueteSchema = z.object({
@@ -18,6 +38,9 @@ export const actualizarPaqueteSchema = z.object({
   nivel: z.number().int().min(1).max(99).optional(),
   activo: z.boolean().optional(),
   secciones: seccionesSchema.optional(),
+  precioMensual: precioSchema.optional(),
+  precioAnual: precioSchema.optional(),
+  notaPrecio: notaPrecioSchema.optional(),
 });
 
 export const crearEmpresaSchema = z.object({

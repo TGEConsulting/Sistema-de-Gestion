@@ -372,3 +372,61 @@ redeployarse de forma independiente.
   alta a la persona primero (con su email real) desde el módulo de Personas.
 - No se probó todavía end-to-end con credenciales reales de Google Cloud (Client ID ni bucket de
   GCS) — el código está listo pero pendiente de las credenciales del proyecto real.
+
+## 11. Paquetes con precio
+
+Cada paquete guarda su precio por escrito en pesos mexicanos sin IVA: `precioMensual`,
+`precioAnual` y una `notaPrecio` opcional (migración `20261213120000_precios_paquetes`). Un
+precio vacío se muestra como **"Por definir"**. La migración `20261213150000_precios_iniciales`
+carga los precios aprobados (más IVA) en los tres paquetes de partida, solo donde siguen vacíos:
+Básico $1,990 al mes / $19,900 al año, Profesional $3,490 / $34,900 e Integral $5,490 / $54,900.
+
+- **Quién los edita:** solo el superadmin, en *Plataforma → Paquetes → Editar*. El servidor
+  lo exige con `requireSuperadmin` en `PUT /api/plataforma/paquetes/:id`.
+- **Dónde se ven:** en *Plataforma* (con las empresas de cada paquete) y en la página pública
+  `/inicio`, sección *Paquetes y precios*, que lee `GET /api/paquetes`. Esa ruta no pide
+  sesión, es solo de lectura y devuelve únicamente los paquetes activos, sin datos de empresas.
+- **Antes de desplegar:** aplica la migración (`npm run prisma:deploy`) antes de publicar el
+  backend nuevo, porque el código ya lee las columnas de precio.
+
+También se cerraron tres huecos de permisos: la búsqueda global y el resumen del tablero solo
+consultan las secciones en las que el rol tiene al menos permiso de **Ver**, y subir archivos
+pide permiso de **Editar** en alguna sección habilitada.
+
+## 12. Cobro de suscripciones con Stripe
+
+El ADMIN de cada empresa paga su paquete desde **Suscripción** (menú lateral). El monto sale
+siempre del precio vigente del paquete (`precioMensual` o `precioAnual`): no hay precios
+duplicados en Stripe que mantener al día. Mientras un precio esté vacío ("Por definir"), no
+aparece el botón de pago y el servidor rechaza el cobro.
+
+- **Pago:** `POST /api/suscripcion/pago` crea una sesión de Stripe Checkout en modo
+  suscripción. La primera vez crea en Stripe el cliente de la empresa y el producto del
+  paquete, y guarda sus ids (`empresas.stripeCustomerId`, `paquetes.stripeProductId`).
+- **Administrar pago:** `POST /api/suscripcion/portal` abre el portal de cliente de Stripe
+  (tarjeta, facturas, cancelación).
+- **Webhook:** `POST /api/stripe/webhook` verifica la firma y actualiza el estado de la
+  suscripción en la empresa. Ante cada aviso relee la suscripción en Stripe, así que el
+  orden de llegada no importa. El estado se ve en *Plataforma → Empresas → Pago*.
+- **Solo modo de prueba:** una llave `sk_live_`/`rk_live_` se rechaza y los avisos con
+  `livemode: true` se ignoran mientras `STRIPE_PERMITIR_MODO_REAL` no sea `"true"`.
+- **El acceso no depende del pago todavía:** un pago vencido o cancelado no suspende a la
+  empresa; eso lo sigue decidiendo el superadmin.
+
+Configuración (ver `.env.example`): `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
+`STRIPE_IVA_TAX_RATE_ID` (opcional) y `APP_URL` (a dónde regresa Stripe después del pago).
+En el Dashboard de Stripe, en modo de prueba:
+
+1. Crea el endpoint `https://<backend>/api/stripe/webhook` con los eventos
+   `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+   `checkout.session.async_payment_failed`, `customer.subscription.created`,
+   `customer.subscription.updated`, `customer.subscription.deleted`,
+   `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.paid` e
+   `invoice.payment_failed`, y copia su *Signing secret* a `STRIPE_WEBHOOK_SECRET`.
+2. Activa el portal de cliente (Settings → Billing → Customer portal).
+3. Para probar en local: `stripe listen --forward-to localhost:4000/api/stripe/webhook`.
+
+Antes de cobrar en modo real faltan: decidir cómo se cobra el IVA (tasa fija o Stripe Tax),
+atender disputas, reembolsos y alertas de fraude (`charge.dispute.created`,
+`charge.refunded`, `radar.early_fraud_warning.created`), y revisar el
+[checklist de salida a producción de Stripe](https://docs.stripe.com/get-started/checklist/go-live).

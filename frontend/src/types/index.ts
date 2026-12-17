@@ -59,7 +59,14 @@ export interface Paquete {
   activo: boolean;
   secciones: ModuloSistema[];
   empresas: number;
+  // Pesos mexicanos sin IVA; null es "por definir".
+  precioMensual: number | null;
+  precioAnual: number | null;
+  notaPrecio: string | null;
 }
+
+// Lo que la página pública muestra de cada paquete disponible.
+export type PaquetePublico = Omit<Paquete, "activo" | "empresas">;
 
 export interface EmpresaPlataforma {
   id: string;
@@ -71,6 +78,30 @@ export interface EmpresaPlataforma {
   secciones: ModuloSistema[];
   usuarios: number;
   createdAt: string;
+  suscripcion: {
+    estado: string | null;
+    periodo: PeriodoCobro | null;
+    venceEl: string | null;
+    cancelaAlFinal: boolean;
+  };
+}
+
+export type PeriodoCobro = "MENSUAL" | "ANUAL";
+
+export interface SuscripcionEmpresa {
+  cobroDisponible: boolean;
+  paquete: {
+    id: string;
+    nombre: string;
+    precioMensual: number | null;
+    precioAnual: number | null;
+    notaPrecio: string | null;
+  };
+  estado: string | null;
+  periodo: PeriodoCobro | null;
+  venceEl: string | null;
+  cancelaAlFinal: boolean;
+  puedeAdministrar: boolean;
 }
 
 export interface ResultadoBusqueda {

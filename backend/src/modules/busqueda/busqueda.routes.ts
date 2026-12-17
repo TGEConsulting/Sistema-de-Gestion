@@ -5,6 +5,8 @@ import { prisma } from "../../lib/prisma";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { validate } from "../../middleware/validate.middleware";
 import { authMiddleware } from "../../middleware/auth.middleware";
+import { seccionesConNivel } from "../../lib/permisos";
+import { AppError } from "../../utils/AppError";
 
 export const busquedaRouter = Router();
 
@@ -26,8 +28,11 @@ busquedaRouter.get(
   asyncHandler(async (req, res) => {
     const { q } = req.query as { q: string };
     const contains = { contains: q, mode: "insensitive" as const };
-    // Solo se busca en las secciones que la empresa del usuario tiene habilitadas.
-    const tiene = (modulo: ModuloSistema) => req.auth?.secciones.includes(modulo) ?? false;
+    if (!req.auth) throw AppError.unauthorized();
+    // Solo se busca en las secciones que la empresa tiene habilitadas y en las que el
+    // rol del usuario tiene al menos permiso de ver.
+    const visibles = await seccionesConNivel(req.auth.rol, req.auth.secciones, "VER");
+    const tiene = (modulo: ModuloSistema) => visibles.has(modulo);
 
     const [documentos, riesgos, noConformidades, auditorias, proveedores] = await Promise.all([
       tiene("DOCUMENTOS")

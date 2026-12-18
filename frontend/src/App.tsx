@@ -3,6 +3,8 @@ import { ProtectedRoute } from "@/routes/ProtectedRoute";
 import { DashboardLayout } from "@/layout/DashboardLayout";
 import { Login } from "@/pages/Login";
 import { Landing } from "@/pages/Landing";
+import { RegistroPage } from "@/pages/registro/RegistroPage";
+import { VerificarCorreoPage } from "@/pages/registro/VerificarCorreoPage";
 import { Dashboard } from "@/pages/Dashboard";
 import { DocumentosPage } from "@/pages/documentos/DocumentosPage";
 import { ObjetivosPage } from "@/pages/objetivos/ObjetivosPage";
@@ -42,6 +44,10 @@ export default function App() {
           <Route path="/suscripcion" element={<SuscripcionPage />} />
         </Route>
       </Route>
+
+      {/* Alta por cuenta propia (prueba gratis), públicas. */}
+      <Route path="/registro" element={<RegistroPage />} />
+      <Route path="/registro/verificar" element={<VerificarCorreoPage />} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -34,6 +34,7 @@ import { cambiosRouter } from "./modules/cambios/cambios.routes";
 import { plataformaRouter } from "./modules/plataforma/plataforma.routes";
 import { paquetesPublicosRouter } from "./modules/plataforma/paquetes-publicos.routes";
 import { stripeWebhookRouter, suscripcionRouter } from "./modules/suscripcion/suscripcion.routes";
+import { registroRouter } from "./modules/registro/registro.routes";
 
 export function createApp() {
   const app = express();
@@ -79,6 +80,7 @@ export function createApp() {
   app.use("/api/plataforma", plataformaRouter);
   app.use("/api/paquetes", paquetesPublicosRouter);
   app.use("/api/suscripcion", suscripcionRouter);
+  app.use("/api/registro", registroRouter);
 
   app.use(notFoundMiddleware);
   app.use(errorMiddleware);

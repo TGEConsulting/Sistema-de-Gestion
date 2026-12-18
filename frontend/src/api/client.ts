@@ -15,6 +15,13 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    // La prueba gratis terminó mientras la persona usaba la app: se recarga en
+    // Suscripción, donde la app explica qué sigue.
+    if (error.response?.status === 403 && error.response.data?.details?.codigo === "PRUEBA_VENCIDA") {
+      if (window.location.pathname !== "/suscripcion") {
+        window.location.href = "/suscripcion";
+      }
+    }
     if (error.response?.status === 401) {
       localStorage.removeItem("sgc_token");
       localStorage.removeItem("sgc_usuario");

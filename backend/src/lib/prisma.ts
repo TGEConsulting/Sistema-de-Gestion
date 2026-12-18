@@ -20,7 +20,7 @@ const MODELOS = new Map<string, Modelo>(Prisma.dmmf.datamodel.models.map((m) => 
 
 // Tablas de la plataforma que tienen empresaId pero las administra el superadmin
 // para cualquier empresa: no se filtran por la empresa del usuario.
-const MODELOS_PLATAFORMA = new Set(["EmpresaSeccion"]);
+const MODELOS_PLATAFORMA = new Set(["EmpresaSeccion", "AltaPrueba"]);
 
 // Tablas que pertenecen a una empresa: las que tienen columna empresaId.
 const MODELOS_EMPRESA = new Set(

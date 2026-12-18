@@ -63,6 +63,8 @@ export interface Paquete {
   precioMensual: number | null;
   precioAnual: number | null;
   notaPrecio: string | null;
+  // Usuarios activos por empresa; null es "sin límite".
+  limiteUsuarios: number | null;
 }
 
 // Lo que la página pública muestra de cada paquete disponible.

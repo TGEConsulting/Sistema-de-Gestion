@@ -420,6 +420,11 @@ function ListaPaquetes({
                 {paquete.notaPrecio && (
                   <p className="text-xs text-slate-500 dark:text-slate-400">{paquete.notaPrecio}</p>
                 )}
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {paquete.limiteUsuarios === null
+                    ? "Usuarios ilimitados"
+                    : `Hasta ${paquete.limiteUsuarios} usuarios activos por empresa`}
+                </p>
               </div>
               <div className="flex shrink-0 items-center gap-3">
                 <span className="text-sm text-slate-500 dark:text-slate-400">
@@ -454,6 +459,9 @@ function FormularioPaquete({
   const [precioMensual, setPrecioMensual] = useState(precioATexto(paquete?.precioMensual));
   const [precioAnual, setPrecioAnual] = useState(precioATexto(paquete?.precioAnual));
   const [notaPrecio, setNotaPrecio] = useState(paquete?.notaPrecio ?? "");
+  const [limiteUsuarios, setLimiteUsuarios] = useState(
+    paquete?.limiteUsuarios === null || paquete?.limiteUsuarios === undefined ? "" : String(paquete.limiteUsuarios)
+  );
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -469,6 +477,12 @@ function FormularioPaquete({
       setError("Escribe los precios como número, por ejemplo 29800, o déjalos vacíos.");
       return;
     }
+    const limiteTexto = limiteUsuarios.trim();
+    const limite = limiteTexto === "" ? null : Number(limiteTexto);
+    if (limite !== null && (!Number.isInteger(limite) || limite < 1)) {
+      setError("Escribe el límite de usuarios como número entero, por ejemplo 10, o déjalo vacío para sin límite.");
+      return;
+    }
     setGuardando(true);
     setError(null);
     const datos = {
@@ -479,6 +493,7 @@ function FormularioPaquete({
       precioMensual: mensual,
       precioAnual: anual,
       notaPrecio: notaPrecio.trim() || null,
+      limiteUsuarios: limite,
     };
     try {
       if (paquete) {
@@ -565,6 +580,16 @@ function FormularioPaquete({
               placeholder="Por ejemplo: incluye hasta 25 usuarios"
               value={notaPrecio}
               onChange={(e) => setNotaPrecio(e.target.value)}
+              className={CAMPO}
+            />
+          </label>
+          <label className="mt-3 block text-sm">
+            <span className="mb-1 block text-slate-700">Límite de usuarios activos por empresa</span>
+            <input
+              inputMode="numeric"
+              placeholder="Sin límite"
+              value={limiteUsuarios}
+              onChange={(e) => setLimiteUsuarios(e.target.value)}
               className={CAMPO}
             />
           </label>

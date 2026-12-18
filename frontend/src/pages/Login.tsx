@@ -103,6 +103,13 @@ export function Login() {
             </button>
           </form>
 
+          <p className="mt-4 text-center text-sm text-slate-500">
+            ¿Aún no tienes cuenta?{" "}
+            <Link to="/registro" className="font-medium text-brand-600 hover:underline">
+              Prueba gratis
+            </Link>
+          </p>
+
           {googleHabilitado && (
             <>
               <div className="my-4 flex items-center gap-3">
@@ -119,13 +126,6 @@ export function Login() {
               </div>
             </>
           )}
-
-          <p className="mt-6 text-center text-sm text-slate-500">
-            ¿Aún no tienes cuenta?{" "}
-            <Link to="/registro" className="font-medium text-brand-600 hover:underline">
-              Prueba gratis
-            </Link>
-          </p>
 
           <p className="mt-6 text-center text-xs text-slate-400">
             Usuario de prueba: admin@gestion-sgc.local / Admin123!

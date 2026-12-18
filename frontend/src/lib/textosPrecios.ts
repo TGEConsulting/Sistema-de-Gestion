@@ -16,7 +16,7 @@ export const SUBTITULO =
 
 export const NOTA_PRECIOS = "Precios en pesos mexicanos, más IVA.";
 
-export const BOTON_PRINCIPAL = "Probar 30 días gratis";
+export const BOTON_PRINCIPAL = "Probar 14 días gratis";
 export const BOTON_PRINCIPAL_DETALLE = "Sin tarjeta. Cancela cuando quieras.";
 export const BOTON_SECUNDARIO = "Hablar con un asesor";
 
@@ -57,7 +57,8 @@ export const PREGUNTAS_FRECUENTES: { pregunta: string; respuesta: string }[] = [
 
 // A dónde llevan los dos botones. La app todavía no tiene alta de empresas por su
 // cuenta ni periodo de prueba en el cobro, así que por ahora ambos abren un correo
-// a ventas. PENDIENTE: confirmar el correo y el destino de "Probar 30 días gratis".
+// a ventas. PENDIENTE: confirmar el correo y el destino de "Probar 14 días gratis".
+// La prueba dura 14 días (decisión del 18 dic; el documento decía 30).
 export const CORREO_VENTAS = "tge.consulting@outlook.com";
 
 export function enlaceCorreo(asunto: string): string {
@@ -65,23 +66,22 @@ export function enlaceCorreo(asunto: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// PENDIENTE: módulos y usuarios por paquete.
+// Módulos por paquete: los del plan de ventas (Edgar los eligió el 18 dic).
 //
-// Edgar aún no confirma qué módulos lleva cada paquete. Mientras
-// MODULOS_POR_PAQUETE_CONFIRMADOS sea false, la página muestra en "Incluye" las
-// secciones que cada paquete tiene hoy en la base (las que de verdad se habilitan).
-// Al confirmarlo, pon true y la página mostrará estos textos en su lugar.
-//
-// Propuesta del plan de ventas (13 dic). Difiere de lo que hoy hay en la base:
-// - Básico: la base también incluye Personas y roles, y Tareas y alertas.
-// - Profesional: la base también incluye Objetivos y planes, y Riesgos.
-// - Integral: la base no maneja varias normas por separado.
-// - Los límites de usuarios no existen en la app; hoy no se aplican.
+// Con MODULOS_POR_PAQUETE_CONFIRMADOS en true, "Incluye" muestra estos textos.
+// En false mostraría las secciones de la base. Las secciones que de verdad se
+// habilitan las pone la migración 20261218120000_modulos_y_limites_plan, y el
+// límite de usuarios sale de la base (limiteUsuarios), no de aquí.
 // ---------------------------------------------------------------------------
-export const MODULOS_POR_PAQUETE_CONFIRMADOS = false;
+export const MODULOS_POR_PAQUETE_CONFIRMADOS = true;
 
 export const INCLUYE_PROPUESTO: Record<string, string> = {
-  Básico: "Control documental y no conformidades. Hasta 10 usuarios.",
-  Profesional: "Básico más auditorías internas, acciones correctivas e indicadores. Hasta 25 usuarios.",
-  Integral: "Todo, para varias normas (ISO 9001, 22000, 14001 y 45001). Usuarios ilimitados.",
+  Básico: "Control documental y no conformidades.",
+  Profesional: "Básico más auditorías internas, acciones correctivas e indicadores.",
+  Integral: "Todo, para varias normas (ISO 9001, 22000, 14001 y 45001).",
 };
+
+export function textoUsuarios(limite: number | null | undefined): string {
+  if (limite === undefined) return "";
+  return limite === null ? "Usuarios ilimitados." : `Hasta ${limite} usuarios.`;
+}

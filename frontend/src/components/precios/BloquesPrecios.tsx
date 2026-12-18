@@ -14,6 +14,7 @@ import {
   NOTA_PRECIOS,
   PREGUNTAS_FRECUENTES,
   enlaceCorreo,
+  textoUsuarios,
 } from "@/lib/textosPrecios";
 import type { PaquetePublico } from "@/types";
 
@@ -45,10 +46,16 @@ export function usePaquetesPublicos(): EstadoPaquetes {
 const TEXTO_SUAVE = "text-brand-800 dark:text-slate-300";
 
 function textoIncluye(paquete: PaquetePublico): string {
-  if (MODULOS_POR_PAQUETE_CONFIRMADOS && INCLUYE_PROPUESTO[paquete.nombre]) {
-    return INCLUYE_PROPUESTO[paquete.nombre];
-  }
-  return paquete.secciones.map(etiquetaSeccion).join(", ");
+  const modulos =
+    MODULOS_POR_PAQUETE_CONFIRMADOS && INCLUYE_PROPUESTO[paquete.nombre]
+      ? INCLUYE_PROPUESTO[paquete.nombre]
+      : `${paquete.secciones.map(etiquetaSeccion).join(", ")}.`;
+  return `${modulos} ${textoUsuarios(paquete.limiteUsuarios)}`.trim();
+}
+
+// Con el texto del plan, la descripción de la base repetiría lo mismo.
+function mostrarDescripcion(paquete: PaquetePublico): boolean {
+  return Boolean(paquete.descripcion) && !(MODULOS_POR_PAQUETE_CONFIRMADOS && INCLUYE_PROPUESTO[paquete.nombre]);
 }
 
 export function BandaOferta() {
@@ -67,7 +74,7 @@ export function TarjetasPaquetes({ paquetes }: { paquetes: PaquetePublico[] }) {
         return (
           <li key={paquete.id} className="flex flex-col">
             <h3 className="text-xl font-bold [font-stretch:108%]">{paquete.nombre}</h3>
-            {paquete.descripcion && (
+            {mostrarDescripcion(paquete) && (
               <p className={`mt-2 text-base leading-relaxed ${TEXTO_SUAVE}`}>{paquete.descripcion}</p>
             )}
             <div className="mt-4 space-y-1 text-base">
@@ -135,7 +142,7 @@ export function BotonesPrecios() {
       <div className="flex flex-wrap items-start gap-3">
         <div className="flex flex-col gap-1.5">
           <a
-            href={enlaceCorreo(`Quiero probar ${NOMBRE_PRODUCTO} 30 días`)}
+            href={enlaceCorreo(`Quiero probar ${NOMBRE_PRODUCTO} 14 días`)}
             className="rounded-full bg-brand-800 px-7 py-3 text-center text-base font-bold text-white hover:bg-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800 dark:bg-brand-400 dark:text-slate-950 dark:hover:bg-brand-300"
           >
             {BOTON_PRINCIPAL}

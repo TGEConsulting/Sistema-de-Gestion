@@ -65,6 +65,7 @@ describe("precios de paquete", () => {
       precioMensual: 2500.5,
       precioAnual: null,
       notaPrecio: null,
+      limiteUsuarios: null,
     });
     expect(paquetes[0]).not.toHaveProperty("empresas");
   });

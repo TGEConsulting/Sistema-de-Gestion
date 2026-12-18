@@ -337,6 +337,7 @@ model Usuario {
   tareasAsignadas         Tarea[]                 @relation("TareaAsignada")
   cambiosSolicitados      GestionCambio[]         @relation("CambioSolicitante")
   cambiosComunicados      GestionCambio[]         @relation("CambioComunicadoPor")
+  altaPrueba              AltaPrueba?
 
   @@index([empresaId])
   @@map("usuarios")
@@ -376,6 +377,7 @@ model Paquete {
 
   secciones PaqueteSeccion[]
   empresas  Empresa[]
+  ajustesPlataforma AjustesPlataforma[]
 
   @@map("paquetes")
 }
@@ -409,6 +411,12 @@ model Empresa {
   suscripcionVenceEl        DateTime?
   suscripcionCancelaAlFinal Boolean   @default(false)
 
+  // Prueba gratis. Con fecha, la empresa entra sin pagar hasta ese momento; después
+  // solo ve Suscripción hasta que tenga una suscripción vigente. Vacío = empresa
+  // creada por el superadmin, sin prueba.
+  pruebaTerminaEl DateTime?
+
+  altasPrueba           AltaPrueba[]
   ajustes               EmpresaSeccion[]
   usuarios              Usuario[]
   Area                  Area[]
@@ -444,6 +452,60 @@ model Empresa {
   Tarea                 Tarea[]
 
   @@map("empresas")
+}
+
+// ----------------------------------------------------------------------------
+// PRUEBA GRATIS: ALTA POR CUENTA PROPIA
+// ----------------------------------------------------------------------------
+// Cualquier persona puede darse de alta desde /registro con su correo y teléfono.
+// El correo se verifica con un enlace; al verificarlo se crea su empresa, su usuario
+// ADMIN y empieza la prueba. Cada alta queda aquí para que el superadmin las consulte.
+
+enum EstadoAltaPrueba {
+  // Llenó el formulario, falta abrir el enlace del correo.
+  PENDIENTE_VERIFICACION
+  // Correo verificado: empresa y usuario creados, prueba iniciada.
+  VERIFICADA
+}
+
+model AltaPrueba {
+  id            String           @id @default(cuid())
+  nombre        String
+  email         String           @unique
+  telefono      String
+  // Nombre de la empresa tal como lo escribió la persona.
+  empresaNombre String
+  estado        EstadoAltaPrueba @default(PENDIENTE_VERIFICACION)
+  // Solo se guarda el hash (sha256) del token del enlace, nunca el token.
+  tokenHash     String?          @unique
+  tokenVenceEl  DateTime?
+  verificadoEl  DateTime?
+  // Fechas de la prueba. Se llenan al verificar el correo.
+  pruebaIniciaEl DateTime?
+  pruebaTerminaEl DateTime?
+  diasPrueba    Int?
+  empresaId     String?
+  empresa       Empresa?         @relation(fields: [empresaId], references: [id])
+  usuarioId     String?          @unique
+  usuario       Usuario?         @relation(fields: [usuarioId], references: [id])
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([empresaId])
+  @@map("altas_prueba")
+}
+
+// Ajustes generales de la plataforma: una sola fila (id = 1).
+model AjustesPlataforma {
+  id              Int      @id @default(1)
+  // Días de prueba gratis para cada alta nueva. Lo edita el superadmin.
+  diasPrueba      Int      @default(14)
+  // Paquete con el que empieza una empresa en prueba. Vacío = el de nivel más alto activo.
+  paquetePruebaId String?
+  paquetePrueba   Paquete? @relation(fields: [paquetePruebaId], references: [id], onDelete: SetNull)
+  updatedAt       DateTime @updatedAt
+
+  @@map("ajustes_plataforma")
 }
 
 // Diferencia de una empresa contra su paquete: una sección extra (habilitada = true)

@@ -1,4 +1,5 @@
 import type { EstadoEmpresa, ModuloSistema } from "@prisma/client";
+import { pruebaVencida } from "./prueba";
 
 // Las "secciones" que un paquete habilita son los módulos del sistema. Este es el
 // orden canónico: se usa para listar, validar y devolver siempre en el mismo orden.
@@ -53,6 +54,8 @@ export const ACCESO_SELECT = {
       id: true,
       nombre: true,
       estado: true,
+      pruebaTerminaEl: true,
+      suscripcionEstado: true,
       paquete: { select: { secciones: { select: { modulo: true } } } },
       ajustes: { select: { modulo: true, habilitada: true } },
     },
@@ -66,6 +69,9 @@ export interface AccesoUsuario {
     id: string;
     nombre: string;
     estado: EstadoEmpresa;
+    // Prueba gratis: opcionales para que los datos armados a mano (pruebas) no cambien.
+    pruebaTerminaEl?: Date | null;
+    suscripcionEstado?: string | null;
     paquete: { secciones: { modulo: ModuloSistema }[] };
     ajustes: AjusteSeccion[];
   } | null;
@@ -73,11 +79,12 @@ export interface AccesoUsuario {
 
 /**
  * Secciones a las que entra un usuario. El superadmin entra a todas; un usuario sin
- * empresa, o de una empresa suspendida, a ninguna.
+ * empresa, de una empresa suspendida o cuya prueba gratis terminó sin pagar, a ninguna.
  */
 export function seccionesDeAcceso(usuario: AccesoUsuario): ModuloSistema[] {
   if (usuario.esSuperadmin) return [...MODULOS_SISTEMA];
   if (!usuario.empresa || usuario.empresa.estado !== "ACTIVA") return [];
+  if (pruebaVencida(usuario.empresa)) return [];
   return resolverSecciones(
     usuario.empresa.paquete.secciones.map((s) => s.modulo),
     usuario.empresa.ajustes
@@ -86,4 +93,9 @@ export function seccionesDeAcceso(usuario: AccesoUsuario): ModuloSistema[] {
 
 export function empresaSuspendida(usuario: AccesoUsuario): boolean {
   return !usuario.esSuperadmin && usuario.empresa?.estado === "SUSPENDIDA";
+}
+
+/** La empresa del usuario terminó su prueba gratis sin pagar. Nunca aplica al superadmin. */
+export function pruebaDeEmpresaVencida(usuario: AccesoUsuario): boolean {
+  return !usuario.esSuperadmin && Boolean(usuario.empresa && pruebaVencida(usuario.empresa));
 }

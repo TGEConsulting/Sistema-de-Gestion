@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { GoogleLogin, type CredentialResponse } from "@react-oauth/google";
 import { useAuth } from "@/context/AuthContext";
 import { LogoSGC } from "@/components/common/LogoSGC";
@@ -119,6 +119,13 @@ export function Login() {
               </div>
             </>
           )}
+
+          <p className="mt-6 text-center text-sm text-slate-500">
+            ¿Aún no tienes cuenta?{" "}
+            <Link to="/registro" className="font-medium text-brand-600 hover:underline">
+              Prueba gratis
+            </Link>
+          </p>
 
           <p className="mt-6 text-center text-xs text-slate-400">
             Usuario de prueba: admin@gestion-sgc.local / Admin123!

@@ -17,12 +17,16 @@ import { PermisosPage } from "@/pages/permisos/PermisosPage";
 import { CambiosPage } from "@/pages/cambios/CambiosPage";
 import { PlataformaPage } from "@/pages/plataforma/PlataformaPage";
 import { SuscripcionPage } from "@/pages/suscripcion/SuscripcionPage";
+import { RegistroPage } from "@/pages/registro/RegistroPage";
+import { VerificarCorreoPage } from "@/pages/registro/VerificarCorreoPage";
 
 export default function App() {
   return (
     <Routes>
       <Route path="/inicio" element={<Landing />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/registro" element={<RegistroPage />} />
+      <Route path="/registro/verificar" element={<VerificarCorreoPage />} />
 
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>

@@ -35,8 +35,12 @@ function Contenido({ onNavegar }: { onNavegar?: () => void }) {
   // Sin la lista (sesión anterior a la versión multiempresa) se muestran todas mientras
   // se refresca; el servidor bloquea de todas formas las secciones no habilitadas.
   const secciones = usuario?.secciones;
-  const modulos = MODULOS.filter((m) => !m.seccion || !secciones || secciones.includes(m.seccion));
-  if (usuario?.rol === "ADMIN") modulos.push(MODULO_PERMISOS);
+  const pruebaVencida = Boolean(usuario?.prueba?.vencida && !usuario.esSuperadmin);
+  // Con la prueba vencida solo queda Suscripción (para el ADMIN).
+  const modulos: ItemMenu[] = pruebaVencida
+    ? []
+    : MODULOS.filter((m) => !m.seccion || !secciones || secciones.includes(m.seccion));
+  if (usuario?.rol === "ADMIN" && !pruebaVencida) modulos.push(MODULO_PERMISOS);
   if (usuario?.rol === "ADMIN" && usuario.empresa) modulos.push(MODULO_SUSCRIPCION);
   if (usuario?.esSuperadmin) modulos.push(MODULO_PLATAFORMA);
 
@@ -73,7 +77,44 @@ function Contenido({ onNavegar }: { onNavegar?: () => void }) {
           </NavLink>
         ))}
       </nav>
+      {usuario?.prueba && !usuario.esSuperadmin && (
+        <AvisoPrueba
+          diasRestantes={usuario.prueba.diasRestantes}
+          vencida={usuario.prueba.vencida}
+          puedeContratar={usuario.rol === "ADMIN"}
+          onNavegar={onNavegar}
+        />
+      )}
     </>
+  );
+}
+
+// Recordatorio de la prueba gratis al pie del menú.
+function AvisoPrueba({
+  diasRestantes,
+  vencida,
+  puedeContratar,
+  onNavegar,
+}: {
+  diasRestantes: number;
+  vencida: boolean;
+  puedeContratar: boolean;
+  onNavegar?: () => void;
+}) {
+  const texto = vencida
+    ? "Tu prueba gratis terminó."
+    : diasRestantes === 1
+      ? "Te queda 1 día de prueba gratis."
+      : `Te quedan ${diasRestantes} días de prueba gratis.`;
+  return (
+    <div className="m-3 rounded-md border border-brand-100 bg-brand-50 p-3 text-xs text-brand-800 dark:border-brand-700/40 dark:bg-brand-700/20 dark:text-brand-100">
+      <p className="font-medium">{texto}</p>
+      {puedeContratar && (
+        <NavLink to="/suscripcion" onClick={onNavegar} className="mt-1 inline-block font-semibold underline">
+          Elegir paquete
+        </NavLink>
+      )}
+    </div>
   );
 }
 

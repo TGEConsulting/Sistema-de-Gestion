@@ -66,18 +66,20 @@ export function enlaceCorreo(asunto: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// Módulos por paquete: los del plan de ventas (Edgar los eligió el 18 dic).
+// Módulos por paquete: los del plan de ventas (Edgar los eligió el 18 dic), con
+// Tareas y alertas solo en Básico (decisión del 20 dic). Como Profesional ya no
+// lleva todo lo de Básico, su texto nombra los módulos en vez de "Básico más".
 //
 // Con MODULOS_POR_PAQUETE_CONFIRMADOS en true, "Incluye" muestra estos textos.
 // En false mostraría las secciones de la base. Las secciones que de verdad se
-// habilitan las pone la migración 20261218120000_modulos_y_limites_plan, y el
+// habilitan las pone la migración 20261218130000_modulos_y_limites_plan, y el
 // límite de usuarios sale de la base (limiteUsuarios), no de aquí.
 // ---------------------------------------------------------------------------
 export const MODULOS_POR_PAQUETE_CONFIRMADOS = true;
 
 export const INCLUYE_PROPUESTO: Record<string, string> = {
-  Básico: "Control documental y no conformidades.",
-  Profesional: "Básico más auditorías internas, acciones correctivas e indicadores.",
+  Básico: "Control documental, no conformidades, y tareas y alertas.",
+  Profesional: "Control documental, no conformidades, auditorías internas, acciones correctivas e indicadores.",
   Integral: "Todo, para varias normas (ISO 9001, 22000, 14001 y 45001).",
 };
 

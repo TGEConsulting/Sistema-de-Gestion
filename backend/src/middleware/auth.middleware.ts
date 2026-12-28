@@ -5,8 +5,13 @@ import { AppError } from "../utils/AppError";
 import { prismaGlobal } from "../lib/prisma";
 import { SIN_EMPRESA, conEmpresa } from "../lib/empresa-contexto";
 import { asyncHandler } from "../utils/asyncHandler";
-import { ACCESO_SELECT, empresaSuspendida, seccionesDeAcceso } from "../lib/secciones";
+import { ACCESO_SELECT, empresaSuspendida, pruebaDeEmpresaVencida, seccionesDeAcceso } from "../lib/secciones";
 import type { ModuloSistema, NombreRol } from "@prisma/client";
+
+// Con la prueba gratis vencida y sin pagar, la empresa solo entra a su sesión y a
+// Suscripción (para contratar). Todo lo demás responde 403 con este código.
+const RUTAS_CON_PRUEBA_VENCIDA = ["/api/auth", "/api/suscripcion"];
+export const CODIGO_PRUEBA_VENCIDA = "PRUEBA_VENCIDA";
 
 // Contenido del token.
 export interface AuthPayload {
@@ -61,6 +66,11 @@ export const authMiddleware = asyncHandler(async (req: Request, _res: Response, 
   }
   if (empresaSuspendida(usuario)) {
     throw AppError.unauthorized("La cuenta de tu empresa está suspendida");
+  }
+  if (pruebaDeEmpresaVencida(usuario) && !RUTAS_CON_PRUEBA_VENCIDA.some((ruta) => req.baseUrl.startsWith(ruta))) {
+    throw new AppError(403, "La prueba gratis de tu empresa terminó. Contrata un paquete para seguir usando la app.", {
+      codigo: CODIGO_PRUEBA_VENCIDA,
+    });
   }
 
   req.auth = {

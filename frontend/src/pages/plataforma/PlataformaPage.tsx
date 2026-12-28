@@ -4,10 +4,11 @@ import { apiClient } from "@/api/client";
 import { useAuth } from "@/context/AuthContext";
 import { Modal } from "@/components/common/Modal";
 import { SECCIONES, etiquetaSeccion, mensajeApi } from "@/lib/secciones";
+import { PruebasPlataforma } from "./PruebasPlataforma";
 import { etiquetaEstadoSuscripcion, formatoPrecio, leerPrecio, precioATexto } from "@/lib/precios";
 import type { EmpresaPlataforma, EstadoEmpresa, ModuloSistema, Paquete } from "@/types";
 
-type Pestana = "empresas" | "paquetes";
+type Pestana = "empresas" | "paquetes" | "pruebas";
 
 const CAMPO =
   "w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500";
@@ -64,6 +65,7 @@ export function PlataformaPage() {
           [
             ["empresas", `Empresas (${empresas.length})`],
             ["paquetes", `Paquetes (${paquetes.length})`],
+            ["pruebas", "Pruebas gratis"],
           ] as const
         ).map(([valor, etiqueta]) => (
           <button
@@ -93,6 +95,8 @@ export function PlataformaPage() {
           onEditar={setEditandoEmpresa}
           hayPaquetes={paquetes.some((p) => p.activo)}
         />
+      ) : pestana === "pruebas" ? (
+        <PruebasPlataforma paquetes={paquetes} />
       ) : (
         <ListaPaquetes
           paquetes={paquetes}

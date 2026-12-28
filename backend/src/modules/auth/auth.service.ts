@@ -13,6 +13,7 @@ import {
   seccionesDeAcceso,
   type AccesoUsuario,
 } from "../../lib/secciones";
+import { resumenPrueba } from "../../lib/prueba";
 
 const INCLUIR_SESION = { rol: true, empresa: ACCESO_SELECT.empresa } as const;
 const MENSAJE_SUSPENDIDA = "La cuenta de tu empresa está suspendida. Contacta a TGE Consulting.";
@@ -33,6 +34,8 @@ function datosDeAcceso(usuario: AccesoUsuario) {
     esSuperadmin: usuario.esSuperadmin,
     empresa: usuario.empresa ? { id: usuario.empresa.id, nombre: usuario.empresa.nombre } : null,
     secciones: seccionesDeAcceso(usuario),
+    // Prueba gratis de la empresa: fecha de fin, días que quedan y si ya venció.
+    prueba: usuario.esSuperadmin ? null : resumenPrueba(usuario.empresa),
   };
 }
 
@@ -151,6 +154,22 @@ export async function obtenerPerfil(usuarioId: string) {
     persona: usuario.persona,
     ...datosDeAcceso(usuario),
   };
+}
+
+/**
+ * Sesión para un usuario que acaba de demostrar su identidad por otra vía (el enlace
+ * de verificación del alta de prueba). Mismas comprobaciones que el login.
+ */
+export async function sesionDeUsuario(usuarioId: string) {
+  const usuario = await prisma.usuario.findUnique({ where: { id: usuarioId }, include: INCLUIR_SESION });
+  if (!usuario || usuario.deletedAt || !usuario.activo) {
+    throw AppError.unauthorized("Credenciales inválidas");
+  }
+  if (empresaSuspendida(usuario)) {
+    throw AppError.forbidden(MENSAJE_SUSPENDIDA);
+  }
+  await prisma.usuario.update({ where: { id: usuario.id }, data: { ultimoLogin: new Date() } });
+  return emitirSesion(usuario);
 }
 
 /** Invalida todos los tokens emitidos previamente para este usuario. */

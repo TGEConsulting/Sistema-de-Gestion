@@ -7,6 +7,8 @@ interface AuthContextValue {
   cargando: boolean;
   login: (email: string, password: string) => Promise<void>;
   loginConGoogle: (credential: string) => Promise<void>;
+  // Para una sesión que el servidor entrega por otra vía (verificación del alta de prueba).
+  iniciarSesion: (data: { token: string; usuario: UsuarioSesion }) => void;
   logout: () => void;
 }
 
@@ -37,6 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           esSuperadmin: data.esSuperadmin,
           empresa: data.empresa,
           secciones: data.secciones,
+          prueba: data.prueba ?? null,
         };
         localStorage.setItem("sgc_usuario", JSON.stringify(fresco));
         setUsuario(fresco);
@@ -71,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const value = useMemo(
-    () => ({ usuario, cargando, login, loginConGoogle, logout }),
+    () => ({ usuario, cargando, login, loginConGoogle, iniciarSesion: guardarSesion, logout }),
     [usuario, cargando]
   );
 

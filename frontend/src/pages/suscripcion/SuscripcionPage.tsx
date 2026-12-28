@@ -64,6 +64,19 @@ export function SuscripcionPage() {
         </p>
       </div>
 
+      {usuario.prueba && !vigente && (
+        <p
+          className={`rounded-md p-3 text-sm ${
+            usuario.prueba.vencida
+              ? "bg-amber-50 text-amber-900 dark:bg-amber-900/30 dark:text-amber-100"
+              : "bg-brand-50 text-brand-800 dark:bg-brand-700/20 dark:text-brand-100"
+          }`}
+        >
+          {usuario.prueba.vencida
+            ? "Tu prueba gratis terminó. Elige mensual o anual para seguir usando la app; tus datos se conservan."
+            : `Estás en tu prueba gratis hasta el ${FECHA.format(new Date(usuario.prueba.terminaEl))}.`}
+        </p>
+      )}
       {resultado === "listo" && (
         <p className="rounded-md bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">
           Recibimos tu pago. El estado se actualiza en cuanto Stripe lo confirma.

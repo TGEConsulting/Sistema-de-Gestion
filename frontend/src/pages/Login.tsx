@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { GoogleLogin, type CredentialResponse } from "@react-oauth/google";
 import { useAuth } from "@/context/AuthContext";
 import { LogoSGC } from "@/components/common/LogoSGC";
@@ -102,6 +102,13 @@ export function Login() {
               {enviando ? "Ingresando..." : "Ingresar"}
             </button>
           </form>
+
+          <p className="mt-4 text-center text-sm text-slate-500">
+            ¿Aún no tienes cuenta?{" "}
+            <Link to="/registro" className="font-medium text-brand-600 hover:underline">
+              Prueba gratis
+            </Link>
+          </p>
 
           {googleHabilitado && (
             <>

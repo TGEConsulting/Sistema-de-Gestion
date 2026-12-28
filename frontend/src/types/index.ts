@@ -47,6 +47,38 @@ export interface UsuarioSesion {
   esSuperadmin?: boolean;
   empresa?: { id: string; nombre: string } | null;
   secciones?: ModuloSistema[];
+  // Prueba gratis de la empresa; null si no está en prueba (o ya pagó).
+  prueba?: PruebaSesion | null;
+}
+
+export interface PruebaSesion {
+  terminaEl: string;
+  vencida: boolean;
+  diasRestantes: number;
+}
+
+export type EstadoAltaPrueba = "SIN_VERIFICAR" | "ENLACE_VENCIDO" | "EN_PRUEBA" | "PRUEBA_VENCIDA" | "SUSCRITA";
+
+// Cada persona que se dio de alta sola para la prueba gratis (vista del superadmin).
+export interface AltaPrueba {
+  id: string;
+  nombre: string;
+  email: string;
+  telefono: string;
+  empresaNombre: string;
+  empresa: { id: string; nombre: string; paquete: string } | null;
+  estado: EstadoAltaPrueba;
+  altaEl: string;
+  verificadoEl: string | null;
+  pruebaIniciaEl: string | null;
+  pruebaTerminaEl: string | null;
+  diasPrueba: number | null;
+}
+
+export interface AjustesPrueba {
+  diasPrueba: number;
+  paquetePruebaId: string | null;
+  paqueteEfectivo: { id: string; nombre: string } | null;
 }
 
 export type EstadoEmpresa = "ACTIVA" | "SUSPENDIDA";

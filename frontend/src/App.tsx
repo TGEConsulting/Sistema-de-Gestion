@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { ProtectedRoute } from "@/routes/ProtectedRoute";
 import { DashboardLayout } from "@/layout/DashboardLayout";
+import { SuperadminLayout } from "@/layout/SuperadminLayout";
 import { Login } from "@/pages/Login";
 import { Landing } from "@/pages/Landing";
 import { RegistroPage } from "@/pages/registro/RegistroPage";
@@ -42,9 +43,14 @@ export default function App() {
           <Route path="/comunicaciones" element={<ComunicacionesPage />} />
           <Route path="/cambios" element={<CambiosPage />} />
           <Route path="/permisos" element={<PermisosPage />} />
-          <Route path="/plataforma" element={<PlataformaPage />} />
           <Route path="/suscripcion" element={<SuscripcionPage />} />
         </Route>
+
+        {/* Panel de superadmin, aparte de la app que usan las empresas. */}
+        <Route element={<SuperadminLayout />}>
+          <Route path="/superadmin" element={<PlataformaPage />} />
+        </Route>
+        <Route path="/plataforma" element={<Navigate to="/superadmin" replace />} />
       </Route>
 
       {/* Alta por cuenta propia (prueba gratis), públicas. */}

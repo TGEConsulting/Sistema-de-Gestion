@@ -16,7 +16,7 @@ function mensajeDeError(err: unknown, porDefecto: string): string {
 export function Login() {
   const { login, loginConGoogle } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("admin@gestion-sgc.local");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
@@ -126,10 +126,6 @@ export function Login() {
               </div>
             </>
           )}
-
-          <p className="mt-6 text-center text-xs text-slate-400">
-            Usuario de prueba: admin@gestion-sgc.local / Admin123!
-          </p>
         </div>
       </div>
     </div>

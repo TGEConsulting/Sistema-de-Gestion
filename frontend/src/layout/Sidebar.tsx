@@ -27,7 +27,6 @@ const MODULOS: ItemMenu[] = [
 ];
 
 const MODULO_PERMISOS: ItemMenu = { path: "/permisos", label: "Permisos", icon: "🔐" };
-const MODULO_PLATAFORMA: ItemMenu = { path: "/plataforma", label: "Plataforma", icon: "🏢" };
 const MODULO_SUSCRIPCION: ItemMenu = { path: "/suscripcion", label: "Suscripción", icon: "💳" };
 
 function Contenido({ onNavegar }: { onNavegar?: () => void }) {
@@ -42,7 +41,6 @@ function Contenido({ onNavegar }: { onNavegar?: () => void }) {
     : MODULOS.filter((m) => !m.seccion || !secciones || secciones.includes(m.seccion));
   if (usuario?.rol === "ADMIN" && !pruebaVencida) modulos.push(MODULO_PERMISOS);
   if (usuario?.rol === "ADMIN" && usuario.empresa) modulos.push(MODULO_SUSCRIPCION);
-  if (usuario?.esSuperadmin) modulos.push(MODULO_PLATAFORMA);
 
   return (
     <>

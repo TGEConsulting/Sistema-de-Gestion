@@ -383,9 +383,9 @@ precio vacío se muestra como **"Por definir"**. La migración `20261213150000_p
 carga los precios aprobados (más IVA) en los tres paquetes de partida, solo donde siguen vacíos:
 Básico $1,990 al mes / $19,900 al año, Profesional $3,490 / $34,900 e Integral $5,490 / $54,900.
 
-- **Quién los edita:** solo el superadmin, en *Plataforma → Paquetes → Editar*. El servidor
+- **Quién los edita:** solo el superadmin, en el *Panel de superadmin* (`/superadmin`) *→ Paquetes → Editar*. El servidor
   lo exige con `requireSuperadmin` en `PUT /api/plataforma/paquetes/:id`.
-- **Dónde se ven:** en *Plataforma* (con las empresas de cada paquete) y en la página pública
+- **Dónde se ven:** en el *Panel de superadmin* (con las empresas de cada paquete) y en la página pública
   `/inicio`, sección *Paquetes y precios*, que lee `GET /api/paquetes`. Esa ruta no pide
   sesión, es solo de lectura y devuelve únicamente los paquetes activos, sin datos de empresas.
 - **Antes de desplegar:** aplica la migración (`npm run prisma:deploy`) antes de publicar el
@@ -409,7 +409,7 @@ aparece el botón de pago y el servidor rechaza el cobro.
   (tarjeta, facturas, cancelación).
 - **Webhook:** `POST /api/stripe/webhook` verifica la firma y actualiza el estado de la
   suscripción en la empresa. Ante cada aviso relee la suscripción en Stripe, así que el
-  orden de llegada no importa. El estado se ve en *Plataforma → Empresas → Pago*.
+  orden de llegada no importa. El estado se ve en *Panel de superadmin → Empresas → Pago*.
 - **Solo modo de prueba:** una llave `sk_live_`/`rk_live_` se rechaza y los avisos con
   `livemode: true` se ignoran mientras `STRIPE_PERMITIR_MODO_REAL` no sea `"true"`.
 - **El acceso no depende del pago todavía:** un pago vencido o cancelado no suspende a la

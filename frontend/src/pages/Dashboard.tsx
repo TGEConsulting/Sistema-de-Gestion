@@ -9,6 +9,7 @@ import {
   CartesianGrid,
 } from "recharts";
 import { apiClient } from "@/api/client";
+import { COLORES_TGE } from "@/lib/coloresTGE";
 import { StatCard } from "@/components/common/StatCard";
 import { Badge } from "@/components/common/Badge";
 import { useAuth } from "@/context/AuthContext";
@@ -49,7 +50,7 @@ export function Dashboard() {
   }, []);
 
   if (cargando) {
-    return <p className="text-sm text-slate-400">Cargando panel...</p>;
+    return <p className="text-sm text-slate-500">Cargando panel...</p>;
   }
 
   if (!data) {
@@ -112,7 +113,7 @@ export function Dashboard() {
                 <XAxis dataKey="nombre" fontSize={12} />
                 <YAxis allowDecimals={false} fontSize={12} />
                 <Tooltip />
-                <Bar dataKey="total" fill="#3b6fed" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="total" fill={COLORES_TGE.primario} radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -123,7 +124,7 @@ export function Dashboard() {
             Mis tareas pendientes
           </h2>
           {data.tareasPendientes.length === 0 ? (
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-500">
               No tienes tareas pendientes.
             </p>
           ) : (
@@ -192,13 +193,13 @@ export function Dashboard() {
             Avisos recientes
           </h2>
           {data.notificacionesNoLeidas.length === 0 ? (
-            <p className="text-sm text-slate-400">Sin avisos pendientes.</p>
+            <p className="text-sm text-slate-500">Sin avisos pendientes.</p>
           ) : (
             <ul className="space-y-2">
               {data.notificacionesNoLeidas.slice(0, 5).map((n) => (
                 <li key={n.id} className="text-sm">
                   <p className="font-medium text-slate-700">{n.titulo}</p>
-                  <p className="text-xs text-slate-400">{n.mensaje}</p>
+                  <p className="text-xs text-slate-500">{n.mensaje}</p>
                 </li>
               ))}
             </ul>

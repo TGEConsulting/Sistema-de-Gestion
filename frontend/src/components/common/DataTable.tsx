@@ -14,7 +14,7 @@ export function DataTable<T extends { id: string }>({
 }) {
   if (filas.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-400">
+      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
         {vacio}
       </div>
     );

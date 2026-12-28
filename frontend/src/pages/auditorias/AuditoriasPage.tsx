@@ -260,15 +260,15 @@ function DetalleAuditoria({
     onCambio();
   }
 
-  if (!auditoria) return <p className="text-sm text-slate-400">Cargando...</p>;
+  if (!auditoria) return <p className="text-sm text-slate-500">Cargando...</p>;
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs text-slate-400">{auditoria.tipo}</p>
+          <p className="text-xs text-slate-500">{auditoria.tipo}</p>
           <h4 className="text-base font-semibold text-slate-800">{auditoria.alcance}</h4>
-          <p className="text-xs text-slate-400">Líder: {auditoria.liderAuditor?.nombre}</p>
+          <p className="text-xs text-slate-500">Líder: {auditoria.liderAuditor?.nombre}</p>
         </div>
         <Badge color={ESTADO_COLOR[auditoria.estado]}>{auditoria.estado}</Badge>
       </div>
@@ -320,12 +320,12 @@ function DetalleAuditoria({
             <ul className="space-y-1">
               {(auditoria.hallazgos ?? []).map((h) => (
                 <li key={h.id} className="rounded-md border border-slate-200 p-2 text-sm">
-                  <span className="mr-2 text-xs text-slate-400">[{h.tipo}]</span>
+                  <span className="mr-2 text-xs text-slate-500">[{h.tipo}]</span>
                   {h.descripcion}
                   {h.noConformidad && <span className="ml-2 text-xs text-red-600">→ NC {h.noConformidad.codigo}</span>}
                 </li>
               ))}
-              {(auditoria.hallazgos ?? []).length === 0 && <p className="text-sm text-slate-400">Sin hallazgos aún.</p>}
+              {(auditoria.hallazgos ?? []).length === 0 && <p className="text-sm text-slate-500">Sin hallazgos aún.</p>}
             </ul>
             <div className="mt-2">
               <NuevoHallazgoForm auditoriaId={auditoriaId} procesos={procesos} usuarios={usuarios} onCreado={recargar} />
@@ -426,7 +426,7 @@ export function AuditoriasPage() {
       </div>
 
       {cargando ? (
-        <p className="text-sm text-slate-400">Cargando auditorías...</p>
+        <p className="text-sm text-slate-500">Cargando auditorías...</p>
       ) : (
         <>
           <DataTable columnas={columnas} filas={auditorias} vacio="No hay auditorías registradas." />

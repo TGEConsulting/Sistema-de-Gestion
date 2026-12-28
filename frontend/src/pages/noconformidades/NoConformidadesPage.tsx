@@ -198,7 +198,7 @@ function DetalleNC({ ncId, usuarios, onCerrar, onCambio }: { ncId: string; usuar
     }
   }
 
-  if (!nc) return <p className="text-sm text-slate-400">Cargando...</p>;
+  if (!nc) return <p className="text-sm text-slate-500">Cargando...</p>;
 
   const todasCompletadas = (nc.acciones ?? []).length > 0 && (nc.acciones ?? []).every((a) => a.estado === "COMPLETADA");
 
@@ -206,7 +206,7 @@ function DetalleNC({ ncId, usuarios, onCerrar, onCambio }: { ncId: string; usuar
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs text-slate-400">{nc.codigo} · {nc.origen}</p>
+          <p className="text-xs text-slate-500">{nc.codigo} · {nc.origen}</p>
           <h4 className="text-base font-semibold text-slate-800">{nc.descripcion}</h4>
         </div>
         <Badge color={ESTADO_COLOR[nc.estado]}>{nc.estado}</Badge>
@@ -226,10 +226,10 @@ function DetalleNC({ ncId, usuarios, onCerrar, onCambio }: { ncId: string; usuar
             <li key={a.id} className="flex items-center justify-between rounded-md border border-slate-200 p-2 text-sm">
               <div>
                 <p className="text-slate-700">
-                  <span className="mr-1 text-xs text-slate-400">[{a.tipo}]</span>
+                  <span className="mr-1 text-xs text-slate-500">[{a.tipo}]</span>
                   {a.descripcion}
                 </p>
-                <p className="text-xs text-slate-400">{a.responsable?.nombre} · vence {new Date(a.fechaCompromiso).toLocaleDateString("es-MX")}</p>
+                <p className="text-xs text-slate-500">{a.responsable?.nombre} · vence {new Date(a.fechaCompromiso).toLocaleDateString("es-MX")}</p>
               </div>
               <select
                 className="rounded-md border border-slate-300 px-2 py-1 text-xs"
@@ -243,7 +243,7 @@ function DetalleNC({ ncId, usuarios, onCerrar, onCambio }: { ncId: string; usuar
               </select>
             </li>
           ))}
-          {(nc.acciones ?? []).length === 0 && <p className="text-sm text-slate-400">Sin acciones definidas aún.</p>}
+          {(nc.acciones ?? []).length === 0 && <p className="text-sm text-slate-500">Sin acciones definidas aún.</p>}
         </ul>
         <div className="mt-2">
           <NuevaAccionForm ncId={ncId} usuarios={usuarios} onCreado={recargar} />
@@ -349,7 +349,7 @@ export function NoConformidadesPage() {
       </div>
 
       {cargando ? (
-        <p className="text-sm text-slate-400">Cargando no conformidades...</p>
+        <p className="text-sm text-slate-500">Cargando no conformidades...</p>
       ) : (
         <>
           <DataTable columnas={columnas} filas={ncs} vacio="No hay no conformidades registradas." />

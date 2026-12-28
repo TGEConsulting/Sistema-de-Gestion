@@ -20,22 +20,22 @@ function TareasPanel() {
     recargar();
   }
 
-  if (cargando) return <p className="text-sm text-slate-400">Cargando tareas...</p>;
+  if (cargando) return <p className="text-sm text-slate-500">Cargando tareas...</p>;
 
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-4">
       <h2 className="mb-3 text-sm font-semibold text-slate-600">Mis tareas</h2>
       {tareas.length === 0 ? (
-        <p className="text-sm text-slate-400">No tienes tareas asignadas.</p>
+        <p className="text-sm text-slate-500">No tienes tareas asignadas.</p>
       ) : (
         <ul className="divide-y divide-slate-100">
           {tareas.map((t) => (
             <li key={t.id} className="flex items-center justify-between gap-3 py-2 text-sm">
               <div>
                 <p className="text-slate-700">{t.titulo}</p>
-                {t.descripcion && <p className="text-xs text-slate-400">{t.descripcion}</p>}
+                {t.descripcion && <p className="text-xs text-slate-500">{t.descripcion}</p>}
                 {t.fechaVencimiento && (
-                  <p className="text-xs text-slate-400">Vence: {new Date(t.fechaVencimiento).toLocaleDateString("es-MX")}</p>
+                  <p className="text-xs text-slate-500">Vence: {new Date(t.fechaVencimiento).toLocaleDateString("es-MX")}</p>
                 )}
               </div>
               <select
@@ -81,7 +81,7 @@ function NotificacionesPanel() {
     recargar();
   }
 
-  if (cargando) return <p className="text-sm text-slate-400">Cargando notificaciones...</p>;
+  if (cargando) return <p className="text-sm text-slate-500">Cargando notificaciones...</p>;
 
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-4">
@@ -98,7 +98,7 @@ function NotificacionesPanel() {
         </div>
       </div>
       {notificaciones.length === 0 ? (
-        <p className="text-sm text-slate-400">Sin notificaciones.</p>
+        <p className="text-sm text-slate-500">Sin notificaciones.</p>
       ) : (
         <ul className="divide-y divide-slate-100">
           {notificaciones.map((n) => (
@@ -108,7 +108,7 @@ function NotificacionesPanel() {
                   {!n.leida && <Badge color="azul">nuevo</Badge>}
                   <p className="font-medium text-slate-700">{n.titulo}</p>
                 </div>
-                <p className="text-xs text-slate-400">{n.mensaje}</p>
+                <p className="text-xs text-slate-500">{n.mensaje}</p>
                 <p className="text-xs text-slate-300">{new Date(n.createdAt).toLocaleString("es-MX")}</p>
               </div>
               {!n.leida && (
@@ -135,7 +135,7 @@ function CalendarioPanel() {
       .finally(() => setCargando(false));
   }, []);
 
-  if (cargando) return <p className="text-sm text-slate-400">Cargando calendario...</p>;
+  if (cargando) return <p className="text-sm text-slate-500">Cargando calendario...</p>;
 
   const eventos: EventoCalendario[] = tareas
     .filter((t) => t.fechaVencimiento)

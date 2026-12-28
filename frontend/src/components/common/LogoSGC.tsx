@@ -30,7 +30,7 @@ export function LogoSGC({ className = "" }: { className?: string }) {
 export function IconoSGC({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 128 128" className={className} role="img" aria-label="Gestión SGC">
-      <rect width="128" height="128" rx="28" fill="#0b4c8c" />
+      <rect width="128" height="128" rx="28" fill="#003A71" />
       <g
         transform="translate(9.5 43) scale(0.92)"
         fill="none"

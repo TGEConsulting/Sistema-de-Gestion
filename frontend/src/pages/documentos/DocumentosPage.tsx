@@ -184,13 +184,13 @@ function DetalleDocumento({ documentoId, onCerrar, onCambio }: { documentoId: st
     }
   }
 
-  if (!documento) return <p className="text-sm text-slate-400">Cargando...</p>;
+  if (!documento) return <p className="text-sm text-slate-500">Cargando...</p>;
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs text-slate-400">{documento.codigo}</p>
+          <p className="text-xs text-slate-500">{documento.codigo}</p>
           <h4 className="text-lg font-semibold text-slate-800">{documento.titulo}</h4>
         </div>
         <Badge color={ESTADO_COLOR[documento.estado]}>{documento.estado}</Badge>
@@ -383,7 +383,7 @@ export function DocumentosPage() {
       </div>
 
       {cargando ? (
-        <p className="text-sm text-slate-400">Cargando documentos...</p>
+        <p className="text-sm text-slate-500">Cargando documentos...</p>
       ) : (
         <>
           <DataTable columnas={columnas} filas={documentos} vacio="No hay documentos registrados." />

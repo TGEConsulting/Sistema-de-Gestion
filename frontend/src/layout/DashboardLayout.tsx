@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import { Sidebar } from "@/layout/Sidebar";
 import { Topbar } from "@/layout/Topbar";
+import { useForzarModoClaro } from "@/hooks/useDarkMode";
 
 export function DashboardLayout() {
   const [menuAbierto, setMenuAbierto] = useState(false);
+  useForzarModoClaro();
 
   return (
     <div className="flex h-screen bg-slate-50 dark:bg-slate-950">

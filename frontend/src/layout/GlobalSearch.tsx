@@ -63,7 +63,7 @@ export function GlobalSearch() {
       {abierto && (
         <div className="absolute left-0 right-0 top-full z-40 mt-1 max-h-80 overflow-y-auto rounded-md border border-slate-200 bg-white shadow-lg">
           {resultados.length === 0 ? (
-            <p className="p-3 text-sm text-slate-400">Sin resultados.</p>
+            <p className="p-3 text-sm text-slate-500">Sin resultados.</p>
           ) : (
             <ul className="divide-y divide-slate-100">
               {resultados.map((r) => (
@@ -73,7 +73,7 @@ export function GlobalSearch() {
                     className="flex w-full flex-col items-start px-3 py-2 text-left text-sm hover:bg-slate-50"
                   >
                     <span className="font-medium text-slate-700">{r.titulo}</span>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-slate-500">
                       {TIPO_LABEL[r.tipo]} · {r.subtitulo}
                     </span>
                   </button>

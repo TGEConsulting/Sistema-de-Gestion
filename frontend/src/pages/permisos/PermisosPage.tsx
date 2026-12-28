@@ -81,7 +81,7 @@ export function PermisosPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold text-slate-800 dark:text-slate-100">Permisos</h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-500">
             Definí qué nivel de acceso tiene cada rol en cada módulo del sistema.
           </p>
         </div>
@@ -98,7 +98,7 @@ export function PermisosPage() {
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       {cargando ? (
-        <p className="text-sm text-slate-400">Cargando matriz de permisos...</p>
+        <p className="text-sm text-slate-500">Cargando matriz de permisos...</p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
           <table className="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-700">

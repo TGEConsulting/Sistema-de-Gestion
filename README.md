@@ -303,6 +303,8 @@ funcionando y sólo falla la funcionalidad puntual que las necesita):
      `http://localhost:5173` (desarrollo) y `https://<tu-proyecto>.vercel.app` (producción).
    - No hace falta configurar "URI de redirección" (el flujo usado es *Google Identity Services*,
      sin redirect).
+   - El botón usa FedCM: Chrome y Edge muestran su propio selector de cuentas, sin ventana emergente.
+     En navegadores sin FedCM, Google abre una ventana emergente que el usuario debe permitir.
 4. Copiá el **Client ID** generado y pegalo como `GOOGLE_CLIENT_ID` en `backend/.env` (o en las
    variables de entorno de Vercel) y como `VITE_GOOGLE_CLIENT_ID` en `frontend/.env.local` (o en
    Vercel).

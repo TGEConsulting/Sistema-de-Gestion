@@ -118,7 +118,10 @@ export function Login() {
                 <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
               </div>
               <div className="flex justify-center">
+                {/* Con FedCM, Chrome y Edge muestran su propio selector de cuentas, sin ventana
+                    emergente que se pueda bloquear. Otros navegadores usan la ventana de siempre. */}
                 <GoogleLogin
+                  use_fedcm_for_button
                   onSuccess={handleGoogleSuccess}
                   onError={() => setError("No se pudo iniciar sesión con Google.")}
                   text="signin_with"

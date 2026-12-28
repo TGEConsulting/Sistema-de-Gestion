@@ -17,11 +17,13 @@ import { PermisosPage } from "@/pages/permisos/PermisosPage";
 import { CambiosPage } from "@/pages/cambios/CambiosPage";
 import { PlataformaPage } from "@/pages/plataforma/PlataformaPage";
 import { SuscripcionPage } from "@/pages/suscripcion/SuscripcionPage";
+import { PreciosPage } from "@/pages/precios/PreciosPage";
 
 export default function App() {
   return (
     <Routes>
       <Route path="/inicio" element={<Landing />} />
+      <Route path="/precios" element={<PreciosPage />} />
       <Route path="/login" element={<Login />} />
 
       <Route element={<ProtectedRoute />}>

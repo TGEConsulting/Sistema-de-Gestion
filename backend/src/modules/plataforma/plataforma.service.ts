@@ -43,6 +43,7 @@ type PaqueteConPrecio = {
   precioMensual: Prisma.Decimal | null;
   precioAnual: Prisma.Decimal | null;
   notaPrecio: string | null;
+  limiteUsuarios?: number | null;
   secciones: { modulo: ModuloSistema }[];
 };
 
@@ -66,6 +67,7 @@ function serializarPaquetePublico(paquete: PaqueteConPrecio) {
     precioMensual: precioANumero(paquete.precioMensual),
     precioAnual: precioANumero(paquete.precioAnual),
     notaPrecio: paquete.notaPrecio,
+    limiteUsuarios: paquete.limiteUsuarios ?? null,
   };
 }
 
@@ -104,6 +106,7 @@ export async function crearPaquete(input: CrearPaqueteInput) {
       precioMensual: input.precioMensual ?? null,
       precioAnual: input.precioAnual ?? null,
       notaPrecio: input.notaPrecio ?? null,
+      limiteUsuarios: input.limiteUsuarios ?? null,
       secciones: { create: input.secciones.map((modulo) => ({ modulo })) },
     },
     include: INCLUIR_PAQUETE,
@@ -135,6 +138,8 @@ export async function actualizarPaquete(id: string, input: ActualizarPaqueteInpu
         precioMensual: input.precioMensual,
         precioAnual: input.precioAnual,
         notaPrecio: input.notaPrecio,
+        // undefined deja el límite como está; null lo quita.
+        limiteUsuarios: input.limiteUsuarios,
       },
       include: INCLUIR_PAQUETE,
     });

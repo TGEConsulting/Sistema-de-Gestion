@@ -22,6 +22,14 @@ const notaPrecioSchema = z
   .nullable()
   .transform((nota) => nota || null);
 
+// Usuarios activos por empresa. null es "sin límite".
+const limiteUsuariosSchema = z
+  .number()
+  .int("El límite de usuarios debe ser un número entero")
+  .min(1, "El límite de usuarios debe ser al menos 1")
+  .max(100_000)
+  .nullable();
+
 export const crearPaqueteSchema = z.object({
   nombre: z.string().trim().min(2).max(60),
   descripcion: z.string().trim().max(200).optional(),
@@ -30,6 +38,7 @@ export const crearPaqueteSchema = z.object({
   precioMensual: precioSchema.optional(),
   precioAnual: precioSchema.optional(),
   notaPrecio: notaPrecioSchema.optional(),
+  limiteUsuarios: limiteUsuariosSchema.optional(),
 });
 
 export const actualizarPaqueteSchema = z.object({
@@ -41,6 +50,7 @@ export const actualizarPaqueteSchema = z.object({
   precioMensual: precioSchema.optional(),
   precioAnual: precioSchema.optional(),
   notaPrecio: notaPrecioSchema.optional(),
+  limiteUsuarios: limiteUsuariosSchema.optional(),
 });
 
 export const crearEmpresaSchema = z.object({

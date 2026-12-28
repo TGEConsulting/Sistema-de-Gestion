@@ -367,6 +367,9 @@ model Paquete {
   precioAnual   Decimal? @db.Decimal(12, 2)
   // Texto corto que acompaña al precio, p. ej. "Incluye hasta 25 usuarios".
   notaPrecio    String?
+  // Cuántos usuarios activos puede tener cada empresa con este paquete. Vacío (null)
+  // significa sin límite. Lo edita el superadmin desde Plataforma.
+  limiteUsuarios Int?
   // Producto de Stripe que representa este paquete. Lo crea la app la primera vez
   // que una empresa paga el paquete; el monto se toma siempre de precioMensual o
   // precioAnual al momento del pago.

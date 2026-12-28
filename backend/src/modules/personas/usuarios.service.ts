@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import { prisma, prismaGlobal } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
 import { enviarCorreoBienvenida } from "../../lib/email";
+import { verificarCupoUsuarios } from "../../lib/limite-usuarios";
 import type {
   ActualizarUsuarioInput,
   CrearUsuarioInput,
@@ -61,6 +62,8 @@ export async function crearUsuario(input: CrearUsuarioInput, empresaId: string |
   const rol = await prisma.rol.findUnique({ where: { nombre: input.rol } });
   if (!rol) throw AppError.badRequest("Rol inválido");
 
+  await verificarCupoUsuarios(empresaId);
+
   const passwordHash = await bcrypt.hash(input.password, SALT_ROUNDS);
 
   const usuario = await prisma.usuario.create({
@@ -92,7 +95,13 @@ export async function crearUsuario(input: CrearUsuarioInput, empresaId: string |
 }
 
 export async function actualizarUsuario(id: string, input: ActualizarUsuarioInput) {
-  await obtenerUsuario(id);
+  const actual = await obtenerUsuario(id);
+
+  // Reactivar a alguien ocupa un lugar del límite de usuarios del paquete.
+  if (input.activo === true && !actual.activo) {
+    const fila = await prismaGlobal.usuario.findUnique({ where: { id }, select: { empresaId: true } });
+    if (fila?.empresaId) await verificarCupoUsuarios(fila.empresaId);
+  }
 
   let rolId: string | undefined;
   if (input.rol) {

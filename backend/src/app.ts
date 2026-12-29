@@ -34,6 +34,10 @@ import { cambiosRouter } from "./modules/cambios/cambios.routes";
 import { requisitosRouter } from "./modules/requisitos/requisitos.routes";
 import { implementacionRouter } from "./modules/implementacion/implementacion.routes";
 import { matrizComunicacionRouter } from "./modules/matriz-comunicacion/matriz.routes";
+import { plataformaRouter } from "./modules/plataforma/plataforma.routes";
+import { paquetesPublicosRouter } from "./modules/plataforma/paquetes-publicos.routes";
+import { stripeWebhookRouter, suscripcionRouter } from "./modules/suscripcion/suscripcion.routes";
+import { registroRouter } from "./modules/registro/registro.routes";
 
 export function createApp() {
   const app = express();
@@ -43,6 +47,9 @@ export function createApp() {
   app.use(requestIdMiddleware);
   app.use(helmet());
   app.use(cors({ origin: env.corsOrigin, credentials: true }));
+  // Antes de express.json(): el webhook de Stripe necesita el cuerpo sin parsear para
+  // verificar la firma, y no pasa por el límite general de la API.
+  app.use("/api/stripe/webhook", stripeWebhookRouter);
   app.use(express.json());
   app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
   app.use("/api", apiRateLimiter);
@@ -78,6 +85,10 @@ export function createApp() {
   app.use("/api/requisitos", requisitosRouter);
   app.use("/api/implementacion", implementacionRouter);
   app.use("/api/matriz-comunicacion", matrizComunicacionRouter);
+  app.use("/api/plataforma", plataformaRouter);
+  app.use("/api/paquetes", paquetesPublicosRouter);
+  app.use("/api/suscripcion", suscripcionRouter);
+  app.use("/api/registro", registroRouter);
 
   app.use(notFoundMiddleware);
   app.use(errorMiddleware);

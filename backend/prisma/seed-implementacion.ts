@@ -12,11 +12,13 @@
  *
  *   npm run db:seed:implementacion
  */
-import { PrismaClient, type SistemaGestion } from "@prisma/client";
+import type { SistemaGestion } from "@prisma/client";
+import { prisma, prismaGlobal } from "../src/lib/prisma";
+import { conEmpresa } from "../src/lib/empresa-contexto";
 import fs from "node:fs";
 import path from "node:path";
 
-const prisma = new PrismaClient();
+const EMPRESA_NOMBRE = process.env.EMPRESA_NOMBRE ?? "Productos Lácteos La Quinta";
 const DATA = path.join(__dirname, "data", "la-quinta");
 const read = <T>(f: string): T => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf-8")) as T;
 
@@ -34,6 +36,12 @@ type CriterioJ = { codigo: string; nombre: string; dimension: string; descripcio
 type AuditoriaJ = { numero: number; nombre: string; semanas: string; fecha: string; objetivo: string; criterio: string; responsable: string };
 
 async function main() {
+  const empresa = await prismaGlobal.empresa.findUniqueOrThrow({ where: { nombre: EMPRESA_NOMBRE } });
+  console.log(`Empresa: ${empresa.nombre} (${empresa.id})`);
+  await conEmpresa(empresa.id, () => sembrarEmpresa(empresa.id));
+}
+
+async function sembrarEmpresa(empresaId: string) {
   // Gerencias por sigla (nombre "Xxx (SIGLA)") y por nombre completo
   const areas = await prisma.area.findMany({ where: { deletedAt: null } });
   const areaPorSigla: Record<string, string> = {};
@@ -61,7 +69,7 @@ async function main() {
   const NIVEL: Record<string, "VER" | "EDITAR" | "APROBAR"> = { ADMIN: "APROBAR", AUDITOR: "APROBAR", RESPONSABLE_PROCESO: "EDITAR", LECTURA: "VER" };
   for (const rol of await prisma.rol.findMany()) {
     await prisma.permisoModulo.upsert({
-      where: { rolId_modulo: { rolId: rol.id, modulo: "IMPLEMENTACION" } },
+      where: { empresaId_rolId_modulo: { empresaId, rolId: rol.id, modulo: "IMPLEMENTACION" } },
       update: {},
       create: { rolId: rol.id, modulo: "IMPLEMENTACION", nivel: NIVEL[rol.nombre] ?? "VER" },
     });
@@ -191,7 +199,9 @@ async function main() {
 
   // 7. Las 4 auditorías del plan → módulo Auditorías (programa 2027)
   console.log("Auditorías del plan 2027...");
-  const lider = await prisma.usuario.findFirst({ where: { email: "gerente.ims@laquinta.local" } }) ?? (await prisma.usuario.findFirstOrThrow({ where: { rol: { nombre: "ADMIN" } } }));
+  const lider =
+    (await prismaGlobal.usuario.findFirst({ where: { email: "gerente.ims@laquinta.local", empresaId } })) ??
+    (await prismaGlobal.usuario.findFirstOrThrow({ where: { rol: { nombre: "ADMIN" }, empresaId } }));
   const programa = await prisma.programaAuditoria.findFirst({ where: { anio: 2027 } }) ??
     (await prisma.programaAuditoria.create({ data: { anio: 2027, nombre: "Programa 2027 — implementación y certificación", descripcion: "Las 4 auditorías del plan de 10 meses (Herramienta de Implementación SGI)" } }));
   let nau = 0;
@@ -218,4 +228,4 @@ async function main() {
 
 main()
   .catch((e) => { console.error(e); process.exit(1); })
-  .finally(() => prisma.$disconnect());
+  .finally(() => prismaGlobal.$disconnect());

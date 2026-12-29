@@ -1,7 +1,8 @@
 import bcrypt from "bcryptjs";
-import { prisma } from "../../lib/prisma";
+import { prisma, prismaGlobal } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
 import { enviarCorreoBienvenida } from "../../lib/email";
+import { verificarCupoUsuarios } from "../../lib/limite-usuarios";
 import type {
   ActualizarUsuarioInput,
   CrearUsuarioInput,
@@ -47,12 +48,21 @@ export async function obtenerUsuario(id: string) {
   return serializar(usuario);
 }
 
-export async function crearUsuario(input: CrearUsuarioInput) {
-  const existente = await prisma.usuario.findUnique({ where: { email: input.email } });
+export async function crearUsuario(input: CrearUsuarioInput, empresaId: string | null) {
+  // El usuario nuevo queda en la empresa de quien lo da de alta.
+  if (!empresaId) {
+    throw AppError.badRequest(
+      "Tu usuario no pertenece a una empresa. Los usuarios se dan de alta desde la cuenta de su empresa."
+    );
+  }
+  // El correo es único en toda la plataforma (con él se inicia sesión), no solo en la empresa.
+  const existente = await prismaGlobal.usuario.findUnique({ where: { email: input.email } });
   if (existente) throw AppError.conflict("Ya existe un usuario con ese email");
 
   const rol = await prisma.rol.findUnique({ where: { nombre: input.rol } });
   if (!rol) throw AppError.badRequest("Rol inválido");
+
+  await verificarCupoUsuarios(empresaId);
 
   const passwordHash = await bcrypt.hash(input.password, SALT_ROUNDS);
 
@@ -64,6 +74,7 @@ export async function crearUsuario(input: CrearUsuarioInput) {
       debeCambiarPassword: true,
       rolId: rol.id,
       personaId: input.personaId,
+      empresaId,
     },
     include: { rol: true },
   });
@@ -85,7 +96,13 @@ export async function crearUsuario(input: CrearUsuarioInput) {
 }
 
 export async function actualizarUsuario(id: string, input: ActualizarUsuarioInput) {
-  await obtenerUsuario(id);
+  const actual = await obtenerUsuario(id);
+
+  // Reactivar a alguien ocupa un lugar del límite de usuarios del paquete.
+  if (input.activo === true && !actual.activo) {
+    const fila = await prismaGlobal.usuario.findUnique({ where: { id }, select: { empresaId: true } });
+    if (fila?.empresaId) await verificarCupoUsuarios(fila.empresaId);
+  }
 
   let rolId: string | undefined;
   if (input.rol) {

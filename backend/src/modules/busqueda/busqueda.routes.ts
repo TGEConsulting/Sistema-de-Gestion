@@ -1,9 +1,12 @@
 import { Router } from "express";
+import type { ModuloSistema } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "../../lib/prisma";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { validate } from "../../middleware/validate.middleware";
 import { authMiddleware } from "../../middleware/auth.middleware";
+import { seccionesConNivel } from "../../lib/permisos";
+import { AppError } from "../../utils/AppError";
 
 export const busquedaRouter = Router();
 
@@ -25,28 +28,43 @@ busquedaRouter.get(
   asyncHandler(async (req, res) => {
     const { q } = req.query as { q: string };
     const contains = { contains: q, mode: "insensitive" as const };
+    if (!req.auth) throw AppError.unauthorized();
+    // Solo se busca en las secciones que la empresa tiene habilitadas y en las que el
+    // rol del usuario tiene al menos permiso de ver.
+    const visibles = await seccionesConNivel(req.auth.rol, req.auth.secciones, "VER");
+    const tiene = (modulo: ModuloSistema) => visibles.has(modulo);
 
     const [documentos, riesgos, noConformidades, auditorias, proveedores] = await Promise.all([
-      prisma.documento.findMany({
-        where: { deletedAt: null, OR: [{ titulo: contains }, { codigo: contains }] },
-        take: LIMITE_POR_TIPO,
-      }),
-      prisma.riesgo.findMany({
-        where: { deletedAt: null, OR: [{ descripcion: contains }, { codigo: contains }] },
-        take: LIMITE_POR_TIPO,
-      }),
-      prisma.noConformidad.findMany({
-        where: { deletedAt: null, OR: [{ descripcion: contains }, { codigo: contains }] },
-        take: LIMITE_POR_TIPO,
-      }),
-      prisma.auditoria.findMany({
-        where: { deletedAt: null, alcance: contains },
-        take: LIMITE_POR_TIPO,
-      }),
-      prisma.proveedor.findMany({
-        where: { deletedAt: null, nombre: contains },
-        take: LIMITE_POR_TIPO,
-      }),
+      tiene("DOCUMENTOS")
+        ? prisma.documento.findMany({
+            where: { deletedAt: null, OR: [{ titulo: contains }, { codigo: contains }] },
+            take: LIMITE_POR_TIPO,
+          })
+        : [],
+      tiene("RIESGOS")
+        ? prisma.riesgo.findMany({
+            where: { deletedAt: null, OR: [{ descripcion: contains }, { codigo: contains }] },
+            take: LIMITE_POR_TIPO,
+          })
+        : [],
+      tiene("NO_CONFORMIDADES")
+        ? prisma.noConformidad.findMany({
+            where: { deletedAt: null, OR: [{ descripcion: contains }, { codigo: contains }] },
+            take: LIMITE_POR_TIPO,
+          })
+        : [],
+      tiene("AUDITORIAS")
+        ? prisma.auditoria.findMany({
+            where: { deletedAt: null, alcance: contains },
+            take: LIMITE_POR_TIPO,
+          })
+        : [],
+      tiene("PROVEEDORES")
+        ? prisma.proveedor.findMany({
+            where: { deletedAt: null, nombre: contains },
+            take: LIMITE_POR_TIPO,
+          })
+        : [],
     ]);
 
     const resultados: ResultadoBusqueda[] = [

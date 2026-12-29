@@ -2,11 +2,22 @@ import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { OAuth2Client } from "google-auth-library";
-import { prisma } from "../../lib/prisma";
+// Sin filtro de empresa: el inicio de sesión busca por correo en toda la plataforma.
+import { prismaGlobal as prisma } from "../../lib/prisma";
 import { env } from "../../config/env";
 import { AppError } from "../../utils/AppError";
 import type { CambiarPasswordPropiaInput, LoginInput } from "./auth.validators";
 import type { NombreRol } from "@prisma/client";
+import {
+  ACCESO_SELECT,
+  empresaSuspendida,
+  seccionesDeAcceso,
+  type AccesoUsuario,
+} from "../../lib/secciones";
+import { resumenPrueba } from "../../lib/prueba";
+
+const INCLUIR_SESION = { rol: true, empresa: ACCESO_SELECT.empresa } as const;
+const MENSAJE_SUSPENDIDA = "La cuenta de tu empresa está suspendida. Contacta a TGE Consulting.";
 
 const googleClient = env.googleClientId ? new OAuth2Client(env.googleClientId) : null;
 
@@ -17,7 +28,18 @@ type UsuarioConRol = {
   tokenVersion: number;
   debeCambiarPassword: boolean;
   rol: { nombre: NombreRol };
-};
+} & AccesoUsuario;
+
+// Lo que el frontend necesita para armar el menú: empresa y secciones habilitadas.
+function datosDeAcceso(usuario: AccesoUsuario) {
+  return {
+    esSuperadmin: usuario.esSuperadmin,
+    empresa: usuario.empresa ? { id: usuario.empresa.id, nombre: usuario.empresa.nombre } : null,
+    secciones: seccionesDeAcceso(usuario),
+    // Prueba gratis de la empresa: fecha de fin, días que quedan y si ya venció.
+    prueba: usuario.esSuperadmin ? null : resumenPrueba(usuario.empresa),
+  };
+}
 
 function emitirSesion(usuario: UsuarioConRol) {
   const token = jwt.sign(
@@ -39,6 +61,7 @@ function emitirSesion(usuario: UsuarioConRol) {
       email: usuario.email,
       rol: usuario.rol.nombre,
       debeCambiarPassword: usuario.debeCambiarPassword,
+      ...datosDeAcceso(usuario),
     },
   };
 }
@@ -46,7 +69,7 @@ function emitirSesion(usuario: UsuarioConRol) {
 export async function login(input: LoginInput) {
   const usuario = await prisma.usuario.findUnique({
     where: { email: input.email },
-    include: { rol: true },
+    include: INCLUIR_SESION,
   });
 
   if (!usuario || usuario.deletedAt || !usuario.activo) {
@@ -56,6 +79,9 @@ export async function login(input: LoginInput) {
   const passwordValida = await bcrypt.compare(input.password, usuario.passwordHash);
   if (!passwordValida) {
     throw AppError.unauthorized("Credenciales inválidas");
+  }
+  if (empresaSuspendida(usuario)) {
+    throw AppError.forbidden(MENSAJE_SUSPENDIDA);
   }
 
   await prisma.usuario.update({ where: { id: usuario.id }, data: { ultimoLogin: new Date() } });
@@ -68,7 +94,7 @@ export async function login(input: LoginInput) {
  * Invalida las demás sesiones y devuelve una sesión nueva para no cerrar la actual.
  */
 export async function cambiarPasswordPropia(usuarioId: string, input: CambiarPasswordPropiaInput) {
-  const usuario = await prisma.usuario.findUnique({ where: { id: usuarioId }, include: { rol: true } });
+  const usuario = await prisma.usuario.findUnique({ where: { id: usuarioId }, include: INCLUIR_SESION });
   if (!usuario || usuario.deletedAt || !usuario.activo) throw AppError.unauthorized();
   if (!(await bcrypt.compare(input.passwordActual, usuario.passwordHash))) {
     throw AppError.badRequest("La contraseña actual no es correcta");
@@ -83,7 +109,7 @@ export async function cambiarPasswordPropia(usuarioId: string, input: CambiarPas
       debeCambiarPassword: false,
       tokenVersion: { increment: 1 },
     },
-    include: { rol: true },
+    include: INCLUIR_SESION,
   });
   return emitirSesion(actualizado);
 }
@@ -121,13 +147,16 @@ export async function loginConGoogle(credential: string) {
 
   const usuario = await prisma.usuario.findFirst({
     where: { email: { equals: email, mode: "insensitive" }, deletedAt: null },
-    include: { rol: true },
+    include: INCLUIR_SESION,
   });
 
   if (!usuario || !usuario.activo) {
     throw AppError.unauthorized(
       "No existe una cuenta activa con este correo. Pide a un administrador que te dé de alta primero."
     );
+  }
+  if (empresaSuspendida(usuario)) {
+    throw AppError.forbidden(MENSAJE_SUSPENDIDA);
   }
 
   // Google ya demostró la identidad: si tenía contraseña inicial pendiente, se anula
@@ -137,7 +166,7 @@ export async function loginConGoogle(credential: string) {
     data: usuario.debeCambiarPassword
       ? { ultimoLogin: new Date(), debeCambiarPassword: false, passwordHash: await bcrypt.hash(crypto.randomUUID(), 10) }
       : { ultimoLogin: new Date() },
-    include: { rol: true },
+    include: INCLUIR_SESION,
   });
 
   return emitirSesion(actualizado);
@@ -146,7 +175,7 @@ export async function loginConGoogle(credential: string) {
 export async function obtenerPerfil(usuarioId: string) {
   const usuario = await prisma.usuario.findUnique({
     where: { id: usuarioId },
-    include: { rol: true, persona: { include: { area: true, puesto: true } } },
+    include: { ...INCLUIR_SESION, persona: { include: { area: true, puesto: true } } },
   });
 
   if (!usuario || usuario.deletedAt) {
@@ -160,7 +189,24 @@ export async function obtenerPerfil(usuarioId: string) {
     rol: usuario.rol.nombre,
     debeCambiarPassword: usuario.debeCambiarPassword,
     persona: usuario.persona,
+    ...datosDeAcceso(usuario),
   };
+}
+
+/**
+ * Sesión para un usuario que acaba de demostrar su identidad por otra vía (el enlace
+ * de verificación del alta de prueba). Mismas comprobaciones que el login.
+ */
+export async function sesionDeUsuario(usuarioId: string) {
+  const usuario = await prisma.usuario.findUnique({ where: { id: usuarioId }, include: INCLUIR_SESION });
+  if (!usuario || usuario.deletedAt || !usuario.activo) {
+    throw AppError.unauthorized("Credenciales inválidas");
+  }
+  if (empresaSuspendida(usuario)) {
+    throw AppError.forbidden(MENSAJE_SUSPENDIDA);
+  }
+  await prisma.usuario.update({ where: { id: usuario.id }, data: { ultimoLogin: new Date() } });
+  return emitirSesion(usuario);
 }
 
 /** Invalida todos los tokens emitidos previamente para este usuario. */

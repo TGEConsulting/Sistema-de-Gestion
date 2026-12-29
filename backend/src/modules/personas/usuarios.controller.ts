@@ -10,7 +10,7 @@ export async function obtener(req: Request, res: Response) {
 }
 
 export async function crear(req: Request, res: Response) {
-  res.status(201).json(await usuariosService.crearUsuario(req.body));
+  res.status(201).json(await usuariosService.crearUsuario(req.body, req.auth?.empresaId ?? null));
 }
 
 export async function actualizar(req: Request, res: Response) {

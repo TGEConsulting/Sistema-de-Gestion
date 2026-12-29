@@ -10,12 +10,17 @@
  *
  *   npx tsx prisma/seed-la-quinta.ts
  */
-import { PrismaClient, EstadoDocumento, FrecuenciaIndicador, DireccionIndicador, TipoHallazgo } from "@prisma/client";
+import { EstadoDocumento, FrecuenciaIndicador, DireccionIndicador, TipoHallazgo } from "@prisma/client";
+import { prisma, prismaGlobal } from "../src/lib/prisma";
+import { conEmpresa } from "../src/lib/empresa-contexto";
+import { sembrarDatosBase } from "../src/lib/empresa-inicial";
 import bcrypt from "bcryptjs";
 import fs from "node:fs";
 import path from "node:path";
 
-const prisma = new PrismaClient();
+
+/** Empresa a la que pertenece todo lo sembrado (variable EMPRESA_NOMBRE para otra). */
+const EMPRESA_NOMBRE = process.env.EMPRESA_NOMBRE ?? "Productos Lácteos La Quinta";
 const DATA = path.join(__dirname, "data", "la-quinta");
 const read = <T>(f: string): T => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf-8")) as T;
 /** Fecha ISO válida → Date; vacío, "SD" (sin dato) o texto no parseable → null. */
@@ -68,9 +73,24 @@ function metaNumerica(txt: string): { meta: number; direccion: DireccionIndicado
 }
 
 async function main() {
+  // Empresa (multiempresa): se crea si no existe, con el paquete Integral.
+  const empresa = await prismaGlobal.empresa.upsert({
+    where: { nombre: EMPRESA_NOMBRE },
+    update: {},
+    create: { nombre: EMPRESA_NOMBRE, paqueteId: "paq_integral" },
+  });
+  console.log(`Empresa: ${empresa.nombre} (${empresa.id})`);
+  await conEmpresa(empresa.id, () => sembrarEmpresa(empresa.id));
+}
+
+async function sembrarEmpresa(empresaId: string) {
+  // Matriz de permisos y catálogos base de la empresa (idempotente)
+  await sembrarDatosBase();
   const rolResponsable = await prisma.rol.findUniqueOrThrow({ where: { nombre: "RESPONSABLE_PROCESO" } });
   const rolAuditor = await prisma.rol.findUniqueOrThrow({ where: { nombre: "AUDITOR" } });
-  const admin = await prisma.usuario.findFirstOrThrow({ where: { rol: { nombre: "ADMIN" } } });
+  const admin =
+    (await prismaGlobal.usuario.findFirst({ where: { rol: { nombre: "ADMIN" }, empresaId, deletedAt: null } })) ??
+    (await prismaGlobal.usuario.findFirstOrThrow({ where: { rol: { nombre: "ADMIN" }, deletedAt: null } }));
   const passwordHash = await bcrypt.hash("LaQuinta2026!", 10);
 
   // 1. Áreas (gerencias de la Norma) + usuario responsable por gerencia + proceso por gerencia
@@ -80,13 +100,14 @@ async function main() {
   const userId: Record<string, string> = {};
   const procesoId: Record<string, string> = {};
   for (const a of areas) {
-    const area = await prisma.area.upsert({ where: { nombre: a.nombre }, update: { descripcion: a.descripcion }, create: { nombre: a.nombre, descripcion: a.descripcion } });
+    const area = await prisma.area.upsert({ where: { empresaId_nombre: { empresaId, nombre: a.nombre } }, update: { descripcion: a.descripcion }, create: { nombre: a.nombre, descripcion: a.descripcion } });
     areaId[a.sigla] = area.id;
     const email = `gerente.${a.sigla.toLowerCase()}@laquinta.local`;
-    const u = await prisma.usuario.upsert({
+    // Los usuarios no se filtran por empresa (el email es único en toda la plataforma): se fija empresaId a mano.
+    const u = await prismaGlobal.usuario.upsert({
       where: { email },
-      update: {},
-      create: { email, passwordHash, debeCambiarPassword: true, nombre: `Gerente ${a.nombre}`, rolId: a.sigla === "IMS" ? rolAuditor.id : rolResponsable.id },
+      update: { empresaId },
+      create: { email, passwordHash, debeCambiarPassword: true, nombre: `Gerente ${a.nombre}`, rolId: a.sigla === "IMS" ? rolAuditor.id : rolResponsable.id, empresaId },
     });
     userId[a.sigla] = u.id;
     const existente = await prisma.proceso.findFirst({ where: { nombre: a.nombre, areaId: area.id } });
@@ -99,7 +120,7 @@ async function main() {
   const tipos = ["Manual", "Política", "Procedimiento", "Criterios mínimos de área", "Anexo / programa / plan", "Instructivo", "Formato / matriz / herramienta"];
   const tipoId: Record<string, string> = {};
   for (const t of tipos) {
-    const r = await prisma.tipoDocumento.upsert({ where: { nombre: t }, update: {}, create: { nombre: t } });
+    const r = await prisma.tipoDocumento.upsert({ where: { empresaId_nombre: { empresaId, nombre: t } }, update: {}, create: { nombre: t } });
     tipoId[t] = r.id;
   }
 
@@ -130,7 +151,7 @@ async function main() {
       critico: d.critico === "Sí",
       proximaRevision: d.proximaRevision ? new Date(d.proximaRevision) : null,
     };
-    const doc = await prisma.documento.upsert({ where: { codigo: d.codigo }, update: data, create: { codigo: d.codigo, ...data } });
+    const doc = await prisma.documento.upsert({ where: { empresaId_codigo: { empresaId, codigo: d.codigo } }, update: data, create: { codigo: d.codigo, ...data } });
     docId[d.codigo] = doc.id;
     let v = await prisma.versionDocumento.findFirst({ where: { documentoId: doc.id, numeroVersion: 1 } });
     if (!v) {
@@ -148,14 +169,14 @@ async function main() {
 
   // 4. Riesgos y oportunidades del sistema (PR-IMS-06-F01)
   console.log("Riesgos y oportunidades...");
-  const catSistema = await prisma.categoriaRiesgo.upsert({ where: { nombre: "Sistema de gestión" }, update: {}, create: { nombre: "Sistema de gestión", descripcion: "Riesgos del contexto, partes interesadas, procesos y recursos (PR-IMS-06)" } });
-  const catOport = await prisma.categoriaRiesgo.upsert({ where: { nombre: "Oportunidad" }, update: {}, create: { nombre: "Oportunidad", descripcion: "Oportunidades de mejora del sistema (PR-IMS-06)" } });
+  const catSistema = await prisma.categoriaRiesgo.upsert({ where: { empresaId_nombre: { empresaId, nombre: "Sistema de gestión" } }, update: {}, create: { nombre: "Sistema de gestión", descripcion: "Riesgos del contexto, partes interesadas, procesos y recursos (PR-IMS-06)" } });
+  const catOport = await prisma.categoriaRiesgo.upsert({ where: { empresaId_nombre: { empresaId, nombre: "Oportunidad" } }, update: {}, create: { nombre: "Oportunidad", descripcion: "Oportunidades de mejora del sistema (PR-IMS-06)" } });
   for (const r of read<RiesgoJ[]>("riesgos.json")) {
     const sigla = TEXTO_SIGLA[r.dueno] ?? r.dueno;
     const puntaje = r.probabilidad * r.impacto;
     const codigo = `RS-2026-${String(r.n).padStart(2, "0")}`;
     await prisma.riesgo.upsert({
-      where: { codigo },
+      where: { empresaId_codigo: { empresaId, codigo } },
       update: {},
       create: {
         codigo,
@@ -243,7 +264,7 @@ async function main() {
       let ncId: string | undefined;
       if (h.folioNC) {
         const nc = await prisma.noConformidad.upsert({
-          where: { codigo: h.folioNC },
+          where: { empresaId_codigo: { empresaId, codigo: h.folioNC } },
           update: {},
           create: {
             codigo: h.folioNC, origen: "AUDITORIA", descripcion: `${h.n} (${h.clausula}): ${h.descripcion}`, procesoId: procesoId[sigla] ?? null,
@@ -315,4 +336,4 @@ async function main() {
 
 main()
   .catch((e) => { console.error(e); process.exit(1); })
-  .finally(() => prisma.$disconnect());
+  .finally(() => prismaGlobal.$disconnect());

@@ -31,5 +31,16 @@ export const env = {
   resendFromEmail: process.env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev",
   appUrl: process.env.APP_URL ?? "http://localhost:5173",
 
+  // Cobro con Stripe. Sin STRIPE_SECRET_KEY la app funciona igual y los botones de
+  // pago responden que el cobro no está configurado. Por ahora solo se aceptan
+  // llaves de modo de prueba (sk_test_ / rk_test_); una llave de modo real se
+  // rechaza mientras STRIPE_PERMITIR_MODO_REAL no sea "true".
+  stripeSecretKey: process.env.STRIPE_SECRET_KEY,
+  stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET,
+  // Opcional: id de una tasa de impuesto de Stripe (txr_...) para sumar el IVA a
+  // cada cobro. Los precios de los paquetes se capturan sin IVA.
+  stripeIvaTaxRateId: process.env.STRIPE_IVA_TAX_RATE_ID,
+  stripePermitirModoReal: process.env.STRIPE_PERMITIR_MODO_REAL === "true",
+
   isVercel: process.env.VERCEL === "1",
 };

@@ -15,6 +15,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:seed:la-quinta": "tsx prisma/seed-la-quinta.ts",
     "db:seed:implementacion": "tsx prisma/seed-implementacion.ts",
+    "superadmin": "tsx scripts/superadmin.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "typecheck:api": "tsc -p tsconfig.api.json --noEmit",

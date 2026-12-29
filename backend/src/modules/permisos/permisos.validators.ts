@@ -1,16 +1,5 @@
 import { z } from "zod";
-
-const MODULOS = [
-  "DOCUMENTOS",
-  "OBJETIVOS",
-  "RIESGOS",
-  "NO_CONFORMIDADES",
-  "AUDITORIAS",
-  "INDICADORES",
-  "PERSONAS",
-  "PROVEEDORES",
-  "COMUNICACIONES",
-] as const;
+import { ModuloSistema } from "@prisma/client";
 
 const NIVELES = ["NINGUNO", "VER", "EDITAR", "APROBAR"] as const;
 
@@ -19,7 +8,7 @@ export const actualizarMatrizSchema = z.object({
     .array(
       z.object({
         rolId: z.string().min(1),
-        modulo: z.enum(MODULOS),
+        modulo: z.nativeEnum(ModuloSistema),
         nivel: z.enum(NIVELES),
       })
     )

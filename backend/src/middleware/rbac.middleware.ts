@@ -28,6 +28,10 @@ export function requirePermiso(modulo: ModuloSistema, nivelMinimo: NivelPermiso)
     if (!req.auth) {
       throw AppError.unauthorized();
     }
+    // Primero el paquete de la empresa: si la sección no está habilitada, ningún rol entra.
+    if (!req.auth.secciones.includes(modulo)) {
+      throw AppError.forbidden(`La sección ${modulo} no está habilitada para tu empresa`);
+    }
     const nivelActual = await obtenerNivel(req.auth.rol, modulo);
     if (!cumpleNivel(nivelActual, nivelMinimo)) {
       throw AppError.forbidden(
@@ -36,4 +40,16 @@ export function requirePermiso(modulo: ModuloSistema, nivelMinimo: NivelPermiso)
     }
     next();
   });
+}
+
+// Uso: router.use(authMiddleware, requireSuperadmin). Para la administración de la
+// plataforma (empresas y paquetes); el rol ADMIN de una empresa no alcanza.
+export function requireSuperadmin(req: Request, _res: Response, next: NextFunction) {
+  if (!req.auth) {
+    throw AppError.unauthorized();
+  }
+  if (!req.auth.esSuperadmin) {
+    throw AppError.forbidden("Esta acción es solo para el superadmin de la plataforma");
+  }
+  next();
 }

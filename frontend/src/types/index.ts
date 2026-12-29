@@ -47,6 +47,100 @@ export interface UsuarioSesion {
   rol: NombreRol;
   /** Contraseña inicial pendiente de cambio: la app solo permite cambiarla hasta que lo haga. */
   debeCambiarPassword?: boolean;
+  // Opcionales: una sesión guardada antes de la versión multiempresa no los trae
+  // hasta que se refresca con /auth/me.
+  esSuperadmin?: boolean;
+  empresa?: { id: string; nombre: string } | null;
+  secciones?: ModuloSistema[];
+  // Prueba gratis de la empresa; null si no está en prueba (o ya pagó).
+  prueba?: PruebaSesion | null;
+}
+
+export interface PruebaSesion {
+  terminaEl: string;
+  vencida: boolean;
+  diasRestantes: number;
+}
+
+export type EstadoAltaPrueba = "SIN_VERIFICAR" | "ENLACE_VENCIDO" | "EN_PRUEBA" | "PRUEBA_VENCIDA" | "SUSCRITA";
+
+// Cada persona que se dio de alta sola para la prueba gratis (vista del superadmin).
+export interface AltaPrueba {
+  id: string;
+  nombre: string;
+  email: string;
+  telefono: string;
+  empresaNombre: string;
+  empresa: { id: string; nombre: string; paquete: string } | null;
+  estado: EstadoAltaPrueba;
+  altaEl: string;
+  verificadoEl: string | null;
+  pruebaIniciaEl: string | null;
+  pruebaTerminaEl: string | null;
+  diasPrueba: number | null;
+}
+
+export interface AjustesPrueba {
+  diasPrueba: number;
+  paquetePruebaId: string | null;
+  paqueteEfectivo: { id: string; nombre: string } | null;
+}
+
+export type EstadoEmpresa = "ACTIVA" | "SUSPENDIDA";
+
+export interface Paquete {
+  id: string;
+  nombre: string;
+  descripcion: string | null;
+  nivel: number;
+  activo: boolean;
+  secciones: ModuloSistema[];
+  empresas: number;
+  // Pesos mexicanos sin IVA; null es "por definir".
+  precioMensual: number | null;
+  precioAnual: number | null;
+  notaPrecio: string | null;
+  // Usuarios activos por empresa; null es "sin límite".
+  limiteUsuarios: number | null;
+}
+
+// Lo que la página pública muestra de cada paquete disponible.
+export type PaquetePublico = Omit<Paquete, "activo" | "empresas">;
+
+export interface EmpresaPlataforma {
+  id: string;
+  nombre: string;
+  razonSocial: string | null;
+  estado: EstadoEmpresa;
+  paquete: { id: string; nombre: string };
+  seccionesPaquete: ModuloSistema[];
+  secciones: ModuloSistema[];
+  usuarios: number;
+  createdAt: string;
+  suscripcion: {
+    estado: string | null;
+    periodo: PeriodoCobro | null;
+    venceEl: string | null;
+    cancelaAlFinal: boolean;
+  };
+}
+
+export type PeriodoCobro = "MENSUAL" | "ANUAL";
+
+export interface SuscripcionEmpresa {
+  cobroDisponible: boolean;
+  paquete: {
+    id: string;
+    nombre: string;
+    precioMensual: number | null;
+    precioAnual: number | null;
+    notaPrecio: string | null;
+  };
+  estado: string | null;
+  periodo: PeriodoCobro | null;
+  venceEl: string | null;
+  cancelaAlFinal: boolean;
+  puedeAdministrar: boolean;
 }
 
 export interface ResultadoBusqueda {

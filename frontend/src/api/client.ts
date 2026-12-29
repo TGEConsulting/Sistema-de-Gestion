@@ -15,6 +15,10 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    // Contraseña inicial pendiente: todo lo demás responde 403 hasta cambiarla.
+    if (error.response?.status === 403 && error.response?.data?.details?.code === "PASSWORD_CHANGE_REQUIRED") {
+      if (window.location.pathname !== "/cambiar-password") window.location.href = "/cambiar-password";
+    }
     // La prueba gratis terminó mientras la persona usaba la app: se recarga en
     // Suscripción, donde la app explica qué sigue.
     if (error.response?.status === 403 && error.response.data?.details?.codigo === "PRUEBA_VENCIDA") {

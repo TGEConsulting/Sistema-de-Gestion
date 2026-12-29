@@ -14,6 +14,9 @@ export const MODULOS_SISTEMA: ModuloSistema[] = [
   "PROVEEDORES",
   "COMUNICACIONES",
   "GESTION_CAMBIOS",
+  "REQUISITOS",
+  "MATRIZ_COMUNICACION",
+  "IMPLEMENTACION",
 ];
 
 export interface AjusteSeccion {

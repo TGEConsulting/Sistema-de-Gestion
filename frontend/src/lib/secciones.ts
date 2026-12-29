@@ -12,6 +12,9 @@ export const SECCIONES: { valor: ModuloSistema; etiqueta: string }[] = [
   { valor: "PROVEEDORES", etiqueta: "Proveedores" },
   { valor: "COMUNICACIONES", etiqueta: "Tareas y alertas" },
   { valor: "GESTION_CAMBIOS", etiqueta: "Gestión de cambios" },
+  { valor: "REQUISITOS", etiqueta: "Requisitos legales y de cliente" },
+  { valor: "MATRIZ_COMUNICACION", etiqueta: "Matriz de comunicación" },
+  { valor: "IMPLEMENTACION", etiqueta: "Implementación 10 meses" },
 ];
 
 export function etiquetaSeccion(modulo: ModuloSistema): string {

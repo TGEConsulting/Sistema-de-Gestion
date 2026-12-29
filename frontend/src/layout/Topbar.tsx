@@ -47,6 +47,12 @@ export function Topbar({ onAbrirMenu }: { onAbrirMenu: () => void }) {
           <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{usuario?.nombre}</p>
           <p className="text-xs text-slate-400">{usuario?.rol}</p>
         </div>
+        <Link
+          to="/cambiar-password"
+          className="hidden rounded-md border border-slate-200 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 lg:inline-block"
+        >
+          Cambiar contraseña
+        </Link>
         <button
           onClick={cerrarTodas}
           title="Invalida todos los tokens ya emitidos para tu cuenta, en todos los dispositivos"

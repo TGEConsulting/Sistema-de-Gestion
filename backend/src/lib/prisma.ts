@@ -1,4 +1,13 @@
 import { Prisma, PrismaClient } from "@prisma/client";
+
+function adaptadorNeon() {
+  /* eslint-disable @typescript-eslint/no-require-imports */
+  const { Pool, neonConfig } = require("@neondatabase/serverless");
+  const { PrismaNeon } = require("@prisma/adapter-neon");
+  neonConfig.webSocketConstructor = require("ws");
+  /* eslint-enable @typescript-eslint/no-require-imports */
+  return new PrismaNeon(new Pool({ connectionString: process.env.DATABASE_URL }));
+}
 import { AppError } from "../utils/AppError";
 import { empresaActual, fueCreadoEnEstaOperacion, registrarCreado } from "./empresa-contexto";
 
@@ -148,6 +157,9 @@ async function validarReferencias(cliente: PrismaClient, empresaId: string, pend
 function crearCliente() {
   const base = new PrismaClient({
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
+    // Solo para scripts y semillas desde entornos sin salida TCP al puerto 5432
+    // (p. ej. el contenedor de trabajo): Neon por WebSocket. En la app no se usa.
+    ...(process.env.PRISMA_ADAPTER === "neon-ws" ? { adapter: adaptadorNeon() } : {}),
   });
 
   const conEmpresa = base.$extends({

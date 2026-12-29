@@ -3,6 +3,7 @@ import { ProtectedRoute } from "@/routes/ProtectedRoute";
 import { DashboardLayout } from "@/layout/DashboardLayout";
 import { SuperadminLayout } from "@/layout/SuperadminLayout";
 import { Login } from "@/pages/Login";
+import { CambiarPasswordPage } from "@/pages/CambiarPasswordPage";
 import { Landing } from "@/pages/Landing";
 import { RegistroPage } from "@/pages/registro/RegistroPage";
 import { VerificarCorreoPage } from "@/pages/registro/VerificarCorreoPage";
@@ -18,6 +19,10 @@ import { ProveedoresPage } from "@/pages/proveedores/ProveedoresPage";
 import { ComunicacionesPage } from "@/pages/comunicaciones/ComunicacionesPage";
 import { PermisosPage } from "@/pages/permisos/PermisosPage";
 import { CambiosPage } from "@/pages/cambios/CambiosPage";
+import { RequisitosPage } from "@/pages/requisitos/RequisitosPage";
+import { MatrizComunicacionPage } from "@/pages/matriz-comunicacion/MatrizComunicacionPage";
+import { ImplementacionPage } from "@/pages/implementacion/ImplementacionPage";
+import { PaqueteEsquemaPage } from "@/pages/documentos/PaqueteEsquemaPage";
 import { PlataformaPage } from "@/pages/plataforma/PlataformaPage";
 import { SuscripcionPage } from "@/pages/suscripcion/SuscripcionPage";
 import { PreciosPage } from "@/pages/precios/PreciosPage";
@@ -30,6 +35,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
 
       <Route element={<ProtectedRoute />}>
+        <Route path="/cambiar-password" element={<CambiarPasswordPage />} />
         <Route element={<DashboardLayout />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/documentos" element={<DocumentosPage />} />
@@ -42,6 +48,10 @@ export default function App() {
           <Route path="/proveedores" element={<ProveedoresPage />} />
           <Route path="/comunicaciones" element={<ComunicacionesPage />} />
           <Route path="/cambios" element={<CambiosPage />} />
+          <Route path="/requisitos" element={<RequisitosPage />} />
+          <Route path="/matriz-comunicacion" element={<MatrizComunicacionPage />} />
+          <Route path="/implementacion" element={<ImplementacionPage />} />
+          <Route path="/paquete-esquema" element={<PaqueteEsquemaPage />} />
           <Route path="/permisos" element={<PermisosPage />} />
           <Route path="/suscripcion" element={<SuscripcionPage />} />
         </Route>

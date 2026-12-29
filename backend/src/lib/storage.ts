@@ -56,6 +56,22 @@ export const uploadMiddleware = multer({
   },
 }).single("file");
 
+/** Carga de archivos de un documento: campo `original` (editable) y/o `pdf` (vista de consulta). */
+export const uploadArchivosDocumento = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_BYTES, files: 2 },
+  fileFilter: (_req, file, cb) => {
+    if (!TIPOS_PERMITIDOS.has(file.mimetype)) {
+      cb(AppError.badRequest(`Tipo de archivo no permitido: ${file.mimetype}`));
+      return;
+    }
+    cb(null, true);
+  },
+}).fields([
+  { name: "original", maxCount: 1 },
+  { name: "pdf", maxCount: 1 },
+]);
+
 export async function subirArchivo(file: Express.Multer.File): Promise<string> {
   if (!env.gcsBucket) {
     throw AppError.badRequest(

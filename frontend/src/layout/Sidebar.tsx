@@ -24,6 +24,10 @@ const MODULOS: ItemMenu[] = [
   { path: "/proveedores", label: "Proveedores", icon: "🚚", seccion: "PROVEEDORES" },
   { path: "/comunicaciones", label: "Tareas y Alertas", icon: "🔔", seccion: "COMUNICACIONES" },
   { path: "/cambios", label: "Gestión de Cambios", icon: "🔄", seccion: "GESTION_CAMBIOS" },
+  { path: "/requisitos", label: "Requisitos legales y cliente", icon: "⚖️", seccion: "REQUISITOS" },
+  { path: "/matriz-comunicacion", label: "Matriz de comunicación", icon: "🔗", seccion: "MATRIZ_COMUNICACION" },
+  { path: "/paquete-esquema", label: "Paquete por esquema", icon: "🗂️", seccion: "DOCUMENTOS" },
+  { path: "/implementacion", label: "Implementación 10 meses", icon: "🚀", seccion: "IMPLEMENTACION" },
 ];
 
 const MODULO_PERMISOS: ItemMenu = { path: "/permisos", label: "Permisos", icon: "🔐" };

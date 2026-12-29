@@ -6,7 +6,15 @@ import { MODULOS_SISTEMA } from "./secciones";
 // por rol y los catálogos básicos. Se ejecuta dentro del contexto de esa empresa
 // (conEmpresa), así que todo queda sellado con su empresaId.
 
-const APROBAR_AUDITOR = new Set<ModuloSistema>(["AUDITORIAS", "NO_CONFORMIDADES", "DOCUMENTOS", "GESTION_CAMBIOS"]);
+const APROBAR_AUDITOR = new Set<ModuloSistema>([
+  "AUDITORIAS",
+  "NO_CONFORMIDADES",
+  "DOCUMENTOS",
+  "GESTION_CAMBIOS",
+  "REQUISITOS",
+  "MATRIZ_COMUNICACION",
+  "IMPLEMENTACION",
+]);
 const EDITAR_AUDITOR = new Set<ModuloSistema>(["PROVEEDORES"]);
 const EDITAR_RESPONSABLE = new Set<ModuloSistema>([
   "DOCUMENTOS",
@@ -16,6 +24,9 @@ const EDITAR_RESPONSABLE = new Set<ModuloSistema>([
   "INDICADORES",
   "PROVEEDORES",
   "GESTION_CAMBIOS",
+  "REQUISITOS",
+  "MATRIZ_COMUNICACION",
+  "IMPLEMENTACION",
 ]);
 
 export function nivelPorDefecto(rol: NombreRol, modulo: ModuloSistema): NivelPermiso {

@@ -1,0 +1,27 @@
+[
+ {
+  "numero": 1,
+  "fecha": "2027-02-26",
+  "hito": "Línea base documental: cierre del control de documentos y avance de la documentación base (F1)."
+ },
+ {
+  "numero": 2,
+  "fecha": "2027-04-30",
+  "hito": "Cierre de la documentación base y de los prerrequisitos PPR (F1 – F2)."
+ },
+ {
+  "numero": 3,
+  "fecha": "2027-07-02",
+  "hito": "Cierre de HACCP, calidad, ambiente y SST (F3 – F4). Meta de la Ola 1."
+ },
+ {
+  "numero": 4,
+  "fecha": "2027-09-03",
+  "hito": "Auditoría interna final (sem. 34-36): sistema listo para la preauditoría. Meta de la Ola 2."
+ },
+ {
+  "numero": 5,
+  "fecha": "2027-10-29",
+  "hito": "Auditoría final de certificación (sem. 43-44) y cierre del plan. Meta de la Ola 3."
+ }
+]

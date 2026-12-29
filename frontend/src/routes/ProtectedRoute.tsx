@@ -39,5 +39,10 @@ export function ProtectedRoute() {
     if (pathname !== "/suscripcion") return <Navigate to="/suscripcion" replace />;
   }
 
+  // Contraseña inicial pendiente: solo se puede ir a la pantalla de cambio.
+  if (usuario.debeCambiarPassword && pathname !== "/cambiar-password") {
+    return <Navigate to="/cambiar-password" replace />;
+  }
+
   return <Outlet />;
 }

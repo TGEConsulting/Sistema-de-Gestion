@@ -7,6 +7,7 @@ interface AuthContextValue {
   cargando: boolean;
   login: (email: string, password: string) => Promise<void>;
   loginConGoogle: (credential: string) => Promise<void>;
+  cambiarPassword: (passwordActual: string, passwordNueva: string) => Promise<void>;
   // Para una sesión que el servidor entrega por otra vía (verificación del alta de prueba).
   iniciarSesion: (data: { token: string; usuario: UsuarioSesion }) => void;
   logout: () => void;
@@ -67,6 +68,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     guardarSesion(data);
   }
 
+  async function cambiarPassword(passwordActual: string, passwordNueva: string) {
+    const { data } = await apiClient.post("/auth/cambiar-password", { passwordActual, passwordNueva });
+    guardarSesion(data); // sesión nueva: el cambio invalida los tokens anteriores
+  }
+
   function logout() {
     localStorage.removeItem("sgc_token");
     localStorage.removeItem("sgc_usuario");
@@ -74,7 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const value = useMemo(
-    () => ({ usuario, cargando, login, loginConGoogle, iniciarSesion: guardarSesion, logout }),
+    () => ({ usuario, cargando, login, loginConGoogle, cambiarPassword, iniciarSesion: guardarSesion, logout }),
     [usuario, cargando]
   );
 
